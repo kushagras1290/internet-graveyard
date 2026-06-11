@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Chronicle of Decay | Aura Graveyard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&amp;family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&amp;family=Domine:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&amp;family=Bodoni+Moda:wght@100..900&amp;family=Domine:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "primary-fixed": "#ffddb5",
+                  "on-secondary-fixed": "#2a1800",
+                  "surface-dim": "#e7d7c8",
+                  "surface-container": "#fbebdb",
+                  "surface-container-low": "#fff1e5",
+                  "on-secondary-container": "#795420",
+                  "on-primary-container": "#694200",
+                  "tertiary": "#006684",
+                  "surface": "#fff8f4",
+                  "on-primary-fixed": "#2a1800",
+                  "background": "#fff8f4",
+                  "primary": "#845400",
+                  "on-error": "#ffffff",
+                  "secondary-container": "#ffcb8b",
+                  "surface-container-high": "#f5e6d6",
+                  "on-background": "#221a11",
+                  "tertiary-fixed-dim": "#66d3ff",
+                  "on-tertiary": "#ffffff",
+                  "on-tertiary-fixed": "#001f2a",
+                  "inverse-surface": "#382f24",
+                  "error": "#ba1a1a",
+                  "inverse-on-surface": "#feeede",
+                  "on-tertiary-container": "#005168",
+                  "on-secondary-fixed-variant": "#62400c",
+                  "tertiary-fixed": "#bde9ff",
+                  "surface-container-highest": "#f0e0d0",
+                  "secondary-fixed": "#ffddb6",
+                  "surface-variant": "#f0e0d0",
+                  "surface-bright": "#fff8f4",
+                  "inverse-primary": "#ffb958",
+                  "tertiary-container": "#0bc9ff",
+                  "on-tertiary-fixed-variant": "#004d64",
+                  "error-container": "#ffdad6",
+                  "on-secondary": "#ffffff",
+                  "on-surface-variant": "#534433",
+                  "on-error-container": "#93000a",
+                  "outline": "#857460",
+                  "on-surface": "#221a11",
+                  "secondary-fixed-dim": "#f0be7f",
+                  "primary-container": "#ffa808",
+                  "surface-container-lowest": "#ffffff",
+                  "outline-variant": "#d8c3ac",
+                  "secondary": "#7d5722",
+                  "primary-fixed-dim": "#ffb958",
+                  "surface-tint": "#845400",
+                  "on-primary": "#ffffff",
+                  "on-primary-fixed-variant": "#643f00"
+          },
+          "borderRadius": {
+                  "DEFAULT": "1rem",
+                  "lg": "2rem",
+                  "xl": "3rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "xl": "32px",
+                  "md": "16px",
+                  "xs": "4px",
+                  "base": "8px",
+                  "sm": "8px",
+                  "gutter": "16px",
+                  "lg": "24px"
+          },
+          "fontFamily": {
+                  "headline-lg": ["Arimo"],
+                  "headline-md": ["Arimo"],
+                  "label-md": ["Bodoni Moda"],
+                  "body-md": ["Domine"],
+                  "body-lg": ["Domine"]
+          },
+          "fontSize": {
+                  "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                  "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                  "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                  "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                  "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .timeline-line {
+      background: linear-gradient(to bottom, transparent, #ffa808, #845400, transparent);
+    }
+    .glass-card {
+      background: rgba(255, 248, 244, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(133, 116, 96, 0.1);
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden">
+<!-- Side Navigation Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low/90 backdrop-blur-2xl z-50 flex flex-col p-md gap-base shadow-xl hidden md:flex">
+<div class="flex items-center gap-sm px-md py-lg mb-lg">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="terminal">terminal</span>
+<div>
+<h2 class="font-headline-md text-primary leading-none">Terminal Access</h2>
+<p class="font-label-md text-on-surface-variant opacity-60">Protocol v4.0.2</p>
+</div>
+</div>
+<nav class="flex flex-col gap-sm flex-1">
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high/50 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md">Archives</span>
+</a>
+<a class="flex items-center gap-md bg-secondary-container text-on-secondary-container px-md py-sm rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-label-md">Timeline</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high/50 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="ac_unit">ac_unit</span>
+<span class="font-label-md">Rituals</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high/50 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-label-md">Admin</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant/20 pt-lg">
+<button class="w-full py-md px-lg bg-primary text-on-primary rounded-full font-label-md hover:scale-[1.02] active:scale-95 transition-transform shadow-lg shadow-primary/20">
+        Reclaim Data
+      </button>
+<div class="mt-lg flex flex-col gap-xs">
+<a class="flex items-center gap-md text-on-surface-variant opacity-70 px-md py-xs hover:opacity-100" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="troubleshoot">troubleshoot</span>
+<span class="text-[12px] font-label-md">Diagnostics</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant opacity-70 px-md py-xs hover:opacity-100" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="description">description</span>
+<span class="text-[12px] font-label-md">Logs</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="md:ml-64 min-h-screen relative">
+<!-- Header / Top Bar -->
+<header class="sticky top-0 z-40 bg-surface/80 backdrop-blur-xl w-full py-md px-lg flex justify-between items-center shadow-lg shadow-on-surface/5">
+<div class="flex items-center gap-md">
+<h1 class="text-headline-md font-headline-md tracking-tighter text-primary">Aura Graveyard</h1>
+<div class="h-6 w-[1px] bg-outline-variant/30 hidden sm:block"></div>
+<span class="font-label-md text-on-surface-variant hidden sm:block">The Chronicle of Decay</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative hidden lg:block">
+<input class="bg-surface-container-low border-none rounded-full px-lg py-sm font-body-md text-sm w-64 focus:ring-2 focus:ring-primary-container transition-all" placeholder="Search the void..." type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-sm text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="Admin" class="w-10 h-10 rounded-full border-2 border-primary-container object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGKyO8TXJDAY62JbakRO_vcTjopP1fjqMrlEfMU0DsCSq2xiL1idqDLyOMXxUkRtGYEDz7liYAt2UFDkY78pRJK42i28apTYte5p62mLr6rOpO3g_iO0JEvUp5XEewdKLppNuBfSIHBL_QMRq5rYstDWksnFS9eed6fX2IPOyCgibnCqnyUDTU12ms6CTS5z4joOZIjOiYLBK6ko377dwDgKpoN1oi5vEcAyH1xXnWPJZN7j1llcVeIQsNkPHesV5JyvNJA2i4TMOt"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="max-w-5xl mx-auto px-lg py-xl">
+<!-- Intro Section -->
+<section class="text-center mb-xl">
+<span class="font-label-md text-primary uppercase tracking-[0.2em] block mb-base">Temporal Log: 001-999</span>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-md">The Chronicle of Decay</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+          A radiant retrospective on the digital empires that crumbled into the static. Follow the warm glow of lost data through the pivotal shifts of the web.
+        </p>
+</section>
+<!-- Vertical Timeline Section -->
+<section class="relative">
+<!-- Central Line -->
+<div class="absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 timeline-line z-0"></div>
+<div class="space-y-xl relative z-10">
+<!-- Milestone 1: Left -->
+<div class="flex flex-col md:flex-row items-center justify-between w-full">
+<div class="md:w-5/12 flex justify-end">
+<div class="glass-card p-lg rounded-lg shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 group cursor-pointer">
+<div class="flex items-center justify-between mb-md">
+<span class="px-md py-xs bg-error-container text-on-error-container rounded-full font-label-md text-[10px]">EXTINCTION EVENT</span>
+<span class="font-label-md text-primary">2020.12.31</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-background mb-sm">The Flash-pocalypse</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">
+                  The day the lights went out for the interactive web. Millions of animations, games, and creative expressions were swallowed by the void as browsers severed the plugin.
+                </p>
+<div class="h-48 w-full rounded-lg overflow-hidden relative mb-md">
+<img class="w-full h-full object-cover" data-alt="A cinematic digital landscape showing a futuristic city slowly dissolving into glowing cyan and amber code fragments. In the foreground, a classic pixelated interactive element is shattering like glass under a soft, golden sunset light. The mood is nostalgic, elegiac, and technologicallly advanced, reflecting a 'Flash' extinction aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmRV8IscNX_Vn-ql2DiI_0SJuaV0i_Gbm3QifDEAVUiP74fZ3edlvivBs5VUEBK8ljGa6aDWVP-9xwkzsrYLPNLq5sHOR8NidWDJi_D6ao1IhVomMshmDlY3WLlJj1stKqzcVTgcVq9i13TPAHWcSOEfOK4TY6AYUtsRM0nRinBwL67MWORhNiC3_g7jd661pCn7tz3uNymt2It-bv4Fh5U9jcMfVdlxq27A04kBZuxQMVglZrkU9mZ36r0o1mLq4AYIUXszLCihGe"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+</div>
+<button class="text-primary font-label-md flex items-center gap-xs group-hover:gap-base transition-all">
+                  SALVAGE MEMORIES <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="w-12 h-12 bg-primary rounded-full border-4 border-background flex items-center justify-center z-20 my-lg md:my-0 shadow-lg shadow-primary/40 floating">
+<span class="material-symbols-outlined text-on-primary text-xl" data-icon="bolt">bolt</span>
+</div>
+<div class="md:w-5/12"></div>
+</div>
+<!-- Milestone 2: Right -->
+<div class="flex flex-col md:flex-row items-center justify-between w-full">
+<div class="md:w-5/12"></div>
+<div class="w-12 h-12 bg-secondary-container rounded-full border-4 border-background flex items-center justify-center z-20 my-lg md:my-0 shadow-lg shadow-secondary-container/40">
+<span class="material-symbols-outlined text-on-secondary-container text-xl" data-icon="smartphone">smartphone</span>
+</div>
+<div class="md:w-5/12 flex justify-start">
+<div class="glass-card p-lg rounded-lg shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 group cursor-pointer">
+<div class="flex items-center justify-between mb-md">
+<span class="px-md py-xs bg-tertiary-container text-on-tertiary-container rounded-full font-label-md text-[10px]">PIVOTAL SHIFT</span>
+<span class="font-label-md text-primary">2012.08.15</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-background mb-sm">The Mobile Shift</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">
+                  Web traffic tipped. Desktops were no longer the primary lens. A billion screens grew smaller, forcing the death of complex hover states and wide-spread layouts.
+                </p>
+<div class="h-48 w-full rounded-lg overflow-hidden relative mb-md">
+<img class="w-full h-full object-cover" data-alt="A stylized visualization of millions of golden light streams converging from bulky monitor shapes into sleek, glowing hand-held rectangles. The scene is set in a vast, dark digital space with floating data nodes. The lighting is warm and radiant, highlighting the transition from traditional computing to a mobile-first world." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiVM3Z9zDdAjXOL08TQsgKzKYHj7cLr_NtAt65RCzYIOyhXMbld0C0jRhfgWfbGWcI4gGrr4tR-oSEU79_V7VqlD3xbKRo10-x_I4yX4GnyD0MPcD9ky_Y_DSD7oRKmypyfNfbMcOtR2xjYIU1pQzSHsb3m72YeCySGv7dTSUOiPTM2EAAUZ3u5l7V2-n_JvzqqhHv_BECh4xId24p4-eICIa2Rd1OAe0g9aanCPTxPgSWeLe-YjreeoIMFTQoxwS3Cs0Yc2wJ79kr"/>
+</div>
+<button class="text-primary font-label-md flex items-center gap-xs group-hover:gap-base transition-all">
+                  VIEW PROTOCOL <span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Milestone 3: Left -->
+<div class="flex flex-col md:flex-row items-center justify-between w-full">
+<div class="md:w-5/12 flex justify-end">
+<div class="glass-card p-lg rounded-lg shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 group cursor-pointer">
+<div class="flex items-center justify-between mb-md">
+<span class="px-md py-xs bg-surface-container-highest text-on-surface-variant rounded-full font-label-md text-[10px]">MONOPOLY DAWN</span>
+<span class="font-label-md text-primary">2008.02.21</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-background mb-sm">Social Consolidation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">
+                  The wild web of independent forums and niche blogs began to fuse into massive social monoliths. The death of decentralized digital identity was silent but absolute.
+                </p>
+<div class="h-48 w-full rounded-lg overflow-hidden relative mb-md bg-secondary-fixed-dim/20 flex items-center justify-center">
+
+<div class="relative z-10 text-center px-lg">
+<span class="material-symbols-outlined text-4xl text-primary mb-sm" data-icon="hub">hub</span>
+<p class="font-label-md text-on-surface-variant italic">Active data ingestion in progress...</p>
+</div>
+</div>
+<button class="text-primary font-label-md flex items-center gap-xs group-hover:gap-base transition-all">
+                  ARCHIVE SCAN <span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<div class="w-12 h-12 bg-primary-container rounded-full border-4 border-background flex items-center justify-center z-20 my-lg md:my-0 shadow-lg shadow-primary-container/40 floating" style="animation-delay: -3s;">
+<span class="material-symbols-outlined text-on-primary-container text-xl" data-icon="groups">groups</span>
+</div>
+<div class="md:w-5/12"></div>
+</div>
+</div>
+</section>
+<!-- Bottom Call to Action -->
+<section class="mt-xl text-center bg-surface-container rounded-xl p-xl border border-outline-variant/30">
+<h2 class="font-headline-md text-headline-md text-on-background mb-md">Have your own data to entomb?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg max-w-lg mx-auto">
+          Contribute to the graveyard by submitting dead links, abandoned forums, or defunct digital artifacts for preservation.
+        </p>
+<div class="flex flex-wrap justify-center gap-md">
+<button class="px-xl py-md bg-primary text-on-primary rounded-full font-label-md shadow-lg hover:shadow-primary/30 transition-all active:scale-95">
+            Submit Artifact
+          </button>
+<button class="px-xl py-md bg-surface-container-highest text-on-surface-variant rounded-full font-label-md border border-outline-variant/50 hover:bg-surface-variant transition-all">
+            Browse Archives
+          </button>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="w-full py-lg mt-xl bg-surface-container-lowest/50 backdrop-blur-sm px-lg border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-label-md uppercase tracking-widest text-primary mb-xs">AURA GRAVEYARD</span>
+<p class="text-on-surface-variant opacity-70 font-body-md text-[12px]">© 2124 RECLAMATION PROTOCOL. ERROR_CODE: 0xDEADBEEF</p>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-md text-on-surface-variant opacity-70 hover:opacity-100 hover:text-secondary transition-all" href="#">System Logs</a>
+<a class="font-label-md text-on-surface-variant opacity-70 hover:opacity-100 hover:text-secondary transition-all" href="#">Legal Reclamation</a>
+<a class="font-label-md text-on-surface-variant opacity-70 hover:opacity-100 hover:text-secondary transition-all" href="#">Data Salvage</a>
+<a class="font-label-md text-on-surface-variant opacity-70 hover:opacity-100 hover:text-secondary transition-all" href="#">Terminal Ops</a>
+</div>
+</footer>
+</main>
+<!-- Mobile Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface/90 backdrop-blur-xl border-t border-outline-variant/20 flex justify-around py-sm z-50 shadow-2xl">
+<a class="flex flex-col items-center gap-xs p-sm text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-[10px] font-label-md">Archives</span>
+</a>
+<a class="flex flex-col items-center gap-xs p-sm text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="history" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="text-[10px] font-label-md">Timeline</span>
+</a>
+<a class="flex flex-col items-center gap-xs p-sm text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="ac_unit">ac_unit</span>
+<span class="text-[10px] font-label-md">Rituals</span>
+</a>
+<a class="flex flex-col items-center gap-xs p-sm text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="text-[10px] font-label-md">Admin</span>
+</a>
+</nav>
+<script>
+    // Smooth scroll interactions for the timeline
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.glass-card');
+      const observerOptions = {
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('opacity-100', 'translate-y-0');
+            entry.target.classList.remove('opacity-0', 'translate-y-10');
+          }
+        });
+      }, observerOptions);
+
+      cards.forEach(card => {
+        card.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+        observer.observe(card);
+      });
+    });
+  </script>
+</body></html>

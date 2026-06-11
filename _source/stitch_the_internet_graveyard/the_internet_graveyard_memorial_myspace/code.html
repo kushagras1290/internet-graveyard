@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MySpace Memorial | Internet Graveyard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&amp;family=Bodoni+Moda:wght@400;500;600&amp;family=Domine:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&amp;family=Bodoni+Moda:wght@100..900&amp;family=Domine:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#e7d7c8",
+                        "outline": "#857460",
+                        "on-secondary-container": "#795420",
+                        "secondary": "#7d5722",
+                        "on-error": "#ffffff",
+                        "primary-container": "#ffa808",
+                        "on-tertiary-fixed-variant": "#004d64",
+                        "on-tertiary-fixed": "#001f2a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#845400",
+                        "primary-fixed-dim": "#ffb958",
+                        "tertiary-fixed": "#bde9ff",
+                        "surface-variant": "#f0e0d0",
+                        "surface-container-highest": "#f0e0d0",
+                        "on-primary-fixed-variant": "#643f00",
+                        "tertiary": "#006684",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#005168",
+                        "surface-container-low": "#fff1e5",
+                        "surface": "#fff8f4",
+                        "on-background": "#221a11",
+                        "inverse-surface": "#382f24",
+                        "surface-bright": "#fff8f4",
+                        "on-secondary-fixed-variant": "#62400c",
+                        "on-primary-container": "#694200",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#f5e6d6",
+                        "on-primary-fixed": "#2a1800",
+                        "outline-variant": "#d8c3ac",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#ffddb6",
+                        "primary-fixed": "#ffddb5",
+                        "on-surface": "#221a11",
+                        "inverse-primary": "#ffb958",
+                        "surface-tint": "#845400",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#f0be7f",
+                        "on-surface-variant": "#534433",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#66d3ff",
+                        "on-secondary-fixed": "#2a1800",
+                        "background": "#fff8f4",
+                        "secondary-container": "#ffcb8b",
+                        "surface-container": "#fbebdb",
+                        "tertiary-container": "#0bc9ff",
+                        "inverse-on-surface": "#feeede"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "8px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Arimo"],
+                        "label-md": ["Bodoni Moda"],
+                        "headline-md": ["Arimo"],
+                        "body-md": ["Domine"],
+                        "body-lg": ["Domine"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glitter-sparkle {
+            background-image: radial-gradient(circle, #fff 10%, transparent 20%);
+            background-size: 10px 10px;
+            animation: sparkle 1.5s infinite linear;
+        }
+        @keyframes sparkle {
+            0% { transform: scale(0.5); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.5); opacity: 0.5; }
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .top8-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        @media (max-width: 768px) {
+            .top8-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-surface-container-low shadow-sm flex justify-between items-center px-lg py-md w-full sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-container">Internet Graveyard</span>
+</div>
+<div class="hidden md:flex gap-lg items-center">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terminal</a>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<input class="bg-surface-container border-none rounded-full px-lg py-xs text-body-md focus:ring-2 focus:ring-primary w-48 lg:w-64" placeholder="Search relics..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-primary p-xs hover:bg-primary-container rounded-full transition-all">account_circle</button>
+</div>
+</nav>
+<main class="flex-grow container mx-auto px-gutter py-xl flex flex-col lg:flex-row gap-lg">
+<!-- Left Column: Profile & Info -->
+<aside class="w-full lg:w-1/3 flex flex-col gap-lg">
+<!-- Profile Card -->
+<div class="bg-surface-container rounded-lg p-lg shadow-md border border-outline-variant flex flex-col items-center text-center">
+<div class="relative w-48 h-48 rounded-lg overflow-hidden mb-md border-4 border-white shadow-lg rotate-1">
+<img alt="Tom Anderson" class="w-full h-full object-cover" data-alt="A portrait of Tom Anderson, the creator of MySpace, appearing in his iconic white T-shirt against a clean whiteboard background. The lighting is warm and natural, evoking a sense of early 2000s web nostalgia. The image is crisp yet soft, fitting the Aura Radiant aesthetic with warm neutral tones and a friendly, approachable atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWiDKZ2P5dC3iYsIlnMtfZyajivdrqFJgL2XKBQ1WEsHrCdzoCoBr4t-3wesvGon4O-JH81I89cGwIygjib2DAoAaxslAD46ilFT-eYMgLLDzn_rlaJI09c_0rWNoM2xJtzewZSO-A277ldw08jfCVG_imNF2123HOInHd7zEAbW4G6cVpFT4BPnV5yVHroqNWuwePwx-CIMv_LqFOkSOFFBwEknXshvSyXrIdwvLcJCxiRgX3EWeSeNeYW6kDrFud-IydERUvTXgN"/>
+<div class="absolute bottom-0 left-0 right-0 bg-black/50 text-white text-[10px] py-1 uppercase tracking-tighter">Tom is your first friend</div>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-xs">Tom (2003-2009)</h1>
+<p class="font-label-md text-label-md text-outline mb-md italic">"Thanks for being my friend!"</p>
+<div class="flex flex-wrap justify-center gap-sm mb-lg">
+<span class="bg-tertiary-container text-on-tertiary-container font-label-md text-[12px] px-md py-xs rounded-full">Online Now</span>
+<span class="bg-secondary-container text-on-secondary-container font-label-md text-[12px] px-md py-xs rounded-full">Top 8 Icon</span>
+</div>
+<div class="w-full space-y-sm text-left font-body-md">
+<div class="flex justify-between border-b border-outline-variant pb-xs">
+<span class="text-on-surface-variant">Status:</span>
+<span class="font-bold">Archived</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant pb-xs">
+<span class="text-on-surface-variant">Location:</span>
+<span class="font-bold">Santa Monica, CA</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant pb-xs">
+<span class="text-on-surface-variant">Profile Views:</span>
+<span class="font-bold">999,999,999</span>
+</div>
+</div>
+</div>
+<!-- Music Player -->
+<div class="bg-inverse-surface text-surface rounded-lg p-lg shadow-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/20 blur-3xl -z-0"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-md mb-md">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center animate-spin" style="animation-duration: 8s;">
+<span class="material-symbols-outlined text-white">album</span>
+</div>
+<div>
+<h3 class="font-label-md text-primary-fixed-dim leading-none">NOW PLAYING</h3>
+<p class="font-headline-md text-white text-[18px]">Panic! At The Disco - I Write Sins...</p>
+</div>
+</div>
+<div class="w-full bg-white/20 h-1 rounded-full mb-md overflow-hidden">
+<div class="bg-primary-container h-full w-2/3"></div>
+</div>
+<div class="flex justify-between items-center px-md">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-fixed">shuffle</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-fixed">skip_previous</span>
+<div class="bg-primary hover:bg-primary-container w-10 h-10 rounded-full flex items-center justify-center cursor-pointer transition-transform active:scale-90">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">pause</span>
+</div>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-fixed">skip_next</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-fixed">repeat</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Right Column: Content Canvas -->
+<div class="w-full lg:w-2/3 flex flex-col gap-lg">
+<!-- Hero Banner -->
+<div class="relative h-64 rounded-lg overflow-hidden shadow-lg group">
+
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent"></div>
+<div class="absolute bottom-lg left-lg right-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">A Place for Friends</h2>
+<p class="font-body-md text-on-surface-variant max-w-lg">The social blueprint that defined a generation. Custom HTML, glittering text, and the anxiety of the Top 8.</p>
+</div>
+</div>
+<!-- Glitter Graphics Fragment -->
+<section class="bg-surface-container-low rounded-lg p-lg border border-primary/20">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+<h2 class="font-headline-md text-headline-md text-primary">Glitter Fragments</h2>
+</div>
+<div class="flex flex-wrap gap-md">
+<div class="px-md py-base bg-white shadow-sm border border-outline-variant rounded-md transform -rotate-1 hover:rotate-0 transition-transform cursor-pointer relative overflow-hidden group">
+<div class="glitter-sparkle absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="font-label-md text-primary relative z-10 text-[20px] font-bold">♥ WELCOME TO MY WORLD ♥</span>
+</div>
+<div class="px-md py-base bg-white shadow-sm border border-outline-variant rounded-md transform rotate-2 hover:rotate-0 transition-transform cursor-pointer relative overflow-hidden group">
+<div class="glitter-sparkle absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="font-label-md text-tertiary relative z-10 text-[18px]">✨ [̲̅L][̲̅O][̲̅V][̲̅E] ✨</span>
+</div>
+<div class="px-md py-base bg-white shadow-sm border border-outline-variant rounded-md transform -rotate-3 hover:rotate-0 transition-transform cursor-pointer relative overflow-hidden group">
+<div class="glitter-sparkle absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="font-label-md text-secondary relative z-10 text-[16px]">~* Pimp My Profile *~</span>
+</div>
+</div>
+</section>
+<!-- Top 8 Bento Grid -->
+<section class="bg-surface-container-high rounded-lg p-lg shadow-inner">
+<div class="flex justify-between items-center mb-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">group</span>
+<h2 class="font-headline-md text-headline-md text-primary">Tom's Top 8</h2>
+</div>
+<span class="font-label-md text-outline hover:text-primary cursor-pointer">View All 1,209,341 Friends</span>
+</div>
+<div class="top8-grid">
+<!-- Top 8 Items -->
+<div class="flex flex-col items-center gap-xs group">
+<div class="w-full aspect-square rounded-md overflow-hidden border-2 border-white shadow-sm group-hover:shadow-md transition-all">
+<img alt="Friend 1" class="w-full h-full object-cover" data-alt="A candid, artistic portrait of a smiling woman in warm sunset lighting. The image has a soft-focus background of an urban park. The colors are dominated by warm oranges, deep ambers, and soft browns, aligning with the Radiant brand personality and a 2000s digital photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8CIfsTTdweV1JfuqCsjIbwk_cM2EVjWyRIbFBqtoUqXalgLoTHFFQPDbslS2wAjxFODi6p8RwuXmufHGJSKaeGAV96qFz_cqiXcRlEnTC0A8bGkCApPG9F4A9oNPKv0S0JYn3o274V0UfAxEI3nMkM6LZM3iT6oT4O-UrrQMPrHtgBgFqo4IQesgsuE_WBBXKwyNn_kVMRvRiGk6pCOvIaeFioGHgMcuUHBzPNO30YBhzE1YzEGhpapSSxjgYii9kUVRkxcJFBmZu"/>
+</div>
+<span class="font-label-md text-on-surface-variant group-hover:text-primary">Sarah</span>
+</div>
+<div class="flex flex-col items-center gap-xs group">
+<div class="w-full aspect-square rounded-md overflow-hidden border-2 border-white shadow-sm group-hover:shadow-md transition-all">
+<img alt="Friend 2" class="w-full h-full object-cover" data-alt="Close up portrait of a young man with a slight smile, illuminated by the cool blue light of a computer monitor in a dimly lit room. The aesthetic is clean and professional, using high-quality lighting that highlights textures. The color palette incorporates tertiary sky-blues and deep neutral shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlGjVfHiEjVvv-oMrTPfZyMzToZ6J1aR62j-euQm9MYbDwAHAFAsi2H1wpyj-XqhUpTs8yx6MfmMDqlm-m8e2rjPCqvTRG5EGW4GzFYmF_ZQsaelHSbjJiuapjcrTS9_1LCV8tfz1gGWtgY8_Ml78Czij_OK4cHlKVGhWhP-T17VM4vPs4TdApxP1kpCyRzERSC8HdW0EbMvl3R_D16evAADVTeV6XH15ud9xWwEQL3FFw1S-P4IBeV3FexpaeeY2_w1J9FBuDZSLL"/>
+</div>
+<span class="font-label-md text-on-surface-variant group-hover:text-primary">Mike</span>
+</div>
+<div class="flex flex-col items-center gap-xs group">
+<div class="w-full aspect-square rounded-md overflow-hidden border-2 border-white shadow-sm group-hover:shadow-md transition-all">
+<img alt="Friend 3" class="w-full h-full object-cover" data-alt="Portrait of a young woman with curly hair, wearing a retro-style denim jacket. The setting is a brightly lit, high-key studio with soft amber backlighting. The image feels airy and optimistic, utilizing the Aura Radiant system's primary amber and surface-bright color tokens for a modern yet nostalgic feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-oFvacOul_aE3PXTDvRirXHNDQFEZZpxFFVgnuLBFfdA5uuGK0V11mRiE3R_MJse0VUmWBr4PURmKq96u2zfA0IeL1fP920c0yvT63fOwqgn3tTPgdEkguVdfMRhv7K7Z0hqtwZT0Wgu_DfxK8zoxS6hrT4XUDWvmXP09Bgtg0VSNl2ZZpKPy0K0Wd2Y7_XFTqU9IFT4a6a3WnymbI-OvjjgRKd11p0Q373nxjh6aiGA1l9ijD2RyBHpZixd6yNKhmZqiej43902Y"/>
+</div>
+<span class="font-label-md text-on-surface-variant group-hover:text-primary">Jessica</span>
+</div>
+<div class="flex flex-col items-center gap-xs group">
+<div class="w-full aspect-square rounded-md overflow-hidden border-2 border-white shadow-sm group-hover:shadow-md transition-all">
+<img alt="Friend 4" class="w-full h-full object-cover" data-alt="A side-profile portrait of a man looking toward the horizon, styled with a grainy, film-like texture common in early 2000s social media. The color palette is earthy and grounded with rich browns and warm neutrals, set against a soft bokeh of a coastal landscape at dusk." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcG7Izk7rbwfQgu7QKJrva1Pe_S9hUmuiP8IdFQudwdsW5AC-Mu3ntONfk0Sw-gUUUG58Rt098TL1weS2jDXKGpWjstXXq39hn4Fo7UD-25BbbeSIA7N3-h3K4Kc5Zs-Okwtyu14EGG5363Ss_XHG1iJ8d1ktU6u_T0YdOgQBhvN-esLJqA5_fweiZdFsgCb7j1pfocggczl5L2Aogl-1y-qqMUSz7on1HZpOmsdLepEKt0jQ0v2pssCnzv6mbCk8ajcuSXluSfamf"/>
+</div>
+<span class="font-label-md text-on-surface-variant group-hover:text-primary">David</span>
+</div>
+<div class="flex flex-col items-center gap-xs group">
+<div class="w-full aspect-square rounded-md overflow-hidden border-2 border-white shadow-sm group-hover:shadow-md transition-all">
+<img alt="Friend 5" class="w-full h-full object-cover" data-alt="A vibrant portrait of a woman with bright aesthetic makeup, reflecting the colorful and creative side of early social media profiles. The lighting is professional and multi-directional, emphasizing the sky-blue and amber tones of the design system. The background is a soft, warm neutral studio setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1IXIV48gZrUjjNlu1yncPkz-gw9xM8FPvWbQl2bqd8NDJfNW1HtfB_RVfytC0wrZ8KOyPRzS8UgfIUTkFgBKgkgVx692p-P-73QxSRW0MamELpNzw1g18Sk--S130Hefz8AtPLbcC2UDkwzSEjKNmv-xvXS1jm6u2UNzcrwYbJnXo9-S7i6IPvRtS_YrmWT2mAnHCIaj7hoB9LNp2eATw98mVdGr3x3NsXYsTb_hlcQgQIdG98U91dX2PAKdEOa2U8Su3gQH9Kq2I"/>
+</div>
+<span class="font-label-md text-on-surface-variant group-hover:text-primary">Ashley</span>
+</div>
+<div class="flex flex-col items-center gap-xs group">
+<div class="w-full aspect-square rounded-md overflow-hidden border-2 border-white shadow-sm group-hover:shadow-md transition-all">
+<img alt="Friend 6" class="w-full h-full object-cover" data-alt="Stylized portrait of a man in a modern urban setting, wearing a simple white tee. The shot is high-contrast with deep shadows and bright primary-amber highlights from nearby neon lights. The mood is cool and confident, maintaining a professional but inviting Corporate Modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoO985nuRqokqWx8K-Qf8ErEN2ryZOMGUxlNEEf_zGu31eGqxo8XuyuuIKRtS2b-tqslEIX1VOBcs_okiSfdEVft3ID9pynhxwC5D5q-terokWCBBh933siYhd0tEml2RgOz-wvI8zVCMpgxA_PUdW7vnPxx7RlF2LugGK54jdP67af4VaM1npu0gsQrPGWvhB0NdnIM4JexZC0SNsgsdG0GTZQ5yCBNIphekBvXflLvEsRleqSVr89frQ8uJCw2hU-qMS-5MRsz0W"/>
+</div>
+<span class="font-label-md text-on-surface-variant group-hover:text-primary">Chris</span>
+</div>
+<div class="flex flex-col items-center gap-xs group">
+<div class="w-full aspect-square rounded-md overflow-hidden border-2 border-white shadow-sm group-hover:shadow-md transition-all">
+<img alt="Friend 7" class="w-full h-full object-cover" data-alt="A high-end lifestyle portrait of a woman laughing, captured with a shallow depth of field. The lighting is warm and golden-hour inspired, perfectly matching the primary and secondary amber tones of the Aura Radiant system. The image conveys pure joy and approachability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJaiprfl1kgjlfSX_Sy9uarzR_ukvykeCvuzuprTCLrrtkTYN2nHDDyb1m-zIrt5ThO0aCUQhaExUYOiT1HG5Ol2OZjUJubHZYh2KM1X-Ci2lEomTKsDJeKkA_NAsBg7Nw1E5BPs5vMa2pcEdaWqBpt1T-vZOkWkxvXZGyn_nUPb1RvCqh4vQj4Nd1p7r9Qp4ui5KWYtvUsVYMCLhiEmK--KnnMtZA0L37uMZrxOgmmL2x2aUs_L2JTbbkNBUIkQadoqgAf9PL7LMR"/>
+</div>
+<span class="font-label-md text-on-surface-variant group-hover:text-primary">Emily</span>
+</div>
+<div class="flex flex-col items-center gap-xs group">
+<div class="w-full aspect-square rounded-md overflow-hidden border-2 border-white shadow-sm group-hover:shadow-md transition-all">
+<img alt="Friend 8" class="w-full h-full object-cover" data-alt="A professional studio portrait of a man in a creative casual outfit. The lighting is soft and even, highlighting the clean lines of the design system. The color palette is anchored in surface-container and outline-variant tones, creating a grounded and reliable visual identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgYtaweY4zzRfFD85PSFo_aq3euc9dmv9qG7mi0YgbIrOLNCeMH530o3qO5_tqgTt6D25xJIel27g-scKhdmfkswRoAYvCLhCWWRP0AwSTCZfEfHO0p_eOUgUxLqUfpLRdc2FdZlI8FA1ooPXaibRdDQBZbi3RMe5JLpGa4IfnXLD4uunvnQm7gvGDnlxiU6qockiiahaQrd8ffes9P5dHlGdQJsuR4POGfwbLGljn2TB1jSFl1Vnz0KNtOyobg8yCxgfC6rNTq_-A"/>
+</div>
+<span class="font-label-md text-on-surface-variant group-hover:text-primary">Justin</span>
+</div>
+</div>
+</section>
+<!-- Blurbs / "About Me" -->
+<section class="bg-surface-container-lowest rounded-lg p-lg border border-outline-variant">
+<h3 class="font-headline-md text-headline-md text-primary mb-md">Tom's Blurbs</h3>
+<div class="space-y-lg">
+<div>
+<h4 class="font-label-md text-secondary uppercase mb-xs">About me:</h4>
+<p class="font-body-md text-on-surface">I'm just a guy who likes to make things. I started this place so we could all stay in touch. Hope you're enjoying your profile! If you have questions, just ask. I'm always around (literally, I'm everyone's first friend).</p>
+</div>
+<div>
+<h4 class="font-label-md text-secondary uppercase mb-xs">Who I'd like to meet:</h4>
+<p class="font-body-md text-on-surface">People who still remember how to write basic HTML and don't mind a little glitter on their page. Let's keep the web weird.</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-dim dark:bg-inverse-surface w-full px-lg py-xl mt-auto flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="text-center md:text-left">
+<span class="font-label-md text-label-md uppercase tracking-widest text-outline">Internet Graveyard</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">© 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.</p>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Terms of Decay</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Privacy Protocol</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Relic Licensing</a>
+</div>
+</footer>
+<script>
+        // Micro-interaction: Profile Picture Tilt
+        const profileCard = document.querySelector('aside .bg-surface-container div');
+        if (profileCard) {
+            profileCard.addEventListener('mousemove', (e) => {
+                const rect = profileCard.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const xc = rect.width / 2;
+                const yc = rect.height / 2;
+                const dx = x - xc;
+                const dy = y - yc;
+                profileCard.style.transform = `perspective(500px) rotateY(${dx / 20}deg) rotateX(${-dy / 20}deg)`;
+            });
+            profileCard.addEventListener('mouseleave', () => {
+                profileCard.style.transform = `perspective(500px) rotateY(0deg) rotateX(0deg) rotate(1deg)`;
+            });
+        }
+
+        // Fake music player interaction
+        const playBtn = document.querySelector('.bg-inverse-surface .bg-primary');
+        const playIcon = playBtn?.querySelector('.material-symbols-outlined');
+        const albumArt = document.querySelector('.bg-inverse-surface .animate-spin');
+        
+        let isPlaying = true;
+        playBtn?.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                playIcon.textContent = 'pause';
+                albumArt.style.animationPlayState = 'running';
+            } else {
+                playIcon.textContent = 'play_arrow';
+                albumArt.style.animationPlayState = 'paused';
+            }
+        });
+    </script>
+</body></html>

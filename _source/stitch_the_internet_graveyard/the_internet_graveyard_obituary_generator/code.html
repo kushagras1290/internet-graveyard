@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>THE GRAVEYARD | OBITUARY_RITUAL</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@300;400;500;600&amp;family=Geist:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#6bfb9a",
+                    "on-secondary": "#490080",
+                    "inverse-on-surface": "#2e3134",
+                    "surface-container-low": "#191c1f",
+                    "primary-fixed-dim": "#4de082",
+                    "on-primary-fixed": "#00210c",
+                    "on-primary": "#003919",
+                    "inverse-primary": "#006d36",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed-variant": "#930013",
+                    "on-surface": "#e1e2e7",
+                    "on-secondary-fixed-variant": "#6900b3",
+                    "on-secondary-fixed": "#2c0051",
+                    "surface-container-highest": "#323539",
+                    "on-error-container": "#ffdad6",
+                    "surface-container": "#1d2023",
+                    "surface-bright": "#37393d",
+                    "primary-fixed": "#6dfe9c",
+                    "secondary": "#ddb7ff",
+                    "outline": "#869486",
+                    "on-primary-fixed-variant": "#005227",
+                    "on-surface-variant": "#bccabb",
+                    "tertiary-fixed": "#ffdad7",
+                    "outline-variant": "#3d4a3e",
+                    "tertiary": "#ffd7d3",
+                    "secondary-container": "#6f00be",
+                    "secondary-fixed-dim": "#ddb7ff",
+                    "surface": "#111417",
+                    "tertiary-container": "#ffb0aa",
+                    "surface-container-high": "#282a2e",
+                    "tertiary-fixed-dim": "#ffb3ad",
+                    "on-secondary-container": "#d6a9ff",
+                    "error-container": "#93000a",
+                    "on-tertiary-container": "#a50318",
+                    "background": "#111417",
+                    "surface-tint": "#4de082",
+                    "on-tertiary": "#68000a",
+                    "secondary-fixed": "#f0dbff",
+                    "on-tertiary-fixed": "#410004",
+                    "on-primary-container": "#005e2d",
+                    "on-background": "#e1e2e7",
+                    "inverse-surface": "#e1e2e7",
+                    "surface-dim": "#111417",
+                    "surface-container-lowest": "#0c0e12",
+                    "on-error": "#690005",
+                    "surface-variant": "#323539",
+                    "primary-container": "#4ade80"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "unit": "4px",
+                    "container-max": "1440px",
+                    "section-gap": "160px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Space Grotesk"],
+                    "headline-lg": ["Space Grotesk"],
+                    "label-mono": ["IBM Plex Mono"],
+                    "body-lg": ["Geist"],
+                    "body-md": ["Geist"],
+                    "headline-md": ["Space Grotesk"],
+                    "headline-lg-mobile": ["Space Grotesk"],
+                    "display-lg": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-mono": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "display-lg": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #05070A;
+            color: #e1e2e7;
+            overflow-x: hidden;
+        }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            z-index: 60;
+        }
+
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(74, 222, 128, 0.05);
+            position: fixed;
+            top: 0;
+            z-index: 55;
+            pointer-events: none;
+            animation: scan 8s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .terminal-cursor::after {
+            content: '_';
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .ritual-container {
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(107, 251, 154, 0.1);
+        }
+
+        .glow-button {
+            box-shadow: 0 0 0px rgba(74, 222, 128, 0);
+            transition: all 0.3s ease;
+        }
+
+        .glow-button:hover {
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.4);
+        }
+
+        .glitch-focus:focus {
+            outline: none;
+            border-top: 1px solid #6bfb9a;
+            animation: glitch 0.2s ease-in-out;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .step-transition {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<div class="noise-overlay"></div>
+<div class="scanline"></div>
+<!-- Background Shader -->
+
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-surface/10 backdrop-blur-3xl border-b border-outline-variant/10 shadow-[0_0_15px_rgba(74,222,128,0.1)]">
+<div class="font-headline-md text-headline-md font-bold tracking-tighter text-primary">THE GRAVEYARD</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-label-mono text-label-mono text-primary font-bold transition-colors duration-300" href="#">Rituals</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Excavate</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Archive</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Legacy</a>
+</nav>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer active:scale-95 hover:text-primary transition-colors">history</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer active:scale-95 hover:text-primary transition-colors">settings</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative pt-32 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto min-h-screen">
+<div class="ritual-container max-w-3xl mx-auto bg-surface-container-lowest/40 p-8 md:p-12 rounded-none relative overflow-hidden" id="ritual-terminal">
+<!-- Header Info -->
+<div class="flex justify-between items-start mb-12">
+<div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight terminal-cursor">INITIATE_OBITUARY_RITUAL</h1>
+<p class="font-label-mono text-label-mono text-outline opacity-60 mt-2">TRANSCRIPTION_PROTOCOL_V4.02</p>
+</div>
+<div class="text-right font-label-mono text-label-mono text-primary/40 hidden sm:block">
+                    [0x44_AF_99]<br/>STATUS: AWAKE
+                </div>
+</div>
+<!-- Form Flow -->
+<form class="space-y-16" id="obituary-form">
+<!-- STEP 1: IDENTIFY_RELICT -->
+<section class="step-transition">
+<div class="flex items-center gap-4 mb-8">
+<span class="font-label-mono text-primary">01</span>
+<h2 class="font-label-caps text-label-caps text-on-surface">IDENTIFY_RELICT</h2>
+<div class="h-px flex-grow bg-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="group relative">
+<label class="font-label-mono text-[10px] text-primary mb-2 block uppercase tracking-widest">Product_Name</label>
+<div class="flex items-center text-primary font-label-mono border-t border-outline-variant/30 bg-surface/20">
+<span class="pl-2">&gt;</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface font-label-mono placeholder:text-outline-variant/50 py-3 glitch-focus" id="p-name" name="product_name" placeholder="e.g. GOOGLE_GLASS" required="" type="text"/>
+</div>
+</div>
+<div class="group relative">
+<label class="font-label-mono text-[10px] text-primary mb-2 block uppercase tracking-widest">Type</label>
+<div class="flex items-center text-primary font-label-mono border-t border-outline-variant/30 bg-surface/20">
+<span class="pl-2">&gt;</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface font-label-mono placeholder:text-outline-variant/50 py-3 glitch-focus" id="p-type" name="type" placeholder="e.g. HARDWARE" required="" type="text"/>
+</div>
+</div>
+</div>
+</section>
+<!-- STEP 2: CHRONOLOGY -->
+<section class="step-transition">
+<div class="flex items-center gap-4 mb-8">
+<span class="font-label-mono text-primary">02</span>
+<h2 class="font-label-caps text-label-caps text-on-surface">CHRONOLOGY</h2>
+<div class="h-px flex-grow bg-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="group relative">
+<label class="font-label-mono text-[10px] text-primary mb-2 block uppercase tracking-widest">Birth_Year</label>
+<div class="flex items-center text-primary font-label-mono border-t border-outline-variant/30 bg-surface/20">
+<span class="pl-2">&gt;</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface font-label-mono placeholder:text-outline-variant/50 py-3 glitch-focus" id="b-year" name="birth_year" placeholder="2013" required="" type="number"/>
+</div>
+</div>
+<div class="group relative">
+<label class="font-label-mono text-[10px] text-primary mb-2 block uppercase tracking-widest">Death_Year</label>
+<div class="flex items-center text-primary font-label-mono border-t border-outline-variant/30 bg-surface/20">
+<span class="pl-2">&gt;</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface font-label-mono placeholder:text-outline-variant/50 py-3 glitch-focus" id="d-year" name="death_year" placeholder="2015" required="" type="number"/>
+</div>
+</div>
+</div>
+</section>
+<!-- STEP 3: FATALITY -->
+<section class="step-transition">
+<div class="flex items-center gap-4 mb-8">
+<span class="font-label-mono text-primary">03</span>
+<h2 class="font-label-caps text-label-caps text-on-surface">FATALITY</h2>
+<div class="h-px flex-grow bg-outline-variant/30"></div>
+</div>
+<div class="group relative">
+<label class="font-label-mono text-[10px] text-primary mb-2 block uppercase tracking-widest">Cause_Of_Death</label>
+<div class="flex items-start text-primary font-label-mono border-t border-outline-variant/30 bg-surface/20">
+<span class="pl-2 pt-3">&gt;</span>
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-on-surface font-label-mono placeholder:text-outline-variant/50 py-3 glitch-focus resize-none" id="cause" name="cause" placeholder="Lack of privacy focus and high consumer price point..." required="" rows="4"></textarea>
+</div>
+</div>
+</section>
+<!-- STEP 4: TONE_RESONANCE -->
+<section class="step-transition">
+<div class="flex items-center gap-4 mb-8">
+<span class="font-label-mono text-primary">04</span>
+<h2 class="font-label-caps text-label-caps text-on-surface">TONE_RESONANCE</h2>
+<div class="h-px flex-grow bg-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+<label class="relative cursor-pointer group">
+<input checked="" class="peer sr-only" name="tone" type="radio" value="Dramatic"/>
+<div class="py-3 px-4 text-center font-label-mono text-xs border border-outline-variant/30 peer-checked:border-primary peer-checked:text-primary transition-all bg-surface/10 hover:bg-primary/5">Dramatic</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="tone" type="radio" value="Corporate"/>
+<div class="py-3 px-4 text-center font-label-mono text-xs border border-outline-variant/30 peer-checked:border-primary peer-checked:text-primary transition-all bg-surface/10 hover:bg-primary/5">Corporate</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="tone" type="radio" value="Sarcastic"/>
+<div class="py-3 px-4 text-center font-label-mono text-xs border border-outline-variant/30 peer-checked:border-primary peer-checked:text-primary transition-all bg-surface/10 hover:bg-primary/5">Sarcastic</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="tone" type="radio" value="Poetic"/>
+<div class="py-3 px-4 text-center font-label-mono text-xs border border-outline-variant/30 peer-checked:border-primary peer-checked:text-primary transition-all bg-surface/10 hover:bg-primary/5">Poetic</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="tone" type="radio" value="Cyberpunk"/>
+<div class="py-3 px-4 text-center font-label-mono text-xs border border-outline-variant/30 peer-checked:border-primary peer-checked:text-primary transition-all bg-surface/10 hover:bg-primary/5">Cyberpunk</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="tone" type="radio" value="Brutally Honest"/>
+<div class="py-3 px-4 text-center font-label-mono text-xs border border-outline-variant/30 peer-checked:border-primary peer-checked:text-primary transition-all bg-surface/10 hover:bg-primary/5">Brutally Honest</div>
+</label>
+</div>
+</section>
+<div class="pt-8">
+<button class="w-full py-6 border border-primary text-primary font-headline-md text-headline-md tracking-tighter hover:bg-primary hover:text-surface glow-button transition-all flex items-center justify-center gap-4 group" type="submit">
+                        SUMMON_EPITAPH
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">bolt</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Result Preview (Hidden initially) -->
+<div class="mt-section-gap hidden opacity-0 transition-opacity duration-1000" id="result-preview">
+<div class="max-w-4xl mx-auto space-y-12">
+<div class="text-center">
+<p class="font-label-mono text-primary mb-2">TRANSCRIPTION_COMPLETE</p>
+<h2 class="font-display-lg text-[64px] leading-tight tracking-tighter text-on-surface">DIGITAL_REMAINS_VERIFIED</h2>
+</div>
+<!-- Shareable Relic Card -->
+<div class="bg-surface border border-primary/20 p-8 md:p-16 relative overflow-hidden" id="relic-card">
+<div class="absolute top-0 right-0 p-4 font-label-mono text-xs text-primary/30 tracking-widest">RELIC_ID: <span id="card-id">#A7-992-K</span></div>
+<div class="flex flex-col md:flex-row gap-12 items-center md:items-start">
+<div class="w-48 h-48 md:w-64 md:h-64 border border-outline-variant/30 flex-shrink-0 bg-surface-container relative overflow-hidden p-2">
+<img class="w-full h-full object-cover grayscale opacity-60 hover:grayscale-0 transition-all duration-700" data-alt="A macro photograph of a discarded, dust-covered circuit board with one tiny LED still weakly glowing a spectral green. The lighting is dramatic and moody, with high-contrast shadows emphasizing the fine textures of the copper traces and aged plastic. The composition is artistic and minimalist, evoking a sense of digital mourning and technical decay in the haunting Internet Graveyard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCd4w3R_Xz1daKbC-2KVmls7oWvZtaHrY5ENlX0PwVsCPakWEAmaN81hTgW_uL2NdGAaHD1P4ALhA1cFZ16WCZgUq6mjvOzFUAbEjMJ6q5sdS_FoW4OaKGFckMpLP5L2MWYBuxqCMJmE8szjX3RwgeWlNHGxmY5m2vv6B6KGbhFohTkELqxOH4Dhv_EmHWGnEipL2yOEqEcVrDETAiVtvWzsPuvKecD0AqD3hj5yGfHgvzPW1Yr2IdF4hQg3Attlp8CbcomNDZn2mbq"/>
+<div class="absolute inset-0 border-[8px] border-surface"></div>
+</div>
+<div class="flex-grow space-y-8">
+<header>
+<div class="flex items-center gap-4 mb-2">
+<span class="font-label-mono text-primary text-sm tracking-widest" id="res-years">2013 — 2015</span>
+<div class="h-px flex-grow bg-primary/10"></div>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-white" id="res-name">GOOGLE_GLASS</h3>
+<p class="font-label-mono text-outline uppercase tracking-[0.2em]" id="res-type">HARDWARE // DISCONTINUED</p>
+</header>
+<div class="space-y-4">
+<p class="font-body-lg text-body-lg text-on-surface italic leading-relaxed" id="res-epitaph">
+                                    "A vision that blinked too soon. In the quiet halls of the datacenter, we remember the frames that watched a world that wasn't ready to be watched back."
+                                </p>
+</div>
+<div class="pt-8 flex gap-6">
+<button class="flex items-center gap-2 font-label-mono text-xs text-primary hover:underline">
+<span class="material-symbols-outlined text-sm">share</span> EXPORT_RITUAL
+                                </button>
+<button class="flex items-center gap-2 font-label-mono text-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">download</span> ARCHIVE_DATA
+                                </button>
+</div>
+</div>
+</div>
+<!-- Scanline Overlay on Card -->
+<div class="absolute inset-0 pointer-events-none border-[1px] border-white/5 opacity-10"></div>
+</div>
+<div class="flex justify-center">
+<button class="font-label-mono text-primary hover:tracking-widest transition-all" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                        -- RESTART_CEREMONY --
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-8 gap-4 mt-section-gap border-t border-outline-variant/10">
+<div class="font-label-mono text-label-mono text-outline">© 20XX DIGITAL AFTERLIFE FOUNDATION</div>
+<div class="flex gap-8">
+<a class="font-label-mono text-label-mono text-outline hover:text-primary underline underline-offset-4 transition-colors" href="#">Protocol</a>
+<a class="font-label-mono text-label-mono text-outline hover:text-primary underline underline-offset-4 transition-colors" href="#">Privacy</a>
+<a class="font-label-mono text-label-mono text-outline hover:text-primary underline underline-offset-4 transition-colors" href="#">Decommission</a>
+</div>
+<div class="text-primary font-label-mono text-xs tracking-widest opacity-40">SYSTEM_STABLE</div>
+</footer>
+<script>
+        document.getElementById('obituary-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect Data
+            const name = document.getElementById('p-name').value;
+            const type = document.getElementById('p-type').value;
+            const bYear = document.getElementById('b-year').value;
+            const dYear = document.getElementById('d-year').value;
+            const cause = document.getElementById('cause').value;
+            const tone = document.querySelector('input[name="tone"]:checked').value;
+
+            // Generate "Result"
+            document.getElementById('res-name').innerText = name.toUpperCase();
+            document.getElementById('res-type').innerText = `${type.toUpperCase()} // DECOMMISSIONED`;
+            document.getElementById('res-years').innerText = `${bYear} — ${dYear}`;
+            document.getElementById('card-id').innerText = '#' + Math.random().toString(36).substr(2, 6).toUpperCase();
+            
+            // Epitaph logic based on tone
+            let epitaph = "";
+            if (tone === "Dramatic") epitaph = `In the cold void of technological progress, ${name} stands as a silent sentinel. A ghost in the machine, silenced by ${cause}.`;
+            else if (tone === "Sarcastic") epitaph = `Well, that happened. ${name} tried its best, but apparently ${cause} was the final nail in a very expensive coffin. RIP, we guess.`;
+            else if (tone === "Corporate") epitaph = `Strategic realignment necessitates the sunsetting of ${name}. Following careful review of market factors including ${cause}, we have pivoted to legacy support.`;
+            else if (tone === "Poetic") epitaph = `A digital petal fallen in the autumn of innovation. ${name} drifted through our streams until ${cause} drew the final curtain of silence.`;
+            else if (tone === "Cyberpunk") epitaph = `Corpse-code on the wire. ${name} flatlined. Cause: ${cause}. The street has no memory for failed hardware.`;
+            else if (tone === "Brutally Honest") epitaph = `${name} died because of ${cause}. It's gone. Don't look back.`;
+
+            document.getElementById('res-epitaph').innerText = `"${epitaph}"`;
+
+            // Transition
+            const terminal = document.getElementById('ritual-terminal');
+            const result = document.getElementById('result-preview');
+            
+            terminal.classList.add('opacity-40');
+            result.classList.remove('hidden');
+            
+            setTimeout(() => {
+                result.classList.remove('opacity-0');
+                result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        });
+
+        // Micro-interactions for inputs
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.parentElement.classList.add('border-primary/50');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.parentElement.classList.remove('border-primary/50');
+            });
+        });
+    </script>
+</body></html>

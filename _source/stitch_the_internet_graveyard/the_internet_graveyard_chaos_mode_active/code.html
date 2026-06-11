@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>INTERNET GRAVEYARD // Digital Afterlife</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;600;700&amp;family=IBM+Plex+Mono:wght@300;400;500&amp;family=Geist:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#00210c",
+                        "surface": "#111417",
+                        "primary-fixed": "#6dfe9c",
+                        "primary-fixed-dim": "#4de082",
+                        "secondary-container": "#6f00be",
+                        "on-surface": "#e1e2e7",
+                        "surface-tint": "#4de082",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#bccabb",
+                        "on-secondary": "#490080",
+                        "on-primary": "#003919",
+                        "inverse-on-surface": "#2e3134",
+                        "tertiary-container": "#ffb0aa",
+                        "background": "#05070A",
+                        "surface-dim": "#111417",
+                        "surface-variant": "#323539",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-secondary-fixed": "#2c0051",
+                        "on-tertiary-fixed": "#410004",
+                        "secondary-fixed-dim": "#ddb7ff",
+                        "on-primary-container": "#005e2d",
+                        "on-secondary-container": "#d6a9ff",
+                        "surface-container-highest": "#323539",
+                        "primary-container": "#4ade80",
+                        "inverse-surface": "#e1e2e7",
+                        "on-primary-fixed-variant": "#005227",
+                        "outline-variant": "#3d4a3e",
+                        "surface-container-lowest": "#0c0e12",
+                        "outline": "#869486",
+                        "secondary-fixed": "#f0dbff",
+                        "surface-container-low": "#191c1f",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#a50318",
+                        "surface-container-high": "#282a2e",
+                        "on-background": "#e1e2e7",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "primary": "#6bfb9a",
+                        "surface-bright": "#37393d",
+                        "on-secondary-fixed-variant": "#6900b3",
+                        "surface-container": "#1d2023",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "secondary": "#ddb7ff",
+                        "on-tertiary": "#68000a",
+                        "on-error": "#690005",
+                        "inverse-primary": "#006d36",
+                        "tertiary": "#ffd7d3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "container-max": "1440px",
+                        "section-gap": "160px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "label-mono": ["IBM Plex Mono"],
+                        "headline-lg-mobile": ["Space Grotesk"],
+                        "display-lg": ["Space Grotesk"],
+                        "body-lg": ["Geist"],
+                        "body-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "label-mono": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #05070A;
+            color: #e1e2e7;
+            overflow-x: hidden;
+            cursor: none;
+            transition: filter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        body.chaos-active {
+            filter: hue-rotate(90deg) contrast(150%);
+        }
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBZQJkcMKJzj_nDOX5hzhQtMapnAhuAFmK--AlnoR_nQE8Bykfv5oU9GksiHlPxl_Ccp5OG1dW576KH3pE10uIuRgJtSByBKNc16MV7EMvn9BfDS5NEG5ftSZONa09rGe_uZgGa7cQoVdfkthBcaGRI014SfX3ZNk9It1zoPkxKx8KfqJaqjeQKjTjzfBcY9I0WvRWisUzoSxBJ5F6sxk_IZwsdsScmsB5gOe8lB6u8objh47VTGw-PvtzyumDItTlmTw6PnKHX3PTn);
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(107, 251, 154, 0.05);
+            position: fixed;
+            z-index: 9998;
+            pointer-events: none;
+            animation: scan 8s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: -5%; } 
+            100% { top: 105%; }
+        }
+        @keyframes flicker {
+            0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+                opacity: 1;
+                text-shadow: 0 0 10px rgba(107, 251, 154, 0.5);
+            } 20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+                opacity: 0.4;
+                text-shadow: none;
+            }
+        }
+        .flicker-text {
+            animation: flicker 3s infinite;
+        }
+        .ghost-particle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #6bfb9a;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            filter: blur(4px);
+            opacity: 0.6;
+            transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+        }
+        .ghost-particle.chaos {
+            animation: particle-glitch 0.2s steps(2) infinite;
+        }
+        @keyframes particle-glitch {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .tombstone-tilt {
+            transition: transform 0.2s ease-out;
+            transform-style: preserve-3d;
+        }
+        .tombstone-reveal {
+            opacity: 0;
+            transform: translateY(100px) rotateX(20deg);
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .tombstone-reveal.visible {
+            opacity: 1;
+            transform: translateY(0) rotateX(0);
+        }
+        .glitch-hover:hover {
+            animation: glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+        }
+        @keyframes glitch {
+            0% { transform: translate(0); } 
+            20% { transform: translate(-2px, 2px); } 
+            40% { transform: translate(-2px, -2px); } 
+            60% { transform: translate(2px, 2px); } 
+            80% { transform: translate(2px, -2px); } 
+            100% { transform: translate(0); }
+        }
+        .soul-pulse {
+            animation: soul-rise 2s ease-out infinite;
+        }
+        @keyframes soul-rise {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; filter: blur(2px); } 
+            100% { transform: translateY(-20px) scale(1.5); opacity: 0; filter: blur(8px); }
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-blink::after {
+            content: '_';
+            animation: blink 1s step-end infinite;
+        }
+        .terminal-indicator-pulse {
+            animation: indicator-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes indicator-pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .5; transform: scale(0.9); }
+        }
+
+        /* Chaos Mode Specific Animations */
+        @keyframes chaos-jitter {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            10% { transform: translate(-2px, 1px) rotate(-1deg); }
+            20% { transform: translate(1px, -2px) rotate(1deg); }
+            30% { transform: translate(-1px, 2px) rotate(0deg); }
+            40% { transform: translate(2px, -1px) rotate(1deg); }
+            50% { transform: translate(-2px, -2px) rotate(-1deg); }
+            60% { transform: translate(1px, 1px) rotate(1deg); }
+            70% { transform: translate(-1px, -1px) rotate(0deg); }
+            80% { transform: translate(2px, 2px) rotate(-1deg); }
+            90% { transform: translate(-2px, 1px) rotate(1deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .chaos-active .tombstone-tilt,
+        .chaos-active #terminal-window {
+            animation: chaos-jitter 0.2s infinite;
+        }
+
+        #bg-shader-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="font-body-md selection:bg-primary selection:text-on-primary">
+<div class="grain-overlay"></div>
+<div class="scanline"></div>
+<canvas id="bg-shader-canvas"></canvas>
+<!-- Cursor Trail Container -->
+<div id="cursor-container"></div>
+<!-- Terminal Command Palette -->
+<div class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-[#05070A]/80 backdrop-blur-xl p-4" id="terminal-palette">
+<div class="w-full max-w-2xl bg-surface-container-lowest border border-primary/30 rounded-lg shadow-[0_0_50px_rgba(107,251,154,0.15)] overflow-hidden transition-all duration-300" id="terminal-window">
+<!-- Terminal Header -->
+<div class="flex justify-between items-center px-4 py-2 bg-surface-container-high border-b border-primary/10">
+<div class="flex items-center gap-3">
+<div class="flex gap-1.5">
+<div class="w-2 h-2 rounded-full bg-error/40"></div>
+<div class="w-2 h-2 rounded-full bg-primary-fixed-dim/40"></div>
+<div class="w-2 h-2 rounded-full bg-primary/40"></div>
+</div>
+<span class="font-label-mono text-[10px] text-primary/60 tracking-widest uppercase">TERMINAL_ACCESS // LEVEL_01_ARCHIVIST</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary terminal-indicator-pulse"></span>
+<span class="font-label-mono text-[10px] text-primary uppercase">Connection Active</span>
+</div>
+</div>
+<!-- Terminal Body -->
+<div class="p-6 font-label-mono">
+<div class="space-y-4">
+<div class="text-primary/40 text-xs">
+<p>AVAILABLE COMMANDS:</p>
+<div class="grid grid-cols-2 gap-2 mt-2">
+<p>&gt;<span class="text-primary/60">help</span> - List commands</p>
+<p>&gt;<span class="text-primary/60">summon [slug]</span> - Find entry</p>
+<p>&gt;<span class="text-primary/60">archive</span> - Open database</p>
+<p>&gt;<span class="text-primary/60">chaos_mode</span> - Trigger instability</p>
+<p>&gt;<span class="text-primary/60">clear_fog</span> - Toggle shader</p>
+</div>
+</div>
+<div class="flex items-center gap-3 text-lg font-bold text-primary">
+<span class="flex-shrink-0">&gt;</span>
+<input autocomplete="off" class="w-full bg-transparent border-none focus:ring-0 p-0 text-primary placeholder:text-primary/20 uppercase font-label-mono" id="terminal-input" placeholder="awaiting_instruction..." type="text"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Navigation -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop py-4 bg-surface/30 backdrop-blur-xl border-b border-primary/10 shadow-[0_0_15px_rgba(107,251,154,0.1)]">
+<div class="font-headline-md text-headline-md text-primary uppercase tracking-tighter animate-pulse">INTERNET GRAVEYARD</div>
+<div class="hidden md:flex items-center gap-gutter">
+<a class="text-primary font-bold border-b border-primary font-label-mono text-label-mono py-1" href="#">ARCHIVES</a>
+<a class="text-on-surface-variant font-label-mono text-label-mono hover:text-primary hover:bg-primary/5 transition-all duration-300 py-1" href="#">CHAMBERS</a>
+<a class="text-on-surface-variant font-label-mono text-label-mono hover:text-primary hover:bg-primary/5 transition-all duration-300 py-1" href="#">RITUALS</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:scale-110 transition-transform" id="volume-toggle">volume_up</button>
+<button class="material-symbols-outlined text-primary hover:scale-110 transition-transform" id="terminal-trigger">terminal</button>
+</div>
+</nav>
+<main class="relative z-10 pt-32">
+<!-- Hero Section -->
+<section class="min-h-screen flex flex-col items-center justify-center text-center px-margin-mobile md:px-margin-desktop">
+<div class="max-w-5xl space-y-8">
+<span class="font-label-mono text-label-mono text-primary tracking-[0.4em] uppercase opacity-60 block">ESTABLISHED 1983 - ∞</span>
+<h1 class="font-display-lg text-display-lg text-primary flicker-text leading-[0.9] uppercase tracking-tighter">
+                    THE INTERNET <br/> GRAVEYARD
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto opacity-80">
+                    A resting place for dead apps, abandoned platforms, and digital ghosts. We preserve the fragments of code left behind in the void of the modern web.
+                </p>
+<div class="pt-12 flex flex-wrap justify-center gap-6">
+<button class="px-8 py-3 border border-primary text-primary font-label-mono text-label-mono uppercase tracking-widest hover:bg-primary hover:text-on-primary-fixed transition-all duration-500 group">
+                        Enter the Crypt
+                    </button>
+<button class="px-8 py-3 bg-surface-container-high text-on-surface-variant font-label-mono text-label-mono uppercase tracking-widest hover:text-primary transition-all duration-500 border border-transparent hover:border-primary/20">
+                        View Rituals
+                    </button>
+</div>
+</div>
+<div class="absolute bottom-10 animate-bounce opacity-40">
+<span class="material-symbols-outlined text-primary text-4xl">expand_more</span>
+</div>
+</section>
+<!-- Tombstones Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="archives">
+<div class="flex flex-col items-start mb-24">
+<h2 class="font-headline-lg text-headline-lg text-primary uppercase mb-4">RECENT DEPARTURES</h2>
+<div class="h-1 w-24 bg-primary"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Tombstone 1 -->
+<div class="tombstone-reveal tombstone-tilt tombstone-card group relative bg-surface/40 backdrop-blur-2xl border border-primary/10 p-8 rounded-lg hover:border-primary/40 transition-all duration-500">
+<div class="absolute top-4 right-4 font-label-mono text-[10px] text-primary opacity-40">ID: 0x442_GMAIL</div>
+<div class="mb-12">
+<span class="font-label-mono text-label-mono text-primary/60">2014 — 2019</span>
+<h3 class="font-headline-md text-headline-md text-primary mt-2 glitch-hover">GhostMail</h3>
+</div>
+<p class="font-body-md text-on-surface-variant mb-12">
+                        "Killed by inbox overload and investor silence. The ghosts of unread messages still echo in the cache."
+                    </p>
+<div class="flex justify-between items-center">
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-primary/10 border border-primary/20 text-[10px] font-label-mono text-primary rounded">STALE</span>
+<span class="px-2 py-1 bg-error/10 border border-error/20 text-[10px] font-label-mono text-error rounded">DEAD</span>
+</div>
+<button class="upvote-btn flex flex-col items-center relative group">
+<span class="material-symbols-outlined text-primary group-hover:scale-125 transition-transform">favorite</span>
+<span class="text-[10px] font-label-mono text-primary mt-1">4.2K</span>
+<div class="soul-container absolute inset-0 flex justify-center items-center pointer-events-none"></div>
+</button>
+</div>
+</div>
+<!-- Tombstone 2 -->
+<div class="tombstone-reveal tombstone-tilt tombstone-card group relative bg-surface/40 backdrop-blur-2xl border border-primary/10 p-8 rounded-lg hover:border-primary/40 transition-all duration-500" style="transition-delay: 150ms;">
+<div class="absolute top-4 right-4 font-label-mono text-[10px] text-primary opacity-40">ID: 0x981_404S</div>
+<div class="mb-12">
+<span class="font-label-mono text-label-mono text-primary/60">2012 — 2016</span>
+<h3 class="font-headline-md text-headline-md text-primary mt-2 glitch-hover">404 Social</h3>
+</div>
+<p class="font-body-md text-on-surface-variant mb-12">
+                        "Nobody could find their friends, including the backend. A network of shadows searching for a server."
+                    </p>
+<div class="flex justify-between items-center">
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-primary/10 border border-primary/20 text-[10px] font-label-mono text-primary rounded">LOST</span>
+<span class="px-2 py-1 bg-error/10 border border-error/20 text-[10px] font-label-mono text-error rounded">DEAD</span>
+</div>
+<button class="upvote-btn flex flex-col items-center relative group">
+<span class="material-symbols-outlined text-primary group-hover:scale-125 transition-transform">favorite</span>
+<span class="text-[10px] font-label-mono text-primary mt-1">8.1K</span>
+<div class="soul-container absolute inset-0 flex justify-center items-center pointer-events-none"></div>
+</button>
+</div>
+</div>
+<!-- Tombstone 3 -->
+<div class="tombstone-reveal tombstone-tilt tombstone-card group relative bg-surface/40 backdrop-blur-2xl border border-primary/10 p-8 rounded-lg hover:border-primary/40 transition-all duration-500" style="transition-delay: 300ms;">
+<div class="absolute top-4 right-4 font-label-mono text-[10px] text-primary opacity-40">ID: 0x773_PFARM</div>
+<div class="mb-12">
+<span class="font-label-mono text-label-mono text-primary/60">2009 — 2015</span>
+<h3 class="font-headline-md text-headline-md text-primary mt-2 glitch-hover">PixelFarm</h3>
+</div>
+<p class="font-body-md text-on-surface-variant mb-12">
+                        "Flash died and took the crops with it. Infinite virtual acres left to the rot of bit-decay."
+                    </p>
+<div class="flex justify-between items-center">
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-primary/10 border border-primary/20 text-[10px] font-label-mono text-primary rounded">PXL</span>
+<span class="px-2 py-1 bg-error/10 border border-error/20 text-[10px] font-label-mono text-error rounded">DEAD</span>
+</div>
+<button class="upvote-btn flex flex-col items-center relative group">
+<span class="material-symbols-outlined text-primary group-hover:scale-125 transition-transform">favorite</span>
+<span class="text-[10px] font-label-mono text-primary mt-1">2.5M</span>
+<div class="soul-container absolute inset-0 flex justify-center items-center pointer-events-none"></div>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-section-gap px-margin-mobile flex flex-col items-center text-center">
+<div class="w-full h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent mb-24"></div>
+<h2 class="font-display-lg text-headline-lg md:text-display-lg text-on-surface uppercase mb-8">BURY YOUR PLATFORM</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-12">
+                Submit a defunct service for permanent preservation in the graveyard's digital archives.
+            </p>
+<div class="flex items-center gap-2 font-label-mono text-primary mb-8 border-b border-primary/20 pb-2">
+<span class="material-symbols-outlined">chevron_right</span>
+<input class="bg-transparent border-none focus:ring-0 text-primary placeholder:text-primary/20 uppercase" placeholder="SERVICE_NAME_0x..." type="text"/>
+</div>
+<button class="px-12 py-4 bg-primary text-on-primary-fixed font-label-mono text-label-mono font-bold tracking-widest hover:skew-x-3 transition-transform">
+                INITIATE_BURIAL
+            </button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-20 px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter bg-surface-container-lowest border-t border-error/20">
+<div class="text-label-caps font-label-caps text-error">CONNECTION LOST // SYSTEM_FAILURE_0x000</div>
+<div class="flex gap-8">
+<a class="text-outline font-label-mono text-label-mono hover:text-error hover:line-through transition-colors" href="#">LOGOUT</a>
+<a class="text-outline font-label-mono text-label-mono hover:text-error hover:line-through transition-colors" href="#">REBOOT</a>
+<a class="text-outline font-label-mono text-label-mono hover:text-error hover:line-through transition-colors" href="#">REST_IN_PIXELS</a>
+</div>
+<div class="text-on-tertiary-fixed-variant font-label-mono text-label-mono opacity-50">
+            © 2024 NO_RIGHTS_RESERVED
+        </div>
+</footer>
+<script>
+        // Global State
+        let isChaosMode = false;
+        let isSoundOn = true;
+
+        // Custom Cursor Trail
+        const cursorContainer = document.getElementById('cursor-container');
+        document.addEventListener('mousemove', (e) => {
+            const particleCount = isChaosMode ? 3 : 1;
+            
+            for(let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'ghost-particle';
+                if (isChaosMode) {
+                    particle.classList.add('chaos');
+                    particle.style.background = Math.random() > 0.5 ? '#6bfb9a' : '#ffb4ab';
+                }
+                particle.style.left = e.clientX + 'px';
+                particle.style.top = e.clientY + 'px';
+                cursorContainer.appendChild(particle);
+
+                setTimeout(() => {
+                    const drift = isChaosMode ? 100 : 50;
+                    particle.style.transform = `scale(${isChaosMode ? 0.2 : 0.1}) translateY(${Math.random() * -drift}px) translateX(${(Math.random() - 0.5) * drift}px)`;
+                    particle.style.opacity = '0';
+                }, 50);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 800);
+            }
+        });
+
+        // Chaos Mode Toggler
+        const toggleChaosMode = () => {
+            isChaosMode = !isChaosMode;
+            document.body.classList.toggle('chaos-active', isChaosMode);
+            
+            if (isSoundOn) {
+                // Sound hint placeholder - in a real env, you'd trigger a buffer
+                console.log(isChaosMode ? "Playing modem-screech..." : "Restoring signal...");
+            }
+        };
+
+        // Volume Toggle
+        document.getElementById('volume-toggle').addEventListener('click', function() {
+            isSoundOn = !isSoundOn;
+            this.textContent = isSoundOn ? 'volume_up' : 'volume_off';
+        });
+
+        // Tombstone Reveal on Scroll
+        const observerOptions = { threshold: 0.2 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.tombstone-reveal').forEach(el => observer.observe(el));
+
+        // 3D Tilt Effect
+        document.querySelectorAll('.tombstone-tilt').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const xc = rect.width / 2;
+                const yc = rect.height / 2;
+                const dx = x - xc;
+                const dy = y - yc;
+                card.style.transform = `perspective(1000px) rotateY(${dx / 15}deg) rotateX(${-dy / 15}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1)`;
+            });
+        });
+
+        // Digital Soul Animation
+        document.querySelectorAll('.upvote-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const soulContainer = this.querySelector('.soul-container');
+                for(let i = 0; i < 5; i++) {
+                    const soul = document.createElement('span');
+                    soul.className = 'material-symbols-outlined soul-pulse absolute text-primary';
+                    soul.textContent = 'blur_on';
+                    soul.style.left = `${Math.random() * 40 - 20}px`;
+                    soul.style.animationDelay = `${Math.random() * 0.5}s`;
+                    soulContainer.appendChild(soul);
+                    
+                    setTimeout(() => soul.remove(), 2000);
+                }
+            });
+        });
+
+        // Terminal Command Palette Logic
+        const terminalPalette = document.getElementById('terminal-palette');
+        const terminalInput = document.getElementById('terminal-input');
+        const terminalTrigger = document.getElementById('terminal-trigger');
+
+        const toggleTerminal = () => {
+            terminalPalette.classList.toggle('hidden');
+            if (!terminalPalette.classList.contains('hidden')) {
+                terminalInput.focus();
+            }
+        };
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === '`') {
+                e.preventDefault();
+                toggleTerminal();
+            }
+            if (e.key === 'Escape' && !terminalPalette.classList.contains('hidden')) {
+                toggleTerminal();
+            }
+        });
+
+        terminalTrigger.addEventListener('click', toggleTerminal);
+
+        terminalInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const command = terminalInput.value.trim().toLowerCase();
+                terminalInput.value = '';
+
+                if (command === 'chaos_mode' || command.startsWith('summon')) {
+                    toggleChaosMode();
+                    if (command === 'chaos_mode') {
+                        toggleTerminal();
+                        return;
+                    }
+                }
+
+                switch(command) {
+                    case 'help':
+                        alert('Available: help, summon [slug], archive, chaos_mode, clear_fog');
+                        break;
+                    case 'archive':
+                        document.getElementById('archives').scrollIntoView({ behavior: 'smooth' });
+                        toggleTerminal();
+                        break;
+                    case 'clear_fog':
+                        const canvas = document.getElementById('bg-shader-canvas');
+                        canvas.style.opacity = canvas.style.opacity === '0' ? '1' : '0';
+                        toggleTerminal();
+                        break;
+                    case 'exit':
+                        toggleTerminal();
+                        break;
+                    default:
+                        if(command.startsWith('summon ')) {
+                            alert(`Summoning sequence initiated for: ${command.split(' ')[1]}`);
+                            toggleTerminal();
+                        } else if (command !== 'chaos_mode') {
+                            terminalInput.placeholder = "COMMAND_NOT_FOUND";
+                            setTimeout(() => terminalInput.placeholder = "awaiting_instruction...", 1500);
+                        }
+                }
+            }
+        });
+
+        terminalPalette.addEventListener('click', (e) => {
+            if (e.target === terminalPalette) {
+                toggleTerminal();
+            }
+        });
+
+        // Chaos Glitch Shader Implementation
+        const canvas = document.getElementById('bg-shader-canvas');
+        const gl = canvas.getContext('webgl');
+
+        const vertexSource = `
+            attribute vec2 position;
+            varying vec2 v_texCoord;
+            void main() {
+                v_texCoord = position * 0.5 + 0.5;
+                v_texCoord.y = 1.0 - v_texCoord.y;
+                gl_Position = vec4(position, 0.0, 1.0);
+            }
+        `;
+
+        const fragmentSource = `
+            precision highp float;
+            uniform float u_time;
+            uniform vec2 u_resolution;
+            uniform vec2 u_mouse;
+            uniform float u_glitch_mode;
+            varying vec2 v_texCoord;
+
+            float hash(vec2 p) {
+                p = fract(p * vec2(123.34, 456.21));
+                p += dot(p, p + 45.32);
+                return fract(p.x * p.y);
+            }
+
+            float noise(vec2 p) {
+                vec2 i = floor(p);
+                vec2 f = fract(p);
+                float a = hash(i);
+                float b = hash(i + vec2(1.0, 0.0));
+                float c = hash(i + vec2(0.0, 1.0));
+                float d = hash(i + vec2(1.0, 1.0));
+                vec2 u = f * f * (3.0 - 2.0 * f);
+                return mix(a, b, u.x) + (c - a) * u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+            }
+
+            void main() {
+                vec2 uv = v_texCoord;
+                
+                // Chaos Multiplier
+                float chaos = mix(1.0, 5.0, u_glitch_mode);
+                
+                // Glitch timing
+                float glitchTime = u_time * (0.5 * chaos);
+                float glitchStrength = step(0.95 - (0.2 * u_glitch_mode), hash(vec2(floor(glitchTime * 20.0), 0.0)));
+                
+                // Scanline distortion
+                float scanline = sin(uv.y * 10.0 + u_time * 20.0) * glitchStrength * 0.08 * chaos;
+                uv.x += scanline;
+                
+                // Blocky noise
+                float blockNoise = noise(floor(uv * vec2(10.0, 40.0)) + u_time * 5.0);
+                float blockGlitch = step(0.9 - (0.3 * u_glitch_mode), blockNoise) * glitchStrength;
+                
+                // Base Color (Deep Navy)
+                vec3 color_bg = vec3(0.02, 0.03, 0.04);
+                // Ghost Green
+                vec3 color_ghost = vec3(0.29, 0.87, 0.5);
+                // Corrupted Red
+                vec3 color_err = vec3(1.0, 0.2, 0.2);
+                
+                vec3 final_color = color_bg;
+                
+                // Fog drift
+                float fog = noise(uv * 3.0 + u_time * 0.1);
+                final_color = mix(final_color, color_ghost * 0.2, fog);
+                
+                // Add glitch flashes
+                vec3 glitch_color = mix(color_err, vec3(1.0, 1.0, 1.0), sin(u_time * 50.0));
+                final_color = mix(final_color, glitch_color * 0.5, blockGlitch);
+                
+                // Scanline stripes
+                float stripe = sin(uv.y * 500.0) * (0.02 + 0.05 * u_glitch_mode);
+                final_color -= stripe;
+                
+                // Mouse glow
+                vec2 p = uv * 2.0 - 1.0;
+                p.x *= u_resolution.x / u_resolution.y;
+                vec2 m = (u_mouse / u_resolution) * 2.0 - 1.0;
+                m.x *= u_resolution.x / u_resolution.y;
+                float glow = (0.05 + (0.1 * u_glitch_mode)) / length(p - m);
+                final_color += color_ghost * glow * (1.0 + glitchStrength);
+
+                gl_FragColor = vec4(final_color, 1.0);
+            }
+        `;
+
+        const createShader = (gl, type, source) => {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            return shader;
+        };
+
+        const program = gl.createProgram();
+        gl.attachShader(program, createShader(gl, gl.VERTEX_SHADER, vertexSource));
+        gl.attachShader(program, createShader(gl, gl.FRAGMENT_SHADER, fragmentSource));
+        gl.linkProgram(program);
+
+        const positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+        const positionLocation = gl.getAttribLocation(program, 'position');
+        const timeLocation = gl.getUniformLocation(program, 'u_time');
+        const resolutionLocation = gl.getUniformLocation(program, 'u_resolution');
+        const mouseLocation = gl.getUniformLocation(program, 'u_mouse');
+        const glitchLocation = gl.getUniformLocation(program, 'u_glitch_mode');
+
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', e => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        const render = (time) => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+
+            gl.useProgram(program);
+            gl.enableVertexAttribArray(positionLocation);
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            gl.uniform1f(timeLocation, time * 0.001);
+            gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+            gl.uniform2f(mouseLocation, mouseX, canvas.height - mouseY);
+            gl.uniform1f(glitchLocation, isChaosMode ? 1.0 : 0.0);
+
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            requestAnimationFrame(render);
+        };
+
+        requestAnimationFrame(render);
+    </script>
+</body></html>

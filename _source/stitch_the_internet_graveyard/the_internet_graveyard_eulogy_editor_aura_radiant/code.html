@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Eulogy Editor | Internet Graveyard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&family=Domine:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&family=Bodoni+Moda:wght@100..900&family=Domine:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#e7d7c8",
+                        "outline": "#857460",
+                        "on-secondary-container": "#795420",
+                        "secondary": "#7d5722",
+                        "on-error": "#ffffff",
+                        "primary-container": "#ffa808",
+                        "on-tertiary-fixed-variant": "#004d64",
+                        "on-tertiary-fixed": "#001f2a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#845400",
+                        "primary-fixed-dim": "#ffb958",
+                        "tertiary-fixed": "#bde9ff",
+                        "surface-variant": "#f0e0d0",
+                        "surface-container-highest": "#f0e0d0",
+                        "on-primary-fixed-variant": "#643f00",
+                        "tertiary": "#006684",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#005168",
+                        "surface-container-low": "#fff1e5",
+                        "surface": "#fff8f4",
+                        "on-background": "#221a11",
+                        "inverse-surface": "#382f24",
+                        "surface-bright": "#fff8f4",
+                        "on-secondary-fixed-variant": "#62400c",
+                        "on-primary-container": "#694200",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#f5e6d6",
+                        "on-primary-fixed": "#2a1800",
+                        "outline-variant": "#d8c3ac",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#ffddb6",
+                        "primary-fixed": "#ffddb5",
+                        "on-surface": "#221a11",
+                        "inverse-primary": "#ffb958",
+                        "surface-tint": "#845400",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#f0be7f",
+                        "on-surface-variant": "#534433",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#66d3ff",
+                        "on-secondary-fixed": "#2a1800",
+                        "background": "#fff8f4",
+                        "secondary-container": "#ffcb8b",
+                        "surface-container": "#fbebdb",
+                        "tertiary-container": "#0bc9ff",
+                        "inverse-on-surface": "#feeede"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "8px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Arimo"],
+                        "label-md": ["Bodoni Moda"],
+                        "headline-md": ["Arimo"],
+                        "body-md": ["Domine"],
+                        "body-lg": ["Domine"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Domine', serif; background-color: #fff8f4; color: #221a11; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .stone-preview {
+            background: linear-gradient(135deg, #e7d7c8 0%, #d8c3ac 100%);
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.05), 10px 10px 30px rgba(129, 117, 104, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .stone-preview::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("https://www.transparenttextures.com/patterns/granite.png");
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        .etched-text {
+            color: rgba(34, 26, 17, 0.7);
+            text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.4), -1px -1px 1px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-low shadow-sm flex justify-between items-center px-lg py-md w-full sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</span>
+</div>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terminal</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-primary p-xs hover:bg-surface-variant rounded-full transition-all">account_circle</button>
+</div>
+</header>
+<main class="flex-grow container mx-auto px-gutter py-xl">
+<div class="flex flex-col lg:flex-row gap-xl">
+<!-- Editor Column -->
+<div class="w-full lg:w-3/5 space-y-lg">
+<div class="space-y-xs">
+<h1 class="font-headline-lg text-headline-lg text-primary">The Final Script</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Archivist session: Drafting perpetual records for the deceased entity.</p>
+</div>
+<!-- Bento Grid Editor -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Text Fields -->
+<div class="md:col-span-2 bg-white rounded-lg p-lg shadow-sm border border-outline-variant space-y-md">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-outline">Subject Identity</label>
+<input class="w-full bg-surface-container-lowest border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-md p-md font-headline-md text-headline-md text-primary" id="subject-name" placeholder="Name of the Deceased" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-outline">Eulogy Body</label>
+<textarea class="w-full bg-surface-container-lowest border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-md p-md font-body-md text-body-md text-on-surface" id="eulogy-body" placeholder="Enter the final words here..." rows="8"></textarea>
+</div>
+</div>
+<!-- Tone Presets -->
+<div class="bg-surface-container rounded-lg p-lg border border-outline-variant">
+<h3 class="font-label-md text-label-md text-primary mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">neurology</span> Tone Presets
+                        </h3>
+<div class="flex flex-col gap-sm">
+<button class="tone-btn w-full text-left px-md py-sm rounded-full border border-outline bg-white hover:bg-primary-container hover:text-on-primary-container transition-all font-label-md text-label-md" onclick="applyTone('corporate')">Corporate Sanitized</button>
+<button class="tone-btn w-full text-left px-md py-sm rounded-full border border-outline bg-white hover:bg-primary-container hover:text-on-primary-container transition-all font-label-md text-label-md" onclick="applyTone('poetic')">Gothic Poetic</button>
+<button class="tone-btn w-full text-left px-md py-sm rounded-full border border-outline bg-white hover:bg-primary-container hover:text-on-primary-container transition-all font-label-md text-label-md" onclick="applyTone('sarcastic')">System Sarcastic</button>
+</div>
+</div>
+<!-- Metadata -->
+<div class="bg-surface-container-high rounded-lg p-lg border border-outline-variant space-y-md">
+<h3 class="font-label-md text-label-md text-primary mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span> Temporal Context
+                        </h3>
+<div class="grid grid-cols-2 gap-sm">
+<div class="space-y-xs">
+<label class="text-[10px] uppercase font-bold text-outline">Genesis</label>
+<input class="w-full bg-transparent border-b border-outline-variant focus:border-primary p-xs font-label-md text-label-md" id="date-birth" placeholder="2004" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="text-[10px] uppercase font-bold text-outline">Sunset</label>
+<input class="w-full bg-transparent border-b border-outline-variant focus:border-primary p-xs font-label-md text-label-md" id="date-death" placeholder="2024" type="text"/>
+</div>
+</div>
+<div class="pt-sm">
+<button class="w-full bg-primary text-on-primary font-label-md py-md rounded-full hover:shadow-lg active:scale-95 transition-all">Commit to Archive</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Preview Column -->
+<div class="w-full lg:w-2/5 flex flex-col">
+<div class="sticky top-24 space-y-md">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-on-surface">Live Tombstone</h2>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed text-[12px] font-bold px-sm py-xs rounded-full uppercase tracking-tighter">Radiant Preview</span>
+</div>
+<!-- Tombstone Visualizer -->
+<div class="stone-preview w-full aspect-[3/4] rounded-t-full border-[12px] border-surface-dim flex flex-col items-center pt-xl px-xl text-center">
+<div class="w-24 h-24 rounded-full border-2 border-outline-variant mb-lg overflow-hidden bg-surface-variant flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A cinematic, high-contrast black and white portrait of a vintage computer monitor glowing in a dark, atmospheric room. The light from the screen creates soft highlights on the surrounding dusty surfaces, evoking a sense of technological nostalgia and quiet melancholy. The aesthetic is clean and modern yet deeply grounded in the theme of digital memory and loss, with a professional light-mode influence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlGp-ncfKj_3F2xojzHgdLJlzp4-cQ5b8DutPKdmft71qNWSoCoxrdCc5wSrttoUP4iLBp857y265mKITWLCMOH10WgZP2-WPuJ0hWBTpMpHlwMgAuumo2CMz0VhvJfWMmkHOXaLHSmk5j6acFbNM-B0VJPGwUujGjD4A08VEMBbPD-n9YTk5qJxzSCKtsrKHFWWiEF6CbEJhQHA7TivXGaAhRs-_pOztQdtYjLAP9rL3NYGvZhyLDLZSbwVHCalaGSiWtSk76XUlj"/>
+</div>
+<div class="space-y-md w-full">
+<h3 class="font-headline-lg text-headline-lg etched-text uppercase tracking-widest" id="preview-name">User_01</h3>
+<div class="font-label-md text-label-md text-outline italic" id="preview-dates">2004 — 2024</div>
+<div class="w-16 h-px bg-outline-variant mx-auto my-md"></div>
+<p class="font-body-md text-body-md etched-text leading-relaxed" id="preview-body">
+                                The data has ceased processing. 
+                                A legacy etched in cold silicon, 
+                                now warming under the Radiant sun.
+                            </p>
+</div>
+<div class="absolute bottom-8 left-0 right-0 flex justify-center">
+<span class="material-symbols-outlined text-outline-variant text-[48px] opacity-20">cloud_done</span>
+</div>
+</div>
+<div class="p-md bg-surface-container-low rounded-lg border border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface-variant flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">info</span>
+                            This preview uses standard 'Radiant Stone' haptics and etching styles.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-dim border-t border-outline-variant w-full px-lg py-xl mt-auto flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex flex-col gap-xs">
+<span class="font-label-md text-label-md uppercase tracking-widest text-outline">Internet Graveyard</span>
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.</p>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Terms of Decay</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Privacy Protocol</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Relic Licensing</a>
+</div>
+</footer>
+<script>
+        const nameInput = document.getElementById('subject-name');
+        const bodyInput = document.getElementById('eulogy-body');
+        const birthInput = document.getElementById('date-birth');
+        const deathInput = document.getElementById('date-death');
+
+        const previewName = document.getElementById('preview-name');
+        const previewBody = document.getElementById('preview-body');
+        const previewDates = document.getElementById('preview-dates');
+
+        function updatePreview() {
+            previewName.innerText = nameInput.value || "User_01";
+            previewBody.innerText = bodyInput.value || "The data has ceased processing. A legacy etched in cold silicon, now warming under the Radiant sun.";
+            previewDates.innerText = `${birthInput.value || "2004"} — ${deathInput.value || "2024"}`;
+        }
+
+        nameInput.addEventListener('input', updatePreview);
+        bodyInput.addEventListener('input', updatePreview);
+        birthInput.addEventListener('input', updatePreview);
+        deathInput.addEventListener('input', updatePreview);
+
+        const tones = {
+            corporate: {
+                name: "Legacy Internal Memo",
+                body: "Effective immediately, the subject has transitioned to non-active status. We acknowledge their service to the network and conclude all pending processes. Their contribution has been indexed."
+            },
+            poetic: {
+                name: "Dusk Participant",
+                body: "A phantom limb of the internet, now severed. They walked through corridors of glass and light, leaving only echoes in the cache. May the servers sing them to sleep."
+            },
+            sarcastic: {
+                name: "404: Person Not Found",
+                body: "They spent 15 years clicking 'I am not a robot' only to finally fail the ultimate captcha. System shutdown successful. No backup detected. Goodbye, flesh-unit."
+            }
+        };
+
+        function applyTone(toneKey) {
+            const tone = tones[toneKey];
+            bodyInput.value = tone.body;
+            updatePreview();
+
+            // Visual feedback for button
+            const btns = document.querySelectorAll('.tone-btn');
+            btns.forEach(b => b.classList.remove('bg-primary-container', 'text-on-primary-container'));
+            event.currentTarget.classList.add('bg-primary-container', 'text-on-primary-container');
+        }
+    </script>
+</body></html>

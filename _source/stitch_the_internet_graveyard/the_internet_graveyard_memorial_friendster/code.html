@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Internet Graveyard | Friendster Memorial</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&amp;family=Domine:wght@400;700&amp;family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&amp;family=Bodoni+Moda:wght@100..900&amp;family=Domine:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ancestor-gradient {
+            background: linear-gradient(180deg, rgba(132, 84, 0, 0.05) 0%, rgba(255, 248, 244, 1) 100%);
+        }
+        .sepia-overlay {
+            filter: sepia(0.4) contrast(1.1);
+        }
+        .tree-line {
+            position: absolute;
+            background: #d8c3ac;
+            z-index: 0;
+        }
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(255, 168, 8, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 168, 8, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 168, 8, 0); }
+        }
+        .active-pulse {
+            animation: pulse-gold 3s infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#e7d7c8",
+                        "outline": "#857460",
+                        "on-secondary-container": "#795420",
+                        "secondary": "#7d5722",
+                        "on-error": "#ffffff",
+                        "primary-container": "#ffa808",
+                        "on-tertiary-fixed-variant": "#004d64",
+                        "on-tertiary-fixed": "#001f2a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#845400",
+                        "primary-fixed-dim": "#ffb958",
+                        "tertiary-fixed": "#bde9ff",
+                        "surface-variant": "#f0e0d0",
+                        "surface-container-highest": "#f0e0d0",
+                        "on-primary-fixed-variant": "#643f00",
+                        "tertiary": "#006684",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#005168",
+                        "surface-container-low": "#fff1e5",
+                        "surface": "#fff8f4",
+                        "on-background": "#221a11",
+                        "inverse-surface": "#382f24",
+                        "surface-bright": "#fff8f4",
+                        "on-secondary-fixed-variant": "#62400c",
+                        "on-primary-container": "#694200",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#f5e6d6",
+                        "on-primary-fixed": "#2a1800",
+                        "outline-variant": "#d8c3ac",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#ffddb6",
+                        "primary-fixed": "#ffddb5",
+                        "on-surface": "#221a11",
+                        "inverse-primary": "#ffb958",
+                        "surface-tint": "#845400",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#f0be7f",
+                        "on-surface-variant": "#534433",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#66d3ff",
+                        "on-secondary-fixed": "#2a1800",
+                        "background": "#fff8f4",
+                        "secondary-container": "#ffcb8b",
+                        "surface-container": "#fbebdb",
+                        "tertiary-container": "#0bc9ff",
+                        "inverse-on-surface": "#feeede"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "8px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Arimo"],
+                        "label-md": ["Bodoni Moda"],
+                        "headline-md": ["Arimo"],
+                        "body-md": ["Domine"],
+                        "body-lg": ["Domine"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- Top Navigation -->
+<nav class="bg-surface-container-low shadow-sm flex justify-between items-center px-lg py-md w-full sticky top-0 z-50">
+<div class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</div>
+<div class="hidden md:flex gap-lg items-center">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Timeline</a>
+<a class="text-primary font-label-md text-label-md border-b-2 border-primary pb-1" href="#">Rituals</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Terminal</a>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">search</span>
+<span class="material-symbols-outlined text-primary cursor-pointer">account_circle</span>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-[716px] flex items-center justify-center overflow-hidden ancestor-gradient px-gutter">
+
+<div class="relative z-10 text-center max-w-4xl mx-auto space-y-lg">
+<div class="inline-flex items-center gap-base px-md py-xs bg-primary-container text-on-primary-container rounded-full font-label-md text-label-md uppercase tracking-wider active-pulse">
+<span class="material-symbols-outlined text-[16px]">history_edu</span>
+                The Ancestor
+            </div>
+<h1 class="font-headline-lg text-[64px] md:text-[84px] text-primary leading-none tracking-tight">Friendster</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto italic">
+                "The circle of friends that birthed the modern web. Gone but never truly forgotten, the root from which we all grew."
+            </p>
+<div class="flex justify-center gap-md mt-lg">
+<button class="bg-primary text-on-primary px-xl py-md rounded-full font-label-md text-label-md flex items-center gap-base hover:shadow-lg transition-all transform hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined">auto_stories</span>
+                    Read Chronicle
+                </button>
+<button class="border border-outline text-outline px-xl py-md rounded-full font-label-md text-label-md flex items-center gap-base hover:bg-surface-variant transition-all">
+<span class="material-symbols-outlined">spa</span>
+                    Leave a Tribute
+                </button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto py-xl px-gutter space-y-xl">
+<!-- The Family Tree (Asymmetric Layout) -->
+<section class="space-y-lg">
+<div class="text-center">
+<h2 class="font-headline-lg text-headline-lg text-primary">The Genealogical Ruin</h2>
+<p class="font-body-md text-body-md text-outline">Mapping the digital lineage of social interaction.</p>
+</div>
+<div class="relative min-h-[800px] bg-surface-container rounded-lg p-xl flex flex-col items-center">
+<!-- Root: Friendster -->
+<div class="relative z-10 mb-xl group">
+<div class="w-48 h-48 rounded-full border-4 border-primary p-base bg-surface shadow-xl flex flex-col items-center justify-center transition-transform group-hover:scale-110">
+<img alt="Friendster Archival Image" class="w-32 h-32 object-contain sepia-overlay rounded-full" data-alt="A vintage, slightly pixelated 2000s web logo for Friendster, presented as a precious relic. It is set against a warm parchment background with delicate golden filigree borders. The lighting is soft and museum-like, emphasizing the archival importance of the artifact within a modern, warm Aura Radiant design context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAR6dllcCulci-tJtyQwLDUiEegtd8_f1K5w89HMc9Vajr86ICWh6n63ZQQNx5dswRi2eAg89579V7UIavpAMLT4nJjVy2gNQkdhBL7ntPFmLG1Me4CXPnBSSGukeB-Hifrme2WztQd-m04ieAFXP2XTkPFxP95n1CMm2MQJFZI9FoH7Z8dIvSVgLT2O6F3F8bsXHXtzOXSe7vCbf8fMvj2t_eC0NER6PO-vKFEWJ4wfnXFBbpqObzvxlTpJR-ltHP2YTXJnaQLVW2m"/>
+<span class="font-label-md text-label-md mt-sm text-primary font-bold">FRIENDSTER</span>
+</div>
+<!-- Connection lines -->
+<div class="tree-line w-1 h-32 top-full left-1/2 -translate-x-1/2"></div>
+</div>
+<!-- Mid-Level: Myspace & Orkut -->
+<div class="grid grid-cols-2 gap-xl md:gap-[400px] mb-xl relative">
+<!-- Myspace -->
+<div class="relative group">
+<div class="tree-line h-1 w-[200px] right-full top-1/2 -translate-y-1/2 hidden md:block"></div>
+<div class="w-40 h-40 rounded-lg bg-surface-variant border-2 border-outline-variant p-md flex flex-col items-center justify-center text-center shadow-md group-hover:bg-primary-container group-hover:border-primary transition-all">
+<span class="material-symbols-outlined text-primary text-[40px] mb-xs">groups</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Myspace</span>
+<span class="text-[10px] text-outline italic">2003 - Fade</span>
+</div>
+<div class="tree-line w-1 h-24 top-full left-1/2 -translate-x-1/2"></div>
+</div>
+<!-- Orkut -->
+<div class="relative group">
+<div class="tree-line h-1 w-[200px] left-full top-1/2 -translate-y-1/2 hidden md:block"></div>
+<div class="w-40 h-40 rounded-lg bg-surface-variant border-2 border-outline-variant p-md flex flex-col items-center justify-center text-center shadow-md group-hover:bg-primary-container group-hover:border-primary transition-all">
+<span class="material-symbols-outlined text-primary text-[40px] mb-xs">hub</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Orkut</span>
+<span class="text-[10px] text-outline italic">2004 - 2014</span>
+</div>
+<div class="tree-line w-1 h-24 top-full left-1/2 -translate-x-1/2"></div>
+</div>
+</div>
+<!-- Ground Level: Niche Relics -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter w-full">
+<div class="p-md rounded-lg bg-surface flex flex-col items-center border border-outline-variant/30 hover:border-primary transition-all">
+<span class="font-label-md text-label-md text-on-surface">Hi5</span>
+<span class="text-xs text-outline">Lost Branch</span>
+</div>
+<div class="p-md rounded-lg bg-surface flex flex-col items-center border border-outline-variant/30 hover:border-primary transition-all">
+<span class="font-label-md text-label-md text-on-surface">Bebo</span>
+<span class="text-xs text-outline">Fallen Leaf</span>
+</div>
+<div class="p-md rounded-lg bg-surface flex flex-col items-center border border-outline-variant/30 hover:border-primary transition-all">
+<span class="font-label-md text-label-md text-on-surface">Google+</span>
+<span class="text-xs text-outline">The Failed Graft</span>
+</div>
+<div class="p-md rounded-lg bg-surface flex flex-col items-center border border-outline-variant/30 hover:border-primary transition-all">
+<span class="font-label-md text-label-md text-on-surface">Vine</span>
+<span class="text-xs text-outline">Sprout Cut Short</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Artifacts Grid (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter auto-rows-[250px]">
+<div class="md:col-span-8 bg-surface-container-high rounded-lg p-lg relative overflow-hidden flex flex-col justify-end">
+<div class="absolute top-0 right-0 p-lg opacity-10">
+<span class="material-symbols-outlined text-[120px]">workspace_premium</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary z-10">The First Social Circle</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl z-10">
+                    Launched in 2002 by Jonathan Abrams, Friendster pioneered the "Circle of Friends" concept that defined how we perceive social distance in the digital age.
+                </p>
+</div>
+<div class="md:col-span-4 bg-primary-container rounded-lg p-lg flex flex-col justify-between text-on-primary-container">
+<span class="material-symbols-outlined text-4xl">hourglass_empty</span>
+<div>
+<div class="text-[48px] font-bold leading-none">115M</div>
+<div class="font-label-md text-label-md uppercase">Registered Souls</div>
+</div>
+</div>
+<div class="md:col-span-4 bg-surface-dim rounded-lg p-lg border border-outline-variant">
+<h4 class="font-label-md text-label-md text-primary mb-base">RELIC FRAGMENT</h4>
+<div class="aspect-video bg-surface rounded-md mb-md overflow-hidden">
+<img alt="Early Web Design" class="w-full h-full object-cover sepia-overlay" data-alt="A detailed close-up of a nostalgic early-2000s computer screen displaying an old social media profile. The image is captured with a soft, warm vintage filter, emphasizing the brown and amber tones of the Aura Radiant design system. Soft dust motes dance in the ambient golden light, creating a sense of history and digital archeology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4E6usjw1CwwdT8fCMjn2vtwhRVa1fDBA2I0B_Ue0c_5Y2gJ5UGLYZ6Nu3JIpQsKyNEA7OuRvtQuYo-oQK9IxZrEzb4rozgD70W81jvq3tvnVaUswcuLgXfg3KFjUvTVEFsrUXYPX9rNxWRq2QuOu3s7Am1spx97Bi0rF-xyzgGTMFs9Nh94PDAAKh4_slH0ovhcmOhiBbp0kikd0i1FuDXWmSiC2V4FGeOM9URYADKbsOVToAnlG6ozKBjXvyLMPmNfr3nQt4RPco"/>
+</div>
+<p class="text-sm italic">"Your profile was your temple. Before algorithms, there was just... you."</p>
+</div>
+<div class="md:col-span-8 bg-surface shadow-md rounded-lg p-lg flex items-center gap-lg">
+<div class="hidden sm:block">
+
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-secondary">The Great Decline</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Technical difficulties and the rise of a certain 'Facebook' led to the slow migration of the first digital settlers. In 2011, Friendster transitioned into a gaming site before finally fading into the void in 2015.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Rituals & Tributes -->
+<section class="bg-surface-container-low rounded-xl p-xl border border-primary/20">
+<div class="flex flex-col md:flex-row justify-between items-end mb-xl gap-md">
+<div class="max-w-2xl">
+<h2 class="font-headline-lg text-headline-lg text-primary">The Eternal Vigil</h2>
+<p class="font-body-md text-body-md text-outline">Add your memory to the collective consciousness of the first wave.</p>
+</div>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-full font-label-md text-label-md hover:shadow-lg transition-all">
+                    Write In the Guestbook
+                </button>
+</div>
+<div class="space-y-md">
+<!-- Tribute 1 -->
+<div class="flex gap-md p-md bg-surface rounded-lg border-l-4 border-primary-container">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">person</span>
+</div>
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<span class="font-bold text-on-surface">User_2003</span>
+<span class="text-xs text-outline">Oct 12, 2024</span>
+</div>
+<p class="text-on-surface-variant italic">"I met my best friend on here through a third-degree connection. We haven't spoken in years, but Friendster always reminds me of that first spark of connection."</p>
+</div>
+</div>
+<!-- Tribute 2 -->
+<div class="flex gap-md p-md bg-surface rounded-lg border-l-4 border-outline-variant">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">person</span>
+</div>
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<span class="font-bold text-on-surface">DigitalNomad_04</span>
+<span class="text-xs text-outline">Oct 10, 2024</span>
+</div>
+<p class="text-on-surface-variant italic">"The precursor to the modern chaos. It was simpler then. We were just pixels in a vast, unknown pond."</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-dim border-t border-outline-variant w-full px-lg py-xl mt-auto flex flex-col md:flex-row justify-between items-center gap-lg">
+<div class="text-center md:text-left">
+<div class="font-label-md text-label-md uppercase tracking-widest text-outline mb-base">Internet Graveyard</div>
+<p class="text-outline-variant text-sm">© 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-lg">
+<a class="text-outline hover:text-primary transition-colors font-label-md text-label-md" href="#">Terms of Decay</a>
+<a class="text-outline hover:text-primary transition-colors font-label-md text-label-md" href="#">Privacy Protocol</a>
+<a class="text-outline hover:text-primary transition-colors font-label-md text-label-md" href="#">Relic Licensing</a>
+</div>
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">terminal</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">rss_feed</span>
+</div>
+</footer>
+<!-- Side Navigation (Mobile/Secondary) - Hidden by default, can be toggled -->
+<div class="hidden fixed inset-0 z-[60]" id="side-nav">
+<div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="document.getElementById('side-nav').classList.add('hidden')"></div>
+<aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-high shadow-md flex flex-col p-md">
+<div class="text-primary font-headline-md mb-xl">Internet Graveyard</div>
+<div class="flex items-center gap-md mb-xl p-md bg-surface-variant rounded-lg">
+<img alt="Crypt Keeper Avatar" class="w-12 h-12 rounded-full border border-primary" data-alt="A professional yet slightly gothic illustration of a digital librarian, wearing modern tech-wear but holding a classic ledger. The background is a warm library setting with glowing amber holograms. The style is clean, corporate-modern with the characteristic warmth of the Aura Radiant palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL0-7cFUy6R3Lwh5A6WXbpjXPpEHhmZcpjvWFGMtg4CzF_QYhIQytXNDq6v92Kqh-r3wt4fWWzndTGNKwulX0lscLBaks1kqrcZyxXI2WSY0zfT5PVmovHH38FXpg1tytoTaf6rWwG0AGcBDJllQzwRluTMRhqOVpXjj5sp5LvWlvXx_GeBOV6h0g2xcrA_0E9cBa1DJOTY6N5_xblXEuiEq8nSQloSWUupdwkKEWaW0j5GGgGU4qlbaJtsU1qG6lxBauZSqm-E5_t"/>
+<div>
+<div class="font-bold text-on-surface">System Admin</div>
+<div class="text-xs text-outline">Vigil of the Void</div>
+</div>
+</div>
+<nav class="space-y-sm flex-grow">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">door_open</span>
+<span class="font-label-md">Entrance</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-md">Archive</span>
+</a>
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md">Timeline</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">brightness_high</span>
+<span class="font-label-md">Rituals</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-md">Terminal</span>
+</a>
+</nav>
+<div class="pt-lg border-t border-outline-variant space-y-sm">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-label-md">Support</span>
+</a>
+</div>
+</aside>
+</div>
+<!-- Micro-interaction script -->
+<script>
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.classList.add('scale-95', 'opacity-80');
+            });
+            el.addEventListener('mouseup', () => {
+                el.classList.remove('scale-95', 'opacity-80');
+            });
+            el.addEventListener('mouseleave', () => {
+                el.classList.remove('scale-95', 'opacity-80');
+            });
+        });
+
+        // Simple parallax for the hero shader
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('header');
+            if (hero) {
+                hero.style.backgroundPositionY = -(scrolled * 0.3) + 'px';
+            }
+        });
+    </script>
+</body></html>

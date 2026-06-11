@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Graveyard | Obituary Generator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&family=Domine:wght@400..700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&family=Bodoni+Moda:wght@100..900&family=Domine:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "primary-fixed": "#ffddb5",
+                "on-secondary-fixed": "#2a1800",
+                "surface-dim": "#e7d7c8",
+                "surface-container": "#fbebdb",
+                "surface-container-low": "#fff1e5",
+                "on-secondary-container": "#795420",
+                "on-primary-container": "#694200",
+                "tertiary": "#006684",
+                "surface": "#fff8f4",
+                "on-primary-fixed": "#2a1800",
+                "background": "#fff8f4",
+                "primary": "#845400",
+                "on-error": "#ffffff",
+                "secondary-container": "#ffcb8b",
+                "surface-container-high": "#f5e6d6",
+                "on-background": "#221a11",
+                "tertiary-fixed-dim": "#66d3ff",
+                "on-tertiary": "#ffffff",
+                "on-tertiary-fixed": "#001f2a",
+                "inverse-surface": "#382f24",
+                "error": "#ba1a1a",
+                "inverse-on-surface": "#feeede",
+                "on-tertiary-container": "#005168",
+                "on-secondary-fixed-variant": "#62400c",
+                "tertiary-fixed": "#bde9ff",
+                "surface-container-highest": "#f0e0d0",
+                "secondary-fixed": "#ffddb6",
+                "surface-variant": "#f0e0d0",
+                "surface-bright": "#fff8f4",
+                "inverse-primary": "#ffb958",
+                "tertiary-container": "#0bc9ff",
+                "on-tertiary-fixed-variant": "#004d64",
+                "error-container": "#ffdad6",
+                "on-secondary": "#ffffff",
+                "on-surface-variant": "#534433",
+                "on-error-container": "#93000a",
+                "outline": "#857460",
+                "on-surface": "#221a11",
+                "secondary-fixed-dim": "#f0be7f",
+                "primary-container": "#ffa808",
+                "surface-container-lowest": "#ffffff",
+                "outline-variant": "#d8c3ac",
+                "secondary": "#7d5722",
+                "primary-fixed-dim": "#ffb958",
+                "surface-tint": "#845400",
+                "on-primary": "#ffffff",
+                "on-primary-fixed-variant": "#643f00"
+            },
+            "borderRadius": {
+                "DEFAULT": "1rem",
+                "lg": "2rem",
+                "xl": "3rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "xl": "32px",
+                "md": "16px",
+                "xs": "4px",
+                "base": "8px",
+                "sm": "8px",
+                "gutter": "16px",
+                "lg": "24px"
+            },
+            "fontFamily": {
+                "headline-lg": ["Arimo"],
+                "headline-md": ["Arimo"],
+                "label-md": ["Bodoni Moda"],
+                "body-md": ["Domine"],
+                "body-lg": ["Domine"]
+            },
+            "fontSize": {
+                "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 248, 244, 0.6);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(132, 84, 0, 0.1);
+        }
+        .ritual-step-active {
+            box-shadow: 0 0 20px rgba(255, 168, 8, 0.2);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-lg shadow-on-surface/5">
+<div class="flex justify-between items-center px-lg py-md w-full max-w-7xl mx-auto">
+<div class="text-headline-md font-headline-md tracking-tighter text-primary">Aura Graveyard</div>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="font-label-md text-label-md text-on-surface-variant opacity-70 hover:opacity-100 transition-colors" href="#">Archives</a>
+<a class="font-label-md text-label-md text-on-surface-variant opacity-70 hover:opacity-100 transition-colors" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-on-surface-variant opacity-70 hover:opacity-100 transition-colors" href="#">Admin</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant cursor-pointer active:scale-95 transition-transform">terminal</button>
+<button class="material-symbols-outlined text-on-surface-variant cursor-pointer active:scale-95 transition-transform">settings</button>
+<img alt="Administrator Avatar" class="w-8 h-8 rounded-full object-cover border-2 border-primary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0Rm-K1x-o_5skw5mAiALUi_01E_kD5XuAhBGftuREiRz8XvlugU2w4N5DZUXWmyianEAa3ofyD3SCjBIQ-lCeUOoluJc6RpbLKs3lXXWzQwIRUQCZu_Q0Mh9eksP96rC9GFxdqDwX9mYyyv52Cj3HlylcrjxjcrK7ubgjDPj8WRF-hVwcdh-HxhYyZjPaN3qjytCdpdqbTU0Fi_7fHywPIs9gXqjN3NggCWHdWbfbLpkDt4ADbMNWzBd7dlFLQO8uFvXCPhSohU-W"/>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-xl px-md max-w-5xl mx-auto relative overflow-hidden">
+<!-- Hero Section -->
+<section class="text-center mb-xl">
+<h1 class="font-headline-lg text-headline-lg mb-base text-on-background">Memorialize the Void</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                Platforms do not die; they simply cease to transmit. Begin the ritual of reclamation for your digital relict.
+            </p>
+</section>
+<!-- Stepper Visualizer -->
+<div class="flex justify-between items-center mb-xl max-w-2xl mx-auto px-md">
+<div class="flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold ritual-step-active">1</div>
+<span class="font-label-md text-label-md text-primary">Identify</span>
+</div>
+<div class="flex-1 h-[2px] bg-outline-variant mx-sm mb-6"></div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full border-2 border-outline-variant text-on-surface-variant flex items-center justify-center">2</div>
+<span class="font-label-md text-label-md text-on-surface-variant opacity-60">Chronology</span>
+</div>
+<div class="flex-1 h-[2px] bg-outline-variant mx-sm mb-6 opacity-30"></div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full border-2 border-outline-variant text-on-surface-variant flex items-center justify-center">3</div>
+<span class="font-label-md text-label-md text-on-surface-variant opacity-60">Fatality</span>
+</div>
+<div class="flex-1 h-[2px] bg-outline-variant mx-sm mb-6 opacity-30"></div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full border-2 border-outline-variant text-on-surface-variant flex items-center justify-center">4</div>
+<span class="font-label-md text-label-md text-on-surface-variant opacity-60">Tone</span>
+</div>
+</div>
+<!-- Ritual Form Container -->
+<div class="glass-panel rounded-lg p-xl relative overflow-hidden">
+<!-- Decorative Background Element -->
+<div class="absolute -top-32 -right-32 w-64 h-64 bg-primary-container/20 rounded-full blur-[100px]"></div>
+<form class="space-y-xl relative z-10">
+<!-- Step 1: Identify Relict -->
+<div class="ritual-stage transition-all duration-500" id="step-1">
+<div class="mb-lg">
+<label class="font-label-md text-label-md text-primary mb-xs block">RELIC_NAME</label>
+<h2 class="font-headline-md text-headline-md mb-md">What platform returns to the soil?</h2>
+<input class="w-full bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-md p-md font-body-md transition-all outline-none" placeholder="e.g. Google+, Vine, Myspace" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="p-lg rounded-lg bg-surface-container/50 border border-outline-variant/30 hover:border-primary/50 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-primary mb-sm group-hover:scale-110 transition-transform">cloud_off</span>
+<h3 class="font-label-md text-label-md mb-xs">Software Service</h3>
+<p class="font-body-md text-sm opacity-70">SaaS, Social Media, or Digital Utilities.</p>
+</div>
+<div class="p-lg rounded-lg bg-surface-container/50 border border-outline-variant/30 hover:border-primary/50 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-primary mb-sm group-hover:scale-110 transition-transform">devices</span>
+<h3 class="font-label-md text-label-md mb-xs">Hardware Entity</h3>
+<p class="font-body-md text-sm opacity-70">Physical products, consoles, or peripherals.</p>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="flex justify-between items-center pt-xl border-t border-outline-variant/30">
+<button class="font-label-md text-label-md text-on-surface-variant flex items-center gap-xs hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+                        ABORT_RITUAL
+                    </button>
+<button class="bg-primary-container text-on-primary-container px-xl py-md rounded-full font-label-md text-label-md font-bold tracking-widest hover:shadow-lg hover:shadow-primary/20 active:scale-95 transition-all flex items-center gap-md" type="button">
+                        SUMMON_EPITAPH
+                        <span class="material-symbols-outlined fill-icon">auto_awesome</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Secondary Information / Bento Grid Lite -->
+<div class="mt-xl grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="md:col-span-2 glass-panel rounded-lg p-lg flex flex-col justify-between">
+<div>
+<span class="font-label-md text-label-md text-tertiary uppercase tracking-widest mb-base block">Protocol Insight</span>
+<h4 class="font-headline-md text-headline-md mb-md">Memories are immutable once processed.</h4>
+<p class="font-body-md text-on-surface-variant">The Obituary Generator uses semantic resonance to ensure the legacy of failed technology is preserved for future archaeologists. Your input dictates the frequency of the epitaph.</p>
+</div>
+<div class="mt-lg flex -space-x-4">
+<img alt="User Avatar" class="w-10 h-10 rounded-full border-2 border-surface object-cover" data-alt="A professional close-up portrait of a thoughtful person in a modern high-key lighting environment. The aesthetic is clean and corporate modern, utilizing warm tones and a soft focus background that suggests a high-end tech office. The lighting is diffused, highlighting clarity and optimism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfYAKIHhxTGWOugxv9xxDR96hHRbj8IuDaHp0343KVSr67f_Rld295JXGUrvo6upnBwBGZHpeGXmO0i9prMQss4jAXGPAidw0vFzBfgzsjhcZdZI8Fq_giOXhQm2EzHYTjpushnqGS8kMlatZjkoYgOEgMbuwJAIrUcnxOZBeywzbYfa2tK92vt8M9zjBo5saJD7qSn31wwH1y90MlApYHC3LxLz9fPygcIMToq4cWFnkQoK5FptmSBrxEPSOIpJNe6v5qPYPBTlt9"/>
+<img alt="User Avatar" class="w-10 h-10 rounded-full border-2 border-surface object-cover" data-alt="A vibrant portrait of an energetic young professional with a warm smile, set against a soft, bright architectural backdrop. The color palette features gentle ambers and sky blues, maintaining a professional but inviting user experience. The lighting is sunny and optimistic, reflecting the radiant brand personality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtvO-DcCv-YPbM6GcciBg1JXgTSqYJzHA8w56Am-PuVLJtHooDraXnmaSdXe0SfjF2uZbZx9ITfpDB0hecicxtgULH-kAagAQpybsWYnYvAsDwzXI3yKCPLXYgxflj6DoaXaLcUh1V1ASDLUKT3N8bTd051pbM98hjYKZBCKqT5YWPq7MD6_BE6eLVRYFIyQzFY17nbzu_vV6DAD7yDbsVnBlhTQZqnQNMyiNmw_KX-bID2okPwbTbnctL-HO-sDnRlzmT3olQX-f1"/>
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-secondary-container flex items-center justify-center text-[10px] font-bold text-on-secondary-container">+4k</div>
+</div>
+</div>
+<div class="bg-primary text-on-primary rounded-lg p-lg flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-[48px] mb-md">history_edu</span>
+<h5 class="font-label-md text-label-md mb-base">LAST_SALVAGE</h5>
+<p class="font-headline-md text-headline-md italic mb-lg">"Vine: The 6-second heartbeat of a generation."</p>
+<button class="font-label-md text-xs underline underline-offset-4 opacity-80 hover:opacity-100 transition-opacity">VIEW ARCHIVE</button>
+</div>
+</div>
+</main>
+<!-- Side Navigation (Mobile Hidden, Web Context) -->
+<aside class="hidden lg:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container-low/90 backdrop-blur-2xl p-md gap-base z-40 border-r border-outline-variant/10">
+<div class="mt-20 px-md">
+<div class="font-headline-md text-primary mb-xs">Terminal Access</div>
+<p class="font-body-md text-xs opacity-60">Protocol v4.0.2</p>
+</div>
+<nav class="mt-lg flex flex-col gap-xs">
+<div class="text-on-surface-variant px-md py-sm rounded-xl hover:bg-surface-container-high/50 transition-all flex items-center gap-md cursor-pointer">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md">Archives</span>
+</div>
+<div class="text-on-surface-variant px-md py-sm rounded-xl hover:bg-surface-container-high/50 transition-all flex items-center gap-md cursor-pointer">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md">Timeline</span>
+</div>
+<div class="bg-secondary-container text-on-secondary-container rounded-xl px-md py-sm flex items-center gap-md shadow-sm">
+<span class="material-symbols-outlined fill-icon">ac_unit</span>
+<span class="font-label-md">Rituals</span>
+</div>
+<div class="text-on-surface-variant px-md py-sm rounded-xl hover:bg-surface-container-high/50 transition-all flex items-center gap-md cursor-pointer">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-label-md">Admin</span>
+</div>
+</nav>
+<div class="mt-auto pt-lg border-t border-outline-variant/30">
+<div class="text-on-surface-variant px-md py-sm rounded-xl hover:bg-surface-container-high/50 transition-all flex items-center gap-md cursor-pointer opacity-60">
+<span class="material-symbols-outlined">troubleshoot</span>
+<span class="font-label-md">Diagnostics</span>
+</div>
+<div class="text-on-surface-variant px-md py-sm rounded-xl hover:bg-surface-container-high/50 transition-all flex items-center gap-md cursor-pointer opacity-60">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md">Logs</span>
+</div>
+<button class="mt-md w-full bg-primary text-on-primary py-md rounded-full font-label-md text-sm active:scale-95 transition-transform">Reclaim Data</button>
+</div>
+</aside>
+<!-- Footer -->
+<footer class="w-full py-lg mt-xl bg-surface-container-lowest/50 backdrop-blur-sm border-t border-outline-variant/30">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center px-lg gap-md">
+<div class="font-label-md uppercase tracking-widest text-on-surface-variant opacity-70">
+                © 2124 RECLAMATION PROTOCOL. ERROR_CODE: 0xDEADBEEF
+            </div>
+<div class="flex gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant opacity-70 hover:opacity-100 hover:text-secondary transition-all" href="#">System Logs</a>
+<a class="font-label-md text-label-md text-on-surface-variant opacity-70 hover:opacity-100 hover:text-secondary transition-all" href="#">Legal Reclamation</a>
+<a class="font-label-md text-label-md text-on-surface-variant opacity-70 hover:opacity-100 hover:text-secondary transition-all" href="#">Data Salvage</a>
+<a class="font-label-md text-label-md text-on-surface-variant opacity-70 hover:opacity-100 hover:text-secondary transition-all" href="#">Terminal Ops</a>
+</div>
+</div>
+</footer>
+<!-- Ritualistic Background Particles (JS injection) -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const body = document.body;
+            for (let i = 0; i < 15; i++) {
+                const glow = document.createElement('div');
+                glow.className = 'fixed rounded-full blur-[80px] pointer-events-none opacity-20';
+                const size = Math.random() * 300 + 100;
+                glow.style.width = `${size}px`;
+                glow.style.height = `${size}px`;
+                glow.style.left = `${Math.random() * 100}vw`;
+                glow.style.top = `${Math.random() * 100}vh`;
+                glow.style.background = i % 2 === 0 ? '#ffcb8b' : '#0bc9ff';
+                body.appendChild(glow);
+                
+                // Simple animation
+                animateGlow(glow);
+            }
+
+            function animateGlow(el) {
+                const duration = Math.random() * 10000 + 5000;
+                const x = (Math.random() - 0.5) * 200;
+                const y = (Math.random() - 0.5) * 200;
+                
+                el.animate([
+                    { transform: 'translate(0, 0)' },
+                    { transform: `translate(${x}px, ${y}px)` },
+                    { transform: 'translate(0, 0)' }
+                ], {
+                    duration: duration,
+                    iterations: Infinity,
+                    easing: 'ease-in-out'
+                });
+            }
+        });
+    </script>
+</body></html>

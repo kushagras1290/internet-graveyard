@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&amp;family=Domine:wght@400;700&amp;family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&amp;family=Bodoni+Moda:wght@100..900&amp;family=Domine:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .glass-card {
+            background: rgba(255, 248, 244, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(133, 116, 96, 0.1);
+        }
+        body {
+            background-color: #fff8f4;
+            color: #221a11;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#e7d7c8",
+                        "outline": "#857460",
+                        "on-secondary-container": "#795420",
+                        "secondary": "#7d5722",
+                        "on-error": "#ffffff",
+                        "primary-container": "#ffa808",
+                        "on-tertiary-fixed-variant": "#004d64",
+                        "on-tertiary-fixed": "#001f2a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#845400",
+                        "primary-fixed-dim": "#ffb958",
+                        "tertiary-fixed": "#bde9ff",
+                        "surface-variant": "#f0e0d0",
+                        "surface-container-highest": "#f0e0d0",
+                        "on-primary-fixed-variant": "#643f00",
+                        "tertiary": "#006684",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#005168",
+                        "surface-container-low": "#fff1e5",
+                        "surface": "#fff8f4",
+                        "on-background": "#221a11",
+                        "inverse-surface": "#382f24",
+                        "surface-bright": "#fff8f4",
+                        "on-secondary-fixed-variant": "#62400c",
+                        "on-primary-container": "#694200",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#f5e6d6",
+                        "on-primary-fixed": "#2a1800",
+                        "outline-variant": "#d8c3ac",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#ffddb6",
+                        "primary-fixed": "#ffddb5",
+                        "on-surface": "#221a11",
+                        "inverse-primary": "#ffb958",
+                        "surface-tint": "#845400",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#f0be7f",
+                        "on-surface-variant": "#534433",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#66d3ff",
+                        "on-secondary-fixed": "#2a1800",
+                        "background": "#fff8f4",
+                        "secondary-container": "#ffcb8b",
+                        "surface-container": "#fbebdb",
+                        "tertiary-container": "#0bc9ff",
+                        "inverse-on-surface": "#feeede"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "8px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Arimo"],
+                        "label-md": ["Bodoni Moda"],
+                        "headline-md": ["Arimo"],
+                        "body-md": ["Domine"],
+                        "body-lg": ["Domine"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-body-md text-body-md bg-background text-on-surface">
+<aside class="fixed left-0 top-0 h-full flex flex-col p-md bg-surface-container border-r border-outline-variant w-64 z-50">
+<div class="flex items-center gap-md mb-xl px-sm">
+<span class="material-symbols-outlined text-primary font-headline-md" data-icon="terminal">terminal</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Graveyard</h1>
+</div>
+<nav class="flex flex-col gap-xs flex-grow">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant transition-all rounded-lg font-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="door_open">door_open</span>
+                Entrance
+            </a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant transition-all rounded-lg font-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+                Archive
+            </a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant transition-all rounded-lg font-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+                Timeline
+            </a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant transition-all rounded-lg font-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="brightness_high">brightness_high</span>
+                Rituals
+            </a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant transition-all rounded-lg font-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+                Terminal
+            </a>
+<div class="mt-auto border-t border-outline-variant pt-md flex flex-col gap-xs">
+<a class="bg-primary-container text-on-primary-container rounded-lg font-bold flex items-center gap-md p-md shadow-md scale-105 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                    Settings
+                </a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                    Support
+                </a>
+</div>
+</nav>
+<div class="mt-xl px-sm flex items-center gap-md bg-surface-container-low p-md rounded-lg">
+<img alt="Crypt Keeper Avatar" class="w-10 h-10 rounded-full object-cover border-2 border-primary" data-alt="A professional close-up portrait of a scholarly individual with grey hair and sharp, intelligent eyes. The lighting is warm and dramatic, reminiscent of a candlelit library, creating deep shadows and amber highlights. The background is softly blurred, showing hints of ancient leather-bound books. The overall aesthetic is one of wisdom, authority, and corporate sophistication within the Aura Radiant design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5H53ewidUsiHX2AheFQGlxx30BE_oX-52EbbuQUq9bNBmopVtGUYCqWr4QOkrCJXkDCksjB-EtnGZU04dvEHOOu0_klD7mjAWLbBI236y0xkoU9FrnCL5j1ajlzOuoc0jjpKoSHeP61trlWzeOpTykhpqa8icSzaPrsYc2_2g7iVKQqZizkf2-xZx6vjiV_F-AChbURriCA3hL92I50xOL4wUpDJCV2BAHQKVjvUanfVkL_QOPg7k6hfYgiRY9JPHoqVrMzK2XD0p"/>
+<div class="overflow-hidden">
+<p class="font-bold text-on-surface truncate">System Admin</p>
+<p class="text-xs text-outline truncate">Vigil of the Void</p>
+</div>
+</div>
+</aside>
+<main class="ml-64 p-xl min-h-screen relative overflow-hidden">
+
+<header class="max-w-5xl mx-auto mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Archivist Settings</h2>
+<p class="font-body-lg text-outline">Manage your presence across the digital afterlife and configure extinction protocols.</p>
+</header>
+<div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<section class="lg:col-span-8 space-y-lg">
+<div class="glass-card p-xl rounded-lg shadow-sm">
+<div class="flex items-center gap-md mb-lg">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="person">person</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Profile Management</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="space-y-sm">
+<label class="font-label-md text-outline block">Display Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-md py-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" type="text" value="System Admin"/>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-outline block">Archivist Role</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-md py-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" type="text" value="Vigil of the Void"/>
+</div>
+<div class="md:col-span-2 space-y-sm">
+<label class="font-label-md text-outline block">E-mail Protocol</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-md py-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" type="email" value="admin@graveyard.io"/>
+</div>
+<div class="md:col-span-2 space-y-sm">
+<label class="font-label-md text-outline block">Bio Signature</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-md py-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all resize-none" rows="4">Maintaining the silent echoes of the digital realm. Keeper of forgotten domains and broken links.</textarea>
+</div>
+</div>
+<div class="mt-lg pt-lg border-t border-outline-variant flex justify-end gap-md">
+<button class="px-lg py-sm rounded-full font-label-md border border-outline text-outline hover:bg-surface-variant transition-all">Discard</button>
+<button class="px-xl py-sm rounded-full font-label-md bg-primary text-on-primary hover:shadow-lg hover:opacity-90 transition-all">Commit Changes</button>
+</div>
+</div>
+<div class="glass-card p-xl rounded-lg shadow-sm">
+<div class="flex items-center gap-md mb-lg">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="notifications">notifications</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Extinction Protocols</h3>
+</div>
+<p class="font-body-md text-on-surface-variant mb-lg">Configure how you receive alerts for new digital extinctions and decommissioned assets.</p>
+<div class="space-y-md">
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg border border-outline-variant/30">
+<div>
+<h4 class="font-bold text-on-surface">New Extinctions</h4>
+<p class="text-sm text-outline">Real-time alerts when a high-traffic domain expires.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg border border-outline-variant/30">
+<div>
+<h4 class="font-bold text-on-surface">System Rituals</h4>
+<p class="text-sm text-outline">Weekly digest of maintenance activities and data purges.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg border border-outline-variant/30">
+<div>
+<h4 class="font-bold text-on-surface">Relic Licensing Alerts</h4>
+<p class="text-sm text-outline">Notifications regarding archival ownership transitions.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<section class="lg:col-span-4 space-y-lg">
+<div class="glass-card p-xl rounded-lg shadow-sm">
+<div class="flex items-center gap-md mb-lg">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="palette">palette</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Aura Theme</h3>
+</div>
+<div class="space-y-md">
+<button class="w-full flex items-center justify-between p-md border-2 border-primary bg-surface-container-lowest rounded-lg group transition-all" onclick="document.documentElement.classList.remove('dark')">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary" data-icon="light_mode">light_mode</span>
+<span class="font-bold text-on-surface">Radiant Light</span>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<button class="w-full flex items-center justify-between p-md border border-outline-variant bg-surface-dim hover:border-primary rounded-lg group transition-all" onclick="document.documentElement.classList.add('dark')">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline" data-icon="dark_mode">dark_mode</span>
+<span class="font-bold text-on-surface">Obsidian Void</span>
+</div>
+</button>
+</div>
+<div class="mt-lg">
+<p class="font-label-md text-outline uppercase tracking-wider mb-sm">Accent Color</p>
+<div class="flex gap-md">
+<div class="w-8 h-8 rounded-full bg-primary ring-2 ring-offset-2 ring-primary cursor-pointer"></div>
+<div class="w-8 h-8 rounded-full bg-tertiary cursor-pointer hover:ring-2 hover:ring-offset-2 hover:ring-tertiary transition-all"></div>
+<div class="w-8 h-8 rounded-full bg-secondary cursor-pointer hover:ring-2 hover:ring-offset-2 hover:ring-secondary transition-all"></div>
+</div>
+</div>
+</div>
+<div class="glass-card p-xl rounded-lg shadow-sm overflow-hidden relative group">
+<img alt="Digital Relic" class="absolute inset-0 w-full h-full object-cover opacity-10 group-hover:scale-110 transition-transform duration-700" data-alt="A macro photograph of an old integrated circuit board illuminated by soft amber and cyan glowing light. The electronic paths look like a futuristic golden city map from above. The shallow depth of field keeps the foreground sharp while the background fades into a soft, textured blur of technological components. The mood is nostalgic yet high-tech, perfectly aligning with the Radiant Aura system's warm amber tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzyF9NN6_nROSgjdLyeA-97g-pbqiwSg4JGGbJl8izEvzTBppV6OpIjsdjxSRLZZsH-HduRWGmEY43zGwfbqSfUrLjm0ReFchjbW2lX_Kjiz6jyCQqkj0LxGJ5SjCbWLVQgfbKsdcs9SGU040Y2O19AxAi7sqqvW5lsjEOirhFIK6Pe9I3XaQn4GFyxM7Pv9aiU68X6yML38NorGpkjhuu4cATF8ybxHooEhpJazdoyU85hwAO0Hjil0_zOB4a9QXHsAc9OEUU8swn"/>
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md text-primary mb-md">Relic Tier</h3>
+<p class="font-body-md text-on-surface mb-lg">You are currently a <strong>Legacy Guardian</strong> with access to the Deep Terminal.</p>
+<button class="w-full py-md rounded-full bg-secondary text-on-secondary font-bold hover:bg-secondary/90 transition-all flex items-center justify-center gap-md">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+                            Upgrade Protocol
+                        </button>
+</div>
+</div>
+<div class="bg-error-container p-lg rounded-lg shadow-sm border border-error/20">
+<h4 class="text-on-error-container font-bold flex items-center gap-md mb-sm">
+<span class="material-symbols-outlined" data-icon="dangerous">dangerous</span>
+                        Zone of Finality
+                    </h4>
+<p class="text-sm text-on-error-container mb-md">Once triggered, your digital footprint will be scrubbed from the active timeline.</p>
+<button class="text-error font-bold hover:underline">Request Data Erasure</button>
+</div>
+</section>
+</div>
+</main>
+<footer class="ml-64 w-[calc(100%-16rem)] py-xl px-lg mt-auto flex flex-col md:flex-row justify-between items-center bg-surface-dim border-t border-outline-variant">
+<div class="mb-md md:mb-0">
+<span class="font-label-md text-label-md uppercase tracking-widest text-outline">Internet Graveyard</span>
+<p class="font-body-md text-body-md text-outline mt-xs">© 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.</p>
+</div>
+<div class="flex gap-lg">
+<a class="text-outline hover:text-primary-container transition-colors font-label-md" href="#">Terms of Decay</a>
+<a class="text-outline hover:text-primary-container transition-colors font-label-md" href="#">Privacy Protocol</a>
+<a class="text-outline hover:text-primary-container transition-colors font-label-md" href="#">Relic Licensing</a>
+</div>
+</footer>
+<script>
+        // Micro-interactions for form focus
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+                input.parentElement.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        // Simple tab toggle simulation for primary accent
+        const colorBubbles = document.querySelectorAll('.flex.gap-md > div');
+        colorBubbles.forEach(bubble => {
+            bubble.addEventListener('click', () => {
+                colorBubbles.forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-primary', 'ring-tertiary', 'ring-secondary'));
+                const colorClass = bubble.classList.contains('bg-primary') ? 'ring-primary' : 
+                                  bubble.classList.contains('bg-tertiary') ? 'ring-tertiary' : 'ring-secondary';
+                bubble.classList.add('ring-2', 'ring-offset-2', colorClass);
+            });
+        });
+    </script>
+</body></html>

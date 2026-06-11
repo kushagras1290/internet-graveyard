@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Review | Aura Graveyard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Domine:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&family=Bodoni+Moda:wght@100..900&family=Domine:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#ffddb5",
+                    "on-secondary-fixed": "#2a1800",
+                    "surface-dim": "#e7d7c8",
+                    "surface-container": "#fbebdb",
+                    "surface-container-low": "#fff1e5",
+                    "on-secondary-container": "#795420",
+                    "on-primary-container": "#694200",
+                    "tertiary": "#006684",
+                    "surface": "#fff8f4",
+                    "on-primary-fixed": "#2a1800",
+                    "background": "#fff8f4",
+                    "primary": "#845400",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#ffcb8b",
+                    "surface-container-high": "#f5e6d6",
+                    "on-background": "#221a11",
+                    "tertiary-fixed-dim": "#66d3ff",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#001f2a",
+                    "inverse-surface": "#382f24",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#feeede",
+                    "on-tertiary-container": "#005168",
+                    "on-secondary-fixed-variant": "#62400c",
+                    "tertiary-fixed": "#bde9ff",
+                    "surface-container-highest": "#f0e0d0",
+                    "secondary-fixed": "#ffddb6",
+                    "surface-variant": "#f0e0d0",
+                    "surface-bright": "#fff8f4",
+                    "inverse-primary": "#ffb958",
+                    "tertiary-container": "#0bc9ff",
+                    "on-tertiary-fixed-variant": "#004d64",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#534433",
+                    "on-error-container": "#93000a",
+                    "outline": "#857460",
+                    "on-surface": "#221a11",
+                    "secondary-fixed-dim": "#f0be7f",
+                    "primary-container": "#ffa808",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#d8c3ac",
+                    "secondary": "#7d5722",
+                    "primary-fixed-dim": "#ffb958",
+                    "surface-tint": "#845400",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#643f00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "base": "8px",
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Arimo"],
+                    "headline-md": ["Arimo"],
+                    "label-md": ["Bodoni Moda"],
+                    "body-md": ["Domine"],
+                    "body-lg": ["Domine"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(133, 116, 96, 0.1);
+        }
+        .terminal-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .terminal-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .terminal-scroll::-webkit-scrollbar-thumb {
+            background: #d8c3ac;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen selection:bg-primary-fixed">
+<!-- Sidebar Navigation Shell -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container-low/90 backdrop-blur-2xl p-md gap-base shadow-xl z-50">
+<div class="flex items-center gap-base mb-lg">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shadow-lg">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md tracking-tighter text-primary">Terminal Access</h1>
+<p class="font-label-md text-label-md opacity-70">Protocol v4.0.2</p>
+</div>
+</div>
+<nav class="flex-grow flex flex-col gap-xs">
+<a class="text-on-surface-variant px-md py-sm hover:bg-surface-container-high/50 transition-all duration-200 rounded-xl flex items-center gap-md" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Archives</span>
+</a>
+<a class="text-on-surface-variant px-md py-sm hover:bg-surface-container-high/50 transition-all duration-200 rounded-xl flex items-center gap-md" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">Timeline</span>
+</a>
+<a class="text-on-surface-variant px-md py-sm hover:bg-surface-container-high/50 transition-all duration-200 rounded-xl flex items-center gap-md" href="#">
+<span class="material-symbols-outlined">ac_unit</span>
+<span class="font-label-md text-label-md">Rituals</span>
+</a>
+<a class="bg-secondary-container text-on-secondary-container px-md py-sm transition-all duration-200 rounded-xl flex items-center gap-md" href="#">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-label-md text-label-md">Admin</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-xs border-t border-outline-variant/20 pt-md">
+<a class="text-on-surface-variant px-md py-sm hover:bg-surface-container-high/50 transition-all duration-200 rounded-xl flex items-center gap-md" href="#">
+<span class="material-symbols-outlined">troubleshoot</span>
+<span class="font-label-md text-label-md">Diagnostics</span>
+</a>
+<div class="p-md bg-primary-fixed/30 rounded-lg mt-md">
+<p class="font-label-md text-[10px] uppercase tracking-widest text-primary font-bold mb-xs">System Core</p>
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></div>
+<span class="font-label-md text-label-md">Active Syncing</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="md:ml-64 min-h-screen p-md lg:p-xl">
+<!-- Header / Top Bar Content -->
+<header class="flex justify-between items-center mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Admin Review</h2>
+<nav class="flex gap-md mt-sm">
+<span class="font-label-md text-label-md text-primary bg-primary-fixed px-base py-xs rounded-full">34 Pending Submissions</span>
+<span class="font-label-md text-label-md text-outline">Queue: Priority Omega</span>
+</nav>
+</div>
+<div class="flex gap-md">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="bg-primary text-on-primary px-lg py-md rounded-full font-label-md text-label-md flex items-center gap-sm shadow-lg hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">refresh</span>
+                    Sync Records
+                </button>
+</div>
+</header>
+<!-- High-Density Review Dashboard -->
+<div class="bento-grid">
+<!-- Statistics Card -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-low rounded-lg p-lg glass-panel shadow-sm">
+<h3 class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant mb-md">Submission Velocity</h3>
+<div class="flex items-end gap-base">
+<span class="font-headline-lg text-[48px] text-primary">12.4</span>
+<span class="font-body-md text-on-surface-variant mb-base">apps/hr</span>
+</div>
+<div class="mt-lg h-16 w-full flex items-end gap-[2px]">
+<div class="bg-primary/20 w-full h-[40%] rounded-t-sm"></div>
+<div class="bg-primary/20 w-full h-[60%] rounded-t-sm"></div>
+<div class="bg-primary/40 w-full h-[30%] rounded-t-sm"></div>
+<div class="bg-primary/60 w-full h-[80%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[100%] rounded-t-sm"></div>
+<div class="bg-primary/50 w-full h-[50%] rounded-t-sm"></div>
+<div class="bg-primary/30 w-full h-[70%] rounded-t-sm"></div>
+</div>
+</div>
+<!-- Terminal Summary Card -->
+<div class="col-span-12 lg:col-span-8 bg-inverse-surface text-inverse-on-surface rounded-lg p-lg relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-label-md text-label-md uppercase tracking-widest text-primary-fixed mb-md">Active Log Stream</h3>
+<div class="font-mono text-[13px] leading-relaxed opacity-80 terminal-scroll max-h-32 overflow-y-auto">
+<p class="text-primary-fixed-dim">[SYS] Initialization complete. Fetching data headers...</p>
+<p>> Handshake established with Data Salvage sector 7G.</p>
+<p>> Entry #9822: Found residual metadata for "Flappy Bird Clone 402".</p>
+<p class="text-tertiary-fixed-dim">> VERIFY_INTEGRITY: PASSED</p>
+<p>> Awaiting Administrator verdict on 14 items.</p>
+<p class="animate-pulse">_</p>
+</div>
+</div>
+<div class="absolute top-0 right-0 p-lg">
+<span class="material-symbols-outlined text-[64px] opacity-10">memory</span>
+</div>
+</div>
+<!-- Main Data Table Container -->
+<div class="col-span-12 bg-surface-container-lowest rounded-lg border border-outline-variant/30 overflow-hidden shadow-xl">
+<div class="p-lg border-b border-outline-variant/30 bg-surface-container-low flex justify-between items-center">
+<div class="flex gap-lg">
+<button class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1">All Submissions</button>
+<button class="font-label-md text-label-md text-on-surface-variant/60 hover:text-on-surface transition-colors">Priority Only</button>
+<button class="font-label-md text-label-md text-on-surface-variant/60 hover:text-on-surface transition-colors">Archival Error</button>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md text-outline">Page 1 of 12</span>
+<div class="flex gap-xs">
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center text-outline-variant"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/30">
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant/70">ID_HASH</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant/70">ENTITY_NAME</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant/70">DEPRECATION_DATE</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant/70">STATUS</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant/70">ACTIONS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Table Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-lg py-lg">
+<code class="text-xs bg-surface-container-high px-base py-xs rounded text-secondary font-mono">0x4D...A192</code>
+</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">apps</span>
+</div>
+<div>
+<p class="font-headline-md text-[16px] text-on-surface">Echo Chat Pro</p>
+<p class="font-label-md text-[12px] text-outline">v2.1.4 • Messaging</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-lg font-body-md text-on-surface-variant">Nov 12, 2023</td>
+<td class="px-lg py-lg">
+<span class="bg-primary-container/20 text-on-primary-container px-base py-xs rounded-full font-label-md text-[12px] flex items-center gap-xs w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                        PENDING
+                                    </span>
+</td>
+<td class="px-lg py-lg">
+<div class="flex gap-sm">
+<button class="w-10 h-10 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center hover:shadow-md transition-all active:scale-90" title="Verify">
+<span class="material-symbols-outlined">check_circle</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant text-outline flex items-center justify-center hover:bg-error-container hover:text-on-error-container transition-all active:scale-90" title="Void">
+<span class="material-symbols-outlined">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Table Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-lg py-lg">
+<code class="text-xs bg-surface-container-high px-base py-xs rounded text-secondary font-mono">0x9F...E22B</code>
+</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">sports_esports</span>
+</div>
+<div>
+<p class="font-headline-md text-[16px] text-on-surface">Neon Racer Ultimate</p>
+<p class="font-label-md text-[12px] text-outline">v0.9.0 • Games</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-lg font-body-md text-on-surface-variant">Oct 28, 2023</td>
+<td class="px-lg py-lg">
+<span class="bg-tertiary-container/20 text-on-tertiary-container px-base py-xs rounded-full font-label-md text-[12px] flex items-center gap-xs w-fit">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                                        VERIFIED
+                                    </span>
+</td>
+<td class="px-lg py-lg">
+<div class="flex gap-sm">
+<button class="text-primary font-label-md text-label-md hover:underline">View Logs</button>
+</div>
+</td>
+</tr>
+<!-- Table Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-lg py-lg">
+<code class="text-xs bg-surface-container-high px-base py-xs rounded text-secondary font-mono">0x1B...C309</code>
+</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">cloud_off</span>
+</div>
+<div>
+<p class="font-headline-md text-[16px] text-on-surface">SyncMist Cloud</p>
+<p class="font-label-md text-[12px] text-outline">v1.2.1 • Utilities</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-lg font-body-md text-on-surface-variant">Aug 05, 2023</td>
+<td class="px-lg py-lg">
+<span class="bg-error-container/20 text-on-error-container px-base py-xs rounded-full font-label-md text-[12px] flex items-center gap-xs w-fit">
+<span class="material-symbols-outlined text-[14px]">cancel</span>
+                                        VOIDED
+                                    </span>
+</td>
+<td class="px-lg py-lg">
+<div class="flex gap-sm">
+<button class="w-10 h-10 rounded-full border border-outline-variant text-outline flex items-center justify-center hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined">restore_from_trash</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="p-lg bg-surface-container flex flex-col md:flex-row justify-between items-center gap-md">
+<p class="font-label-md text-label-md text-on-surface-variant opacity-60">Showing 3 of 142 entities in the reclamation queue.</p>
+<div class="flex items-center gap-base">
+<button class="px-lg py-md rounded-full border border-outline font-label-md text-label-md hover:bg-surface-bright transition-colors">Previous</button>
+<div class="flex gap-xs px-md">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md">1</span>
+<span class="w-8 h-8 rounded-full hover:bg-surface-container-high flex items-center justify-center font-label-md cursor-pointer">2</span>
+<span class="w-8 h-8 rounded-full hover:bg-surface-container-high flex items-center justify-center font-label-md cursor-pointer">3</span>
+</div>
+<button class="px-lg py-md rounded-full bg-secondary text-on-secondary font-label-md text-label-md shadow-md hover:opacity-90">Next</button>
+</div>
+</div>
+</div>
+<!-- Ritual Details Sidebar -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-high rounded-lg p-lg shadow-sm border border-outline-variant/20">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-md text-headline-md text-primary">Protocol Detail</h3>
+<span class="material-symbols-outlined text-outline">info</span>
+</div>
+<div class="space-y-lg">
+<div class="bg-surface p-md rounded-lg shadow-sm border border-outline-variant/10">
+<p class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant mb-xs">Selected Entity</p>
+<p class="font-body-lg text-body-lg font-bold">Echo Chat Pro</p>
+<div class="mt-md space-y-sm">
+<div class="flex justify-between text-label-md">
+<span class="opacity-60">Submission Ref</span>
+<span class="font-mono">#RE-4402</span>
+</div>
+<div class="flex justify-between text-label-md">
+<span class="opacity-60">Archive Tier</span>
+<span class="text-tertiary">Gold (Immutable)</span>
+</div>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md mb-base">Archive Integrity Note</p>
+<textarea class="w-full bg-surface border border-outline-variant rounded-lg p-md text-body-md focus:ring-primary focus:border-primary transition-all" placeholder="Enter reason for verification or voiding..." rows="4"></textarea>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<button class="bg-primary text-on-primary rounded-full py-md font-label-md text-label-md shadow-lg hover:brightness-110 active:scale-95 transition-all">VERIFY</button>
+<button class="border border-error text-error rounded-full py-md font-label-md text-label-md hover:bg-error/5 active:scale-95 transition-all">VOID</button>
+</div>
+</div>
+</div>
+<!-- System Visuals -->
+<div class="col-span-12 lg:col-span-8 rounded-lg relative min-h-[300px] overflow-hidden group">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" data-alt="A cinematic, high-density digital workspace showing abstract code structures and data streams flowing across multiple glass screens. The lighting is warm and radiant, with soft amber glows reflecting off polished surfaces. In the background, a subtle green digital landscape evocative of a technological graveyard provides depth and a professional, tech-focused mood. The overall aesthetic is clean, clinical, and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDnYpMX1BjwC_51tl0kAuLimgQlDElYilvDGNQWjWUWwyHOEsUrIMmOb396hXaBxFfCRRgHK3u7yFw_CokBo7PXlSe0hRFMyMBTkIiayrXfZulO4yhrSxIiX_GmNEVcgUK87lbGibGAYVadAhApzpFJ9VmLVlKnjsA_HYT8bpmkq0oDCQcZ6AI_WEP1uYJe4ji6XP8G9RnuTFhC1tfIRr_XpTp1uoxeYk5QcPn8WOagparpvmB2nMTuHrpcXppdMOoGTJgUrHEFOQc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-lg max-w-lg">
+<p class="font-headline-md text-headline-md text-on-background">Salvage Visualizer</p>
+<p class="font-body-md text-on-surface-variant mt-sm">Real-time spectral analysis of deprecated binary clusters from the core archives.</p>
+</div>
+<div class="absolute top-lg right-lg flex gap-base">
+<div class="w-2 h-2 rounded-full bg-primary animate-ping"></div>
+<span class="font-label-md text-label-md text-primary font-bold">LIVE FEED</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Global Footer Navigation (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-high/90 backdrop-blur-xl border-t border-outline-variant/20 flex justify-around p-sm z-[100]">
+<a class="flex flex-col items-center gap-xs p-xs text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-[10px]">Archives</span>
+</a>
+<a class="flex flex-col items-center gap-xs p-xs text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-[10px]">Timeline</span>
+</a>
+<a class="flex flex-col items-center gap-xs p-xs text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+<span class="font-label-md text-[10px]">Admin</span>
+</a>
+<a class="flex flex-col items-center gap-xs p-xs text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-[10px]">Settings</span>
+</a>
+</nav>
+<!-- Reclamation Protocol Footer -->
+<footer class="md:ml-64 w-full py-lg mt-xl flex flex-col md:flex-row justify-between items-center px-lg border-t border-outline-variant/30 bg-surface-container-lowest/50 backdrop-blur-sm">
+<div class="flex items-center gap-md">
+<span class="font-label-md text-label-md uppercase tracking-widest opacity-50">© 2124 RECLAMATION PROTOCOL. ERROR_CODE: 0xDEADBEEF</span>
+</div>
+<div class="flex gap-lg mt-md md:mt-0">
+<a class="font-label-md text-label-md text-on-surface-variant opacity-70 hover:opacity-100 hover:text-secondary transition-opacity" href="#">System Logs</a>
+<a class="font-label-md text-label-md text-on-surface-variant opacity-70 hover:opacity-100 hover:text-secondary transition-opacity" href="#">Legal Reclamation</a>
+<a class="font-label-md text-label-md text-on-surface-variant opacity-70 hover:opacity-100 hover:text-secondary transition-opacity" href="#">Data Salvage</a>
+<a class="font-label-md text-label-md text-on-surface-variant opacity-70 hover:opacity-100 hover:text-secondary transition-opacity" href="#">Terminal Ops</a>
+</div>
+</footer>
+<script>
+        // Micro-interactions for terminal-like text effect
+        const logContainer = document.querySelector('.terminal-scroll');
+        const logs = [
+            "> Requesting verification token...",
+            "> Auth level 4 granted.",
+            "> Scanning database for corrupted entries...",
+            "> Found ghost artifact in block 12.",
+            "> Purging temporary cache clusters...",
+            "> Admin ID detected: PROTOCOL_ROOT."
+        ];
+        
+        let logIndex = 0;
+        setInterval(() => {
+            const p = document.createElement('p');
+            p.textContent = logs[logIndex % logs.length];
+            p.className = 'opacity-0 transition-opacity duration-500';
+            logContainer.appendChild(p);
+            setTimeout(() => p.classList.remove('opacity-0'), 10);
+            
+            if (logContainer.children.length > 10) {
+                logContainer.removeChild(logContainer.firstChild);
+            }
+            logContainer.scrollTop = logContainer.scrollHeight;
+            logIndex++;
+        }, 3000);
+
+        // Interaction for Table Row highlight
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', () => {
+                document.querySelectorAll('tbody tr').forEach(r => r.classList.remove('bg-primary-fixed/20'));
+                row.classList.add('bg-primary-fixed/20');
+            });
+        });
+    </script>
+</body></html>

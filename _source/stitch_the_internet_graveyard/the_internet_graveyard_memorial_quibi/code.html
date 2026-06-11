@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quibi Memorial | Internet Graveyard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&family=Domine:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&family=Bodoni+Moda:wght@100..900&family=Domine:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#e7d7c8",
+                    "outline": "#857460",
+                    "on-secondary-container": "#795420",
+                    "secondary": "#7d5722",
+                    "on-error": "#ffffff",
+                    "primary-container": "#ffa808",
+                    "on-tertiary-fixed-variant": "#004d64",
+                    "on-tertiary-fixed": "#001f2a",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#845400",
+                    "primary-fixed-dim": "#ffb958",
+                    "tertiary-fixed": "#bde9ff",
+                    "surface-variant": "#f0e0d0",
+                    "surface-container-highest": "#f0e0d0",
+                    "on-primary-fixed-variant": "#643f00",
+                    "tertiary": "#006684",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-container": "#005168",
+                    "surface-container-low": "#fff1e5",
+                    "surface": "#fff8f4",
+                    "on-background": "#221a11",
+                    "inverse-surface": "#382f24",
+                    "surface-bright": "#fff8f4",
+                    "on-secondary-fixed-variant": "#62400c",
+                    "on-primary-container": "#694200",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#f5e6d6",
+                    "on-primary-fixed": "#2a1800",
+                    "outline-variant": "#d8c3ac",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#ffddb6",
+                    "primary-fixed": "#ffddb5",
+                    "on-surface": "#221a11",
+                    "inverse-primary": "#ffb958",
+                    "surface-tint": "#845400",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#f0be7f",
+                    "on-surface-variant": "#534433",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#66d3ff",
+                    "on-secondary-fixed": "#2a1800",
+                    "background": "#fff8f4",
+                    "secondary-container": "#ffcb8b",
+                    "surface-container": "#fbebdb",
+                    "tertiary-container": "#0bc9ff",
+                    "inverse-on-surface": "#feeede"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "base": "8px",
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Arimo"],
+                    "label-md": ["Bodoni Moda"],
+                    "headline-md": ["Arimo"],
+                    "body-md": ["Domine"],
+                    "body-lg": ["Domine"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .vertical-video-aspect {
+            aspect-ratio: 9 / 16;
+        }
+        .crater-gradient {
+            background: radial-gradient(circle at center, transparent 30%, #845400 100%);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="bg-surface-container-low shadow-sm flex justify-between items-center px-lg py-md w-full sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</span>
+</div>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#">Terminal</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-primary" data-icon="account_circle">account_circle</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-gutter py-xl">
+<!-- Hero Section -->
+<section class="mb-xl grid grid-cols-1 md:grid-cols-2 gap-xl items-center">
+<div class="space-y-lg">
+<div class="inline-flex items-center px-md py-xs bg-tertiary-container text-on-tertiary-container rounded-full font-label-md text-label-md">
+                    EXHIBIT #2020-Q
+                </div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Quibi: The $1.75B Quick Bite</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    Born from the ambition of Katzenberg and Whitman, Quibi promised high-production "quick bites" for a mobile-only generation. Six months later, it was swallowed by the void of the 2020 pandemic.
+                </p>
+<div class="flex gap-md">
+<button class="bg-primary text-on-primary px-xl py-md rounded-full font-label-md text-label-md hover:shadow-lg transition-all active:scale-95">
+                        Read Obits
+                    </button>
+<button class="border-2 border-primary text-primary px-xl py-md rounded-full font-label-md text-label-md hover:bg-primary-container transition-all">
+                        View Relics
+                    </button>
+</div>
+</div>
+<div class="relative flex justify-center">
+<div class="vertical-video-aspect w-64 bg-surface-container-high rounded-lg overflow-hidden shadow-xl border-4 border-outline animate-float">
+<img alt="Mobile interface" class="w-full h-full object-cover grayscale contrast-125 opacity-80" data-alt="A cinematic, high-contrast black and white photograph of a modern smartphone held in a hand, displaying a stylized video interface with glitch effects. The lighting is moody and dramatic, with warm amber highlights reflecting off the glass screen, echoing the Aura Radiant color palette. The background is a soft-focus urban environment at dusk, creating a sense of fleeting digital moments." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdEfmW1c99ywL1DgUZNKtbsBRueByq9egq2eeEt431IMhR6vZELZDuKaFdjS-qunOjOP5uvgyRdr0BKEm-DRW8ozO04WMXvqzhC0zi_7qdqfa7uyz5ixIhmmk_mLe2JEdDVAETX2uTxEXcHG76fUUh8h9WHSX_-qMZovrV47trpp2O4b5uwSBpEQin_8h6svyLOw5N4C-z4GLG2TkgOpks6JzgoVwQRkjy6gjTpd4eHLlishusVMunMg6A3IZWFt_8sjqIe_0qq8eg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-md">
+<p class="text-white font-label-md">Turnstyle Technology™</p>
+<div class="h-1 w-full bg-primary-container mt-xs"></div>
+</div>
+</div>
+<div class="absolute -bottom-base -right-base p-md bg-secondary-container rounded-lg shadow-md transform rotate-6">
+<span class="font-label-md text-on-secondary-container italic">"Only on mobile."</span>
+</div>
+</div>
+</section>
+<!-- The Billion Dollar Crater -->
+<section class="mb-xl p-xl bg-inverse-surface text-inverse-on-surface rounded-lg relative overflow-hidden">
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-xl items-center">
+<div class="lg:col-span-1">
+<h2 class="font-headline-md text-headline-md mb-md text-primary-fixed-dim">The Billion Dollar Crater</h2>
+<p class="font-body-md text-body-md opacity-80">
+                        A visualization of the $1.75 billion in venture capital that vanished into the "Quick Bite" singularity within just 199 days.
+                    </p>
+<div class="mt-lg space-y-md">
+<div class="flex justify-between items-center border-b border-outline-variant pb-xs">
+<span class="font-label-md">Capital Raised</span>
+<span class="font-headline-md text-primary-fixed-dim">$1.75B</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline-variant pb-xs">
+<span class="font-label-md">Burn Rate / Day</span>
+<span class="font-headline-md text-primary-fixed-dim">$8.8M</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-2 h-64 flex items-center justify-center relative">
+<!-- Crater Visualization -->
+<div class="w-48 h-48 rounded-full border-4 border-dashed border-primary-container animate-spin-slow opacity-20"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-32 h-32 bg-primary rounded-full blur-3xl opacity-50"></div>
+<div class="text-center">
+<span class="material-symbols-outlined text-[64px] text-primary-fixed-dim block" data-icon="hole">home</span>
+<span class="font-label-md block tracking-widest mt-base">THE VOID</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6-Month Timeline -->
+<h2 class="font-headline-md text-headline-md text-primary mb-lg px-gutter">The 6-Month Lifespan</h2>
+<div class="flex overflow-x-auto pb-xl gap-lg snap-x px-gutter scrollbar-hide">
+<!-- April -->
+<div class="snap-start flex-shrink-0 w-72 p-lg bg-surface-container rounded-lg border border-outline-variant hover:shadow-lg transition-all">
+<span class="font-label-md text-primary uppercase">April 2020</span>
+<h3 class="font-headline-md text-headline-md my-base">Genesis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Launch with 50 shows. The world enters lockdown. A mobile-focused app finds its users stuck at home with TVs.</p>
+</div>
+<!-- May -->
+<div class="snap-start flex-shrink-0 w-72 p-lg bg-surface-container rounded-lg border border-outline-variant hover:shadow-lg transition-all">
+<span class="font-label-md text-primary uppercase">May 2020</span>
+<h3 class="font-headline-md text-headline-md my-base">The Friction</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">No social sharing allowed. Screenshots are blacked out. Users can't meme the content into relevance.</p>
+</div>
+<!-- June -->
+<div class="snap-start flex-shrink-0 w-72 p-lg bg-surface-container rounded-lg border border-outline-variant hover:shadow-lg transition-all">
+<span class="font-label-md text-primary uppercase">June 2020</span>
+<h3 class="font-headline-md text-headline-md my-base">Katzenberg Blame</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Management attributes low numbers entirely to the pandemic. Pivot to TV support begins too late.</p>
+</div>
+<!-- July -->
+<div class="snap-start flex-shrink-0 w-72 p-lg bg-surface-container rounded-lg border border-outline-variant hover:shadow-lg transition-all">
+<span class="font-label-md text-primary uppercase">July 2020</span>
+<h3 class="font-headline-md text-headline-md my-base">Emmy Hype</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">10 Emmy nominations provide a flicker of hope, yet the subscriber churn continues to accelerate.</p>
+</div>
+<!-- August -->
+<div class="snap-start flex-shrink-0 w-72 p-lg bg-surface-container rounded-lg border border-outline-variant hover:shadow-lg transition-all">
+<span class="font-label-md text-primary uppercase">Sept 2020</span>
+<h3 class="font-headline-md text-headline-md my-base">The Panic</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Exploration of strategic options, including a sale. Potential buyers are wary of the licensing tech.</p>
+</div>
+<!-- October -->
+<div class="snap-start flex-shrink-0 w-72 p-lg bg-surface-dim rounded-lg border-2 border-primary shadow-xl">
+<span class="font-label-md text-primary uppercase">Oct 2020</span>
+<h3 class="font-headline-md text-headline-md my-base">Extinction</h3>
+<p class="font-body-md text-body-md font-bold">The end is announced. Quibi becomes the fastest multi-billion dollar failure in media history.</p>
+</div>
+</div>
+<!-- Vertical Content Bento -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-lg mb-xl">
+<div class="md:col-span-2 bg-surface-container-high rounded-lg p-xl flex flex-col justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-md">Turnstyle™ Technology</h3>
+<p class="font-body-md text-body-md opacity-70">The crown jewel: video that seamlessly shifts between horizontal and vertical. It was technically brilliant, and legally complicated.</p>
+</div>
+<div class="mt-lg flex justify-center gap-md">
+<div class="w-20 h-32 bg-outline rounded border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-surface" data-icon="stay_current_portrait">stay_current_portrait</span>
+</div>
+<span class="material-symbols-outlined self-center text-primary" data-icon="sync">sync</span>
+<div class="w-32 h-20 bg-outline rounded border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-surface" data-icon="stay_current_landscape">stay_current_landscape</span>
+</div>
+</div>
+</div>
+<div class="bg-primary-container rounded-lg p-lg text-on-primary-container flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-[48px]" data-icon="timer">timer</span>
+<h4 class="font-headline-md text-headline-md mt-md">10 Mins</h4>
+<p class="font-label-md">Maximum episode length. No more, no less.</p>
+</div>
+<div class="relative rounded-lg overflow-hidden h-full group">
+<img alt="Film set" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A cinematic behind-the-scenes shot of a high-end film production set, featuring professional cameras and lighting rigs arranged for a mobile-frame shot. The color palette is rich with golden ambers and deep browns, consistent with the Aura Radiant aesthetic. The mood is one of focused creative energy and expensive ambition, captured in a lush, professional photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB41qi8FRZAXSvxon_I1hp2HJ5KOHxRS-XAoDZHNaYQmYSWWKoeDdW2VMi2iWxw8KsPYpB-WZ28c9ezx4N8Ws0QLt_XE5mLHrD-JV4NvcV32gJCYPT_yJs0hHGzZEYyF8WOa2sS8Y6VKcVsanAzelrjMtMpNqWhWLCanXbPWpwf0usDQyH8532sk1Gj3zKKTrNVmaAAIrO1U3euCnqKP3DjkqcnqzaBDvKa9w_BHD-fRfym45o9QmWQipo1lM930SMyqLfNjVRJjOdO"/>
+<div class="absolute inset-0 bg-black/40 p-md flex items-end">
+<p class="text-white font-label-md">Golden Age of Small Screens</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-dim border-t border-outline-variant w-full py-xl px-lg mt-auto flex flex-col md:flex-row justify-between items-center gap-lg">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<span class="font-label-md text-label-md uppercase tracking-widest text-outline">Internet Graveyard</span>
+<p class="text-outline font-body-md">© 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.</p>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-md text-outline hover:text-primary transition-colors" href="#">Terms of Decay</a>
+<a class="font-label-md text-outline hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="font-label-md text-outline hover:text-primary transition-colors" href="#">Relic Licensing</a>
+</div>
+</footer>
+<!-- Interactive script for the 'crater' effect -->
+<script>
+        document.addEventListener('mousemove', (e) => {
+            const crater = document.querySelector('.crater-gradient');
+            if (crater) {
+                const rect = crater.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                crater.style.setProperty('--x', `${x}px`);
+                crater.style.setProperty('--y', `${y}px`);
+            }
+        });
+    </script>
+</body></html>

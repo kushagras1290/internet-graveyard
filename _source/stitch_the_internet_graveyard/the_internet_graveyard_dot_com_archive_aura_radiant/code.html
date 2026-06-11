@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Archive Filter: The Dot-Com Era | Internet Graveyard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Domine:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&family=Bodoni+Moda:wght@100..900&family=Domine:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#e7d7c8",
+                    "outline": "#857460",
+                    "on-secondary-container": "#795420",
+                    "secondary": "#7d5722",
+                    "on-error": "#ffffff",
+                    "primary-container": "#ffa808",
+                    "on-tertiary-fixed-variant": "#004d64",
+                    "on-tertiary-fixed": "#001f2a",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#845400",
+                    "primary-fixed-dim": "#ffb958",
+                    "tertiary-fixed": "#bde9ff",
+                    "surface-variant": "#f0e0d0",
+                    "surface-container-highest": "#f0e0d0",
+                    "on-primary-fixed-variant": "#643f00",
+                    "tertiary": "#006684",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-container": "#005168",
+                    "surface-container-low": "#fff1e5",
+                    "surface": "#fff8f4",
+                    "on-background": "#221a11",
+                    "inverse-surface": "#382f24",
+                    "surface-bright": "#fff8f4",
+                    "on-secondary-fixed-variant": "#62400c",
+                    "on-primary-container": "#694200",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#f5e6d6",
+                    "on-primary-fixed": "#2a1800",
+                    "outline-variant": "#d8c3ac",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#ffddb6",
+                    "primary-fixed": "#ffddb5",
+                    "on-surface": "#221a11",
+                    "inverse-primary": "#ffb958",
+                    "surface-tint": "#845400",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#f0be7f",
+                    "on-surface-variant": "#534433",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#66d3ff",
+                    "on-secondary-fixed": "#2a1800",
+                    "background": "#fff8f4",
+                    "secondary-container": "#ffcb8b",
+                    "surface-container": "#fbebdb",
+                    "tertiary-container": "#0bc9ff",
+                    "inverse-on-surface": "#feeede"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "base": "8px",
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Arimo"],
+                    "label-md": ["Bodoni Moda"],
+                    "headline-md": ["Arimo"],
+                    "body-md": ["Domine"],
+                    "body-lg": ["Domine"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pixel-border {
+            box-shadow: 2px 0 0 0 #845400, -2px 0 0 0 #845400, 0 2px 0 0 #845400, 0 -2px 0 0 #845400;
+        }
+        .scanline {
+            background: linear-gradient(to bottom, rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.05) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            animation: marquee 15s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-low shadow-sm flex justify-between items-center px-lg py-md w-full sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</span>
+</div>
+<nav class="hidden md:flex gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terminal</a>
+</nav>
+<div class="flex items-center gap-md">
+<div class="relative">
+<span class="material-symbols-outlined text-primary p-xs cursor-pointer hover:bg-surface-variant rounded-full transition-all">account_circle</span>
+</div>
+</div>
+</header>
+<main class="flex-grow max-w-7xl mx-auto w-full px-gutter py-xl">
+<!-- Header & Breadcrumb -->
+<section class="mb-xl">
+<div class="flex items-center gap-xs text-outline mb-base">
+<span class="material-symbols-outlined text-sm">folder_open</span>
+<span class="font-label-md text-label-md">Archive</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="font-label-md text-label-md text-primary">The Dot-Com Era (1995-2000)</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-md">Visions of the Early Web</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                A digital sepulcher for the high-bandwidth dreams and dial-up realities of the late nineties. Explore the relics of an era defined by bold colors, marquee tags, and the birth of the global village.
+            </p>
+</section>
+<!-- Epoch Marquee -->
+<div class="w-full bg-secondary-container py-xs mb-xl overflow-hidden rounded-full">
+<div class="marquee font-label-md text-label-md text-on-secondary-container font-bold">
+                NOW ENTERING THE 1995-2000 PROTOCOL LAYER • RECOVERING LOST PACKETS • BROWSING GEOCITIES FRAGMENTS • WELCOME TO THE GRAVEYARD • UNDER CONSTRUCTION • BEST VIEWED IN NETSCAPE NAVIGATOR 4.0 • 
+            </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Filter Sidebar -->
+<aside class="md:col-span-3 space-y-xl">
+<div class="bg-surface-container rounded-lg p-lg shadow-sm">
+<h3 class="font-label-md text-label-md text-primary mb-md font-bold uppercase tracking-widest">Epoch Filter</h3>
+<ul class="space-y-sm">
+<li>
+<button class="w-full text-left p-sm rounded-lg bg-primary-container text-on-primary-container font-bold flex justify-between items-center transition-all">
+<span>1995 - 2000</span>
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</button>
+</li>
+<li>
+<button class="w-full text-left p-sm rounded-lg text-on-surface-variant hover:bg-surface-variant transition-all">
+<span>2001 - 2005</span>
+</button>
+</li>
+<li>
+<button class="w-full text-left p-sm rounded-lg text-on-surface-variant hover:bg-surface-variant transition-all">
+<span>2006 - 2010</span>
+</button>
+</li>
+</ul>
+</div>
+<!-- Legacy Banner Ad Fragment -->
+<div class="bg-outline-variant rounded-lg p-md overflow-hidden relative group cursor-pointer border-2 border-outline">
+<div class="scanline absolute inset-0"></div>
+<div class="relative z-10 text-center">
+<p class="font-label-md text-[10px] text-outline mb-base uppercase italic">Advertisement (1998)</p>
+<h4 class="font-headline-md text-primary mb-sm leading-tight">YOU HAVE WON!</h4>
+<div class="bg-primary text-white font-bold p-xs rounded shadow-sm inline-block animate-pulse">CLICK HERE</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Bento Grid -->
+<section class="md:col-span-9">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Burial Card 1 -->
+<article class="bg-surface-container-high rounded-lg overflow-hidden group shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col border-b-4 border-primary">
+<div class="h-48 relative overflow-hidden bg-surface-dim">
+<img alt="GeoCity Fragment" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A pixel-art recreation of an early 90s personal webpage interface with bright neon colors, chunky 8-bit icons, and a low-resolution aesthetic. The background features a subtle starry pattern reminiscent of early desktop wallpapers. Soft amber and sky blue highlights illuminate the digital relics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDZQ83KBGWosr1wxaIVWjOlLKwGyzZG0et6u7MOtKrvJJrfKb9gHoIy1QyahGdLAmyXwB31t1Gs1zDCn-DY9tz1DjDWFqoM1gjrDBUE9lN1vr5wUYAEhiFUNULx17nMEJ3FNiLzkBGBLf2M9NYl-3UpVucskoDKc4cLqLCzSHTjrVQd6B7_xlLUnuGyP-dOYqcjiP4m2qDX1wjYKeBOOl00CpontkSY5ORVD5rK9t9-_375j_VhMFSLqkyjkGuyd0LAJP_suWwSaqd"/>
+<div class="absolute top-4 right-4">
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] font-bold px-sm py-xs rounded-full uppercase">Relic</span>
+</div>
+</div>
+<div class="p-lg flex-grow flex flex-col">
+<h3 class="font-headline-md text-headline-md text-primary mb-sm">The Crystal Portal</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-md italic">"A community portal for dreamers, coded in table-based HTML."</p>
+<div class="flex items-center justify-between mt-auto pt-md border-t border-outline-variant">
+<span class="font-label-md text-label-md text-outline">Decommissioned 1999</span>
+<button class="bg-primary text-white p-xs rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Burial Card 2 -->
+<article class="bg-surface-container-high rounded-lg overflow-hidden group shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col border-b-4 border-primary">
+<div class="h-48 relative overflow-hidden bg-surface-dim">
+<img alt="Terminal Artifact" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A close-up photograph of a vintage 1990s computer monitor displaying a messy, colorful desktop with many open windows and old-school dialog boxes. The lighting is warm and nostalgic, focusing on the curved glass of the CRT screen and its visible scanlines. Vibrant amber and soft cream colors dominate the palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXu5FrxAnA50GoY7hGHHTThqwbpqr0Ohh0PzrYzy2LU_DU0akz3_BlOJDMQvjlxvmlOkPWA2UBn_QmR3qZ4xwYh7-cbuk6ngLDV0YDkH6ATf76A-zccZZK_Qb6GbHHDZUqn9DfHvWqc-j1kDgPWgar1qlEzRvcaopCqGU_HVoIbT3iLRgMiMSGM0duI23k8Rz57KLVxJx4INuU3V4FZr1La4dBOoHbi9k8Q9cadBuNaDrx4ENKqajcATlSivu_tuP0-XQL429WapWr"/>
+</div>
+<div class="p-lg flex-grow flex flex-col">
+<h3 class="font-headline-md text-headline-md text-primary mb-sm">Echo BBS</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-md italic">"The precursor to the modern forum, thriving on 28.8k modems."</p>
+<div class="flex items-center justify-between mt-auto pt-md border-t border-outline-variant">
+<span class="font-label-md text-label-md text-outline">Decommissioned 1997</span>
+<button class="bg-primary text-white p-xs rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Burial Card 3 -->
+<article class="bg-surface-container-high rounded-lg overflow-hidden group shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col border-b-4 border-primary">
+<div class="h-48 relative overflow-hidden bg-surface-dim">
+<img alt="Server Dust" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Abstract digital artwork representing early internet circuitry and data flow. Glowing lines of amber and sky blue weave through a dark, textured background, creating a sense of a subterranean data vault. The style is professional and modern yet references the structural aesthetics of 1990s server rooms." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-Bz0lK8w0jqW7JL2Bst9SOLf6hbksNgJcawat-w2wYgVaZ-myaXLyl5Z96oN4zKTd0OiLeTEufv2CHL2MapFE7iZikFlHY_fzmaHDgkEoIsWaeHPV0m6oET5bItZNMPvL4hmO7EcBXx7MbHx2inNbkvql1MFFUx4RtrcdsbpRmcaHgsZMryra87Y8_hSWte3ZRbmkxbqqNo5Pb1HoMoOVDO_C1__kr1W2B5kR_wiGIX4n6JZpLP41Z70wGkeqeK-AYgFn9plVqfOg"/>
+</div>
+<div class="p-lg flex-grow flex flex-col">
+<h3 class="font-headline-md text-headline-md text-primary mb-sm">Aura-Search 1.0</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-md italic">"When directories were hand-curated by human librarians."</p>
+<div class="flex items-center justify-between mt-auto pt-md border-t border-outline-variant">
+<span class="font-label-md text-label-md text-outline">Decommissioned 2000</span>
+<button class="bg-primary text-white p-xs rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Pixel Mini Grid -->
+<div class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md mt-lg">
+<div class="bg-surface-variant p-md rounded-lg flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-primary mb-sm" style="font-variation-settings: 'FILL' 1;">toys</span>
+<span class="font-label-md text-label-md uppercase text-outline">Gifs</span>
+</div>
+<div class="bg-surface-variant p-md rounded-lg flex flex-col items-center text-center border-2 border-dashed border-primary">
+<span class="material-symbols-outlined text-primary mb-sm">construction</span>
+<span class="font-label-md text-label-md uppercase text-outline">WIP</span>
+</div>
+<div class="bg-surface-variant p-md rounded-lg flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-primary mb-sm">mail</span>
+<span class="font-label-md text-label-md uppercase text-outline">Guestbook</span>
+</div>
+<div class="bg-surface-variant p-md rounded-lg flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-primary mb-sm">terminal</span>
+<span class="font-label-md text-label-md uppercase text-outline">Shell</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-dim border-t border-outline-variant w-full px-lg py-xl mt-auto flex flex-col md:flex-row justify-between items-center gap-lg">
+<div class="flex flex-col gap-xs">
+<span class="font-label-md text-label-md uppercase tracking-widest text-outline">Internet Graveyard</span>
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.</p>
+</div>
+<div class="flex flex-wrap gap-lg justify-center">
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Terms of Decay</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Relic Licensing</a>
+</div>
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">rss_feed</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">database</span>
+</div>
+</footer>
+<!-- FAB -->
+<button class="fixed bottom-lg right-lg bg-primary text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined">add</span>
+</button>
+<script>
+        // Micro-interaction for hover states on cards
+        document.querySelectorAll('article').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

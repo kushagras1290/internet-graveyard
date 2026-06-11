@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TIMELINE | THE INTERNET GRAVEYARD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@300;400;500&amp;family=Geist:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#111417",
+                    "primary-fixed": "#6dfe9c",
+                    "on-surface": "#e1e2e7",
+                    "secondary": "#ddb7ff",
+                    "outline-variant": "#3d4a3e",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#930013",
+                    "surface-variant": "#323539",
+                    "secondary-fixed": "#f0dbff",
+                    "on-secondary-container": "#d6a9ff",
+                    "inverse-surface": "#e1e2e7",
+                    "tertiary": "#ffd7d3",
+                    "surface-container-low": "#191c1f",
+                    "surface-container-high": "#282a2e",
+                    "secondary-container": "#6f00be",
+                    "secondary-fixed-dim": "#ddb7ff",
+                    "surface-bright": "#37393d",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary": "#68000a",
+                    "tertiary-container": "#ffb0aa",
+                    "on-primary-fixed": "#00210c",
+                    "on-primary": "#003919",
+                    "outline": "#869486",
+                    "primary-fixed-dim": "#4de082",
+                    "on-primary-container": "#005e2d",
+                    "tertiary-fixed-dim": "#ffb3ad",
+                    "surface-container-highest": "#323539",
+                    "on-secondary": "#490080",
+                    "on-error": "#690005",
+                    "primary": "#6bfb9a",
+                    "error": "#ffb4ab",
+                    "surface": "#111417",
+                    "surface-container": "#1d2023",
+                    "on-background": "#e1e2e7",
+                    "inverse-on-surface": "#2e3134",
+                    "tertiary-fixed": "#ffdad7",
+                    "background": "#111417",
+                    "surface-container-lowest": "#0c0e12",
+                    "on-tertiary-fixed": "#410004",
+                    "primary-container": "#4ade80",
+                    "inverse-primary": "#006d36",
+                    "on-tertiary-container": "#a50318",
+                    "on-surface-variant": "#bccabb",
+                    "on-secondary-fixed-variant": "#6900b3",
+                    "on-secondary-fixed": "#2c0051",
+                    "surface-tint": "#4de082",
+                    "on-primary-fixed-variant": "#005227"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "unit": "4px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "section-gap": "160px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "body-md": ["Geist"],
+                    "headline-lg-mobile": ["Space Grotesk"],
+                    "display-lg": ["Space Grotesk"],
+                    "headline-md": ["Space Grotesk"],
+                    "body-lg": ["Geist"],
+                    "label-mono": ["IBM Plex Mono"],
+                    "label-caps": ["Space Grotesk"],
+                    "headline-lg": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "display-lg": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-mono": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        background-color: #05070A;
+        color: #e1e2e7;
+        overflow-x: hidden;
+      }
+      .noise-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        background-image: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+        opacity: 0.03;
+        pointer-events: none;
+      }
+      .scanline {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: rgba(107, 251, 154, 0.05);
+        z-index: 20;
+        animation: scan 8s linear infinite;
+        pointer-events: none;
+      }
+      @keyframes scan {
+        0% { transform: translateY(-100vh); }
+        100% { transform: translateY(100vh); }
+      }
+      .glitch-text {
+        text-shadow: 2px 0 #93000a, -2px 0 #6dfe9c;
+      }
+      .timeline-connector {
+        background: linear-gradient(180deg, transparent 0%, #6bfb9a 15%, #6bfb9a 85%, transparent 100%);
+        width: 1px;
+        filter: drop-shadow(0 0 8px rgba(107, 251, 154, 0.5));
+      }
+      .glass-card {
+        background: rgba(17, 20, 23, 0.6);
+        backdrop-filter: blur(24px);
+        border: 1px solid rgba(107, 251, 154, 0.1);
+        transition: all 0.3s ease-in-out;
+      }
+      .glass-card:hover {
+        border-color: rgba(107, 251, 154, 0.4);
+        box-shadow: 0 0 20px rgba(107, 251, 154, 0.1);
+        transform: translateY(-4px);
+      }
+      .floating-fragment {
+        position: absolute;
+        opacity: 0.2;
+        pointer-events: none;
+        z-index: -1;
+      }
+      @keyframes drift {
+        0% { transform: translate(0, 0) rotate(0deg); }
+        50% { transform: translate(20px, -20px) rotate(5deg); }
+        100% { transform: translate(0, 0) rotate(0deg); }
+      }
+      .animate-drift {
+        animation: drift 15s ease-in-out infinite;
+      }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary selection:text-surface-container-lowest">
+<div class="noise-overlay"></div>
+<div class="scanline"></div>
+<!-- Background Shader -->
+
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_0_15px_rgba(74,222,128,0.1)] flex justify-between items-center px-margin-desktop py-4 z-50 transition-all duration-300 ease-in-out">
+<div class="font-headline-md text-headline-md tracking-tighter text-primary animate-pulse">THE INTERNET GRAVEYARD</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">ARCHIVES</a>
+<a class="font-label-caps text-label-caps text-primary border-b border-primary pb-1" href="#">TIMELINE</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">RITUALS</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">ADMIN</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:block relative">
+<input class="bg-surface-container-lowest border-t border-primary/20 border-b-0 border-x-0 font-label-mono text-label-mono text-primary px-4 py-2 focus:ring-0 focus:outline-none w-48 transition-all duration-300 focus:w-64 placeholder:text-primary/30" placeholder="QUERY_SYSTEM..." type="text"/>
+<span class="absolute left-0 top-1/2 -translate-y-1/2 text-primary font-label-mono">&gt;</span>
+</div>
+<button class="text-primary hover:bg-primary/10 p-2 rounded transition-all">
+<span class="material-symbols-outlined">terminal</span>
+</button>
+</div>
+</nav>
+<main class="relative pt-40 px-margin-mobile md:px-margin-desktop pb-section-gap max-w-container-max mx-auto">
+<!-- Floating Decoratives -->
+<div class="floating-fragment animate-drift top-1/4 left-10 w-32 h-24 border border-outline-variant/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant">browser_updated</span>
+</div>
+<div class="floating-fragment animate-drift top-1/3 right-20 w-48 h-32 border border-outline-variant/20 rounded-lg bg-surface-container-lowest/20 flex items-center justify-center" style="animation-delay: -5s;">
+<span class="material-symbols-outlined text-outline-variant text-4xl">link_off</span>
+</div>
+<!-- Hero Title -->
+<div class="mb-section-gap text-center">
+<h1 class="font-display-lg text-display-lg uppercase tracking-tighter mb-4 glitch-text">CHRONICLE OF DECAY</h1>
+<p class="font-label-mono text-label-mono text-primary tracking-widest uppercase">System status: Archiving fragmented reality...</p>
+</div>
+<!-- Timeline Container -->
+<div class="relative">
+<!-- Vertical Line -->
+<div class="absolute left-1/2 top-0 bottom-0 timeline-connector -translate-x-1/2 hidden md:block"></div>
+<!-- 2024 Entry -->
+<div class="relative grid md:grid-cols-2 gap-gutter mb-40 items-center">
+<div class="md:text-right md:pr-12">
+<div class="font-label-mono text-label-mono text-primary mb-2">0x2024_EPOCH</div>
+<h2 class="font-headline-lg text-headline-lg text-primary-fixed mb-4">The Economic Unviability</h2>
+<div class="flex md:justify-end gap-2">
+<span class="px-2 py-1 bg-primary/10 text-primary font-label-mono text-[10px] border border-primary/20 uppercase tracking-tighter">DeadFeed</span>
+<span class="px-2 py-1 bg-primary/10 text-primary font-label-mono text-[10px] border border-primary/20 uppercase tracking-tighter">Hyperlink</span>
+</div>
+</div>
+<!-- Milestone -->
+<div class="absolute left-1/2 -translate-x-1/2 w-8 h-8 hidden md:flex items-center justify-center">
+<div class="w-4 h-4 bg-primary-fixed rounded-full shadow-[0_0_15px_#6dfe9c]"></div>
+<div class="absolute inset-0 border border-primary animate-ping rounded-full opacity-30"></div>
+</div>
+<div class="md:pl-12">
+<div class="glass-card p-8 rounded-xl relative overflow-hidden">
+<div class="absolute top-2 right-4 font-label-mono text-[10px] text-outline-variant">ID: F7-2024-X</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                            The year the algorithm finally ate itself. Revenue streams collapsed under the weight of synthetic traffic. Platforms that defined the mid-century web simply vanished, leaving behind only cached echoes of a social era.
+                        </p>
+<div class="mt-6 h-48 rounded overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale brightness-50 contrast-125" data-alt="A cinematic, high-contrast digital abstract image depicting a decaying circuit board glowing with Ghost Green light. The aesthetic is dark and retro-futuristic, with visible pixel noise and digital artifacts. Soft green atmospheric lighting illuminates the metallic structures in a vast, dark void." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnB15td2Keo13CIU2VrZAsXoygpdBMWT3_DRuqOD9WNfhMru2UmJir30AztMdz5d2i9A2vunY_kb2zvYGZnL2PtcU6ny1Xp5kXsNAEG41udRDUg8HxKL-6zCf5iQBC6SvX7w6hYSrQD7f5N_q0Pzwv2pYeT9sasdzFFd_HQA-_TT6_zQW2oAR9FXu7BmiLTjDbJTAKTOYlhbXCWw0kt_ljIhWKZIycN5U2TVDHDyYs-OegZc37QuBujRB1vAcxDRlBmSaBMMpCWYkW"/>
+<div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- 2019 Entry -->
+<div class="relative grid md:grid-cols-2 gap-gutter mb-40 items-center">
+<div class="md:order-2 md:pl-12">
+<div class="font-label-mono text-label-mono text-secondary mb-2">0x2019_EPOCH</div>
+<h2 class="font-headline-lg text-headline-lg text-secondary mb-4">The Redesign Trauma</h2>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-secondary/10 text-secondary font-label-mono text-[10px] border border-secondary/20 uppercase tracking-tighter">GhostMail</span>
+</div>
+</div>
+<!-- Milestone -->
+<div class="absolute left-1/2 -translate-x-1/2 w-8 h-8 hidden md:flex items-center justify-center">
+<div class="w-4 h-4 bg-secondary rounded-full shadow-[0_0_15px_#ddb7ff]"></div>
+</div>
+<div class="md:order-1 md:text-right md:pr-12">
+<div class="glass-card p-8 rounded-xl relative overflow-hidden border-secondary/10">
+<div class="absolute top-2 left-4 font-label-mono text-[10px] text-outline-variant">ID: A9-2019-B</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                            A forced pivot to "minimalism" that stripped the web of its identity. GhostMail led the exodus, alienating its 400 million users with a UI so sterile it felt like a hospital ward. By Q3, the domain was a redirect to a parked page.
+                        </p>
+<div class="mt-6 flex gap-4 overflow-x-auto pb-2">
+<div class="min-w-[200px] h-32 bg-surface-container-highest border border-outline-variant/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary opacity-40 text-4xl">warning</span>
+</div>
+<div class="min-w-[200px] h-32 bg-surface-container-highest border border-outline-variant/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary opacity-40 text-4xl">error_outline</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 2015 Entry -->
+<div class="relative grid md:grid-cols-2 gap-gutter mb-40 items-center">
+<div class="md:text-right md:pr-12">
+<div class="font-label-mono text-label-mono text-tertiary mb-2">0x2015_EPOCH</div>
+<h2 class="font-headline-lg text-headline-lg text-tertiary mb-4">The Flash-pocalypse</h2>
+<div class="flex md:justify-end gap-2">
+<span class="px-2 py-1 bg-tertiary/10 text-tertiary font-label-mono text-[10px] border border-tertiary/20 uppercase tracking-tighter">PixelFarm</span>
+</div>
+</div>
+<!-- Milestone -->
+<div class="absolute left-1/2 -translate-x-1/2 w-8 h-8 hidden md:flex items-center justify-center">
+<div class="w-4 h-4 bg-tertiary rounded-full shadow-[0_0_15px_#ffd7d3]"></div>
+</div>
+<div class="md:pl-12">
+<div class="glass-card p-8 rounded-xl relative overflow-hidden border-tertiary/10">
+<div class="absolute top-2 right-4 font-label-mono text-[10px] text-outline-variant text-error">DEAD_STATE</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                            The plug was pulled. Millions of interactive artifacts, games, and art pieces turned into grey puzzle-piece icons overnight. PixelFarm, the largest digital agrarian community, became an unplayable graveyard of broken .swf files.
+                        </p>
+<div class="mt-6 h-64 rounded bg-surface-container-highest/40 flex flex-col items-center justify-center border border-tertiary/20 group relative">
+<span class="material-symbols-outlined text-tertiary text-6xl group-hover:scale-110 transition-transform">extension</span>
+<div class="font-label-mono text-label-mono text-tertiary mt-4 opacity-60">PLUGIN_NOT_SUPPORTED</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- End of Timeline Indicator -->
+<div class="flex flex-col items-center mt-20">
+<div class="w-px h-24 bg-gradient-to-b from-primary to-transparent"></div>
+<div class="mt-4 font-label-mono text-label-mono text-on-surface-variant opacity-40">NO FURTHER DATA DETECTED</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-section-gap border-t border-outline-variant/20 bg-surface-container-lowest flex flex-col items-center gap-unit py-12 px-margin-desktop text-center">
+<div class="font-label-mono text-on-tertiary-fixed-variant mb-4">SYSTEM ERROR: DATA_CORRUPTION_DETECTED // SESSION_ID: 0xDEADBEEF</div>
+<div class="flex flex-wrap justify-center gap-6 mb-8">
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-primary underline decoration-dotted transition-all opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-primary underline decoration-dotted transition-all opacity-80 hover:opacity-100" href="#">Privacy Protocol</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-primary underline decoration-dotted transition-all opacity-80 hover:opacity-100" href="#">Reclamation Request</a>
+</div>
+<div class="font-label-mono text-label-mono text-tertiary opacity-80">© 2024 THE_INTERNET_GRAVEYARD</div>
+</footer>
+<script>
+        // Micro-interactions for scrolling
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('.glass-card');
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight - 100;
+                if (isVisible) {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                } else {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(20px)';
+                }
+            });
+        });
+
+        // Initialize cards state
+        document.querySelectorAll('.glass-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+        });
+        
+        // Trigger initial check
+        window.dispatchEvent(new Event('scroll'));
+
+        // Mouse hover effect for the header pulse
+        const header = document.querySelector('nav div:first-child');
+        header.addEventListener('mouseover', () => {
+            header.classList.remove('animate-pulse');
+            header.style.textShadow = '0 0 20px #6bfb9a';
+        });
+        header.addEventListener('mouseout', () => {
+            header.classList.add('animate-pulse');
+            header.style.textShadow = 'none';
+        });
+    </script>
+</body></html>

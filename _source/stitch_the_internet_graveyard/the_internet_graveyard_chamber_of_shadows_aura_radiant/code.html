@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&family=Domine:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&family=Bodoni+Moda:wght@100..900&family=Domine:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .whisper-fade {
+            mask-image: linear-gradient(to right, black 0%, black 70%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, black 0%, black 70%, transparent 100%);
+        }
+        .glass-card {
+            background: rgba(255, 248, 244, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        @keyframes drift {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(-10px, 15px); }
+            100% { transform: translate(0, 0); }
+        }
+        .animate-drift {
+            animation: drift 8s ease-in-out infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#e7d7c8",
+                      "outline": "#857460",
+                      "on-secondary-container": "#795420",
+                      "secondary": "#7d5722",
+                      "on-error": "#ffffff",
+                      "primary-container": "#ffa808",
+                      "on-tertiary-fixed-variant": "#004d64",
+                      "on-tertiary-fixed": "#001f2a",
+                      "surface-container-lowest": "#ffffff",
+                      "primary": "#845400",
+                      "primary-fixed-dim": "#ffb958",
+                      "tertiary-fixed": "#bde9ff",
+                      "surface-variant": "#f0e0d0",
+                      "surface-container-highest": "#f0e0d0",
+                      "on-primary-fixed-variant": "#643f00",
+                      "tertiary": "#006684",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-container": "#005168",
+                      "surface-container-low": "#fff1e5",
+                      "surface": "#fff8f4",
+                      "on-background": "#221a11",
+                      "inverse-surface": "#382f24",
+                      "surface-bright": "#fff8f4",
+                      "on-secondary-fixed-variant": "#62400c",
+                      "on-primary-container": "#694200",
+                      "error": "#ba1a1a",
+                      "surface-container-high": "#f5e6d6",
+                      "on-primary-fixed": "#2a1800",
+                      "outline-variant": "#d8c3ac",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed": "#ffddb6",
+                      "primary-fixed": "#ffddb5",
+                      "on-surface": "#221a11",
+                      "inverse-primary": "#ffb958",
+                      "surface-tint": "#845400",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#f0be7f",
+                      "on-surface-variant": "#534433",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed-dim": "#66d3ff",
+                      "on-secondary-fixed": "#2a1800",
+                      "background": "#fff8f4",
+                      "secondary-container": "#ffcb8b",
+                      "surface-container": "#fbebdb",
+                      "tertiary-container": "#0bc9ff",
+                      "inverse-on-surface": "#feeede"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "base": "8px",
+                      "sm": "8px",
+                      "gutter": "16px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Arimo"],
+                      "label-md": ["Bodoni Moda"],
+                      "headline-md": ["Arimo"],
+                      "body-md": ["Domine"],
+                      "body-lg": ["Domine"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          }
+        }
+    </script>
+</head>
+<body class="bg-surface-bright text-on-surface selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="bg-surface-container-low shadow-sm flex justify-between items-center px-lg py-md w-full sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary" data-icon="blur_on">blur_on</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</h1>
+</div>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terminal</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary" data-icon="search">search</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary" data-icon="account_circle">account_circle</button>
+</div>
+</header>
+<main class="flex-grow relative">
+<!-- Atmospheric Background Element -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden">
+<div class="absolute top-1/4 -left-20 w-96 h-96 bg-primary opacity-5 rounded-full blur-[120px] animate-drift"></div>
+<div class="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-tertiary opacity-10 rounded-full blur-[150px] animate-drift" style="animation-delay: -3s;"></div>
+</div>
+<section class="max-w-7xl mx-auto px-lg py-xl relative z-10">
+<!-- Hero Header -->
+<div class="text-center mb-xl">
+<span class="font-label-md text-label-md text-tertiary uppercase tracking-widest mb-md block">Vault Series 04</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-md">Chamber of Shadows</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    Preserving the echoes of apps that thrived on secrets. Where words were written in water and shared in the dark.
+                </p>
+</div>
+<!-- Whisper Input Interaction -->
+<div class="max-w-3xl mx-auto mb-20">
+<div class="glass-card rounded-lg p-lg shadow-sm border border-outline-variant/30 text-center">
+<label class="font-label-md text-label-md text-outline mb-base block">Enter an ephemeral thought...</label>
+<div class="relative group">
+<input class="w-full bg-transparent border-none text-center font-headline-md text-headline-md text-primary focus:ring-0 placeholder:text-outline-variant/50 whisper-fade transition-all duration-700" id="whisper-input" placeholder="Type a secret to see it fade..." type="text"/>
+</div>
+<div class="mt-md flex justify-center gap-base">
+<button class="px-lg py-base bg-primary text-on-primary rounded-full font-label-md text-label-md hover:shadow-lg transition-all active:scale-95">Send to Void</button>
+</div>
+</div>
+</div>
+<!-- Bento Grid of App Relics -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg h-auto">
+<!-- Secret Card -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-lg bg-surface-container-high border border-outline-variant/20 shadow-sm hover:shadow-md transition-all">
+<div class="absolute inset-0 z-0 opacity-40 grayscale group-hover:grayscale-0 transition-all duration-700">
+<img alt="Ethereal landscape" class="w-full h-full object-cover" data-alt="A soft-focus, ethereal landscape featuring a sunset over a calm ocean, with hues of amber and soft blue blending into each other. The style is minimalist and clean, reflecting the Aura Radiant design system's warmth and professional clarity. Low-contrast and dreamy, the lighting is diffuse and warm, creating an atmosphere of quiet introspection and anonymous sharing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKUWJY3eLPjpfKcq9XoOmD9DoAqBR_zNJkWbX9nCvy1Svtae6zZfWVBQrJKSF2Lo4DxobS1X0_opsISF9tBnnIR2ldLvAVpVochaJxpMsdWfoG7LZmt9cECJYROuXtDLmcUTSCIwHqBuMf3XlpFKK6lVJafKz4k-6BIE1cvQkATU006_kbb3WqzNOVit1bNM_scMBKjMzk4nA62DhvOljiZbjpP5s7AXgF8CXWSmkOfBm4otTTP5cWvpX2kUhC6eLmv1JjPnEoaRDw"/>
+</div>
+<div class="relative z-10 p-xl flex flex-col justify-end h-full min-h-[400px] bg-gradient-to-t from-surface-container-high via-surface-container-high/40 to-transparent">
+<div class="flex items-center gap-base mb-base">
+<span class="w-12 h-12 bg-on-surface text-surface rounded-full flex items-center justify-center font-bold">S</span>
+<h3 class="font-headline-md text-headline-md">Secret</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg mb-lg">
+                            The app that pioneered anonymous social networking among friends. It was a mirror of our collective insecurities and hidden truths.
+                        </p>
+<div class="flex gap-sm">
+<span class="px-md py-xs bg-tertiary-container text-on-tertiary-container rounded-full font-label-md text-label-md">2014-2015</span>
+<span class="px-md py-xs bg-surface-variant text-on-surface-variant rounded-full font-label-md text-label-md">Anonymity</span>
+</div>
+</div>
+</div>
+<!-- Whisper Card -->
+<div class="md:col-span-4 glass-card rounded-lg p-lg border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<div class="bg-secondary-container text-on-secondary-container w-12 h-12 rounded-full flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined" data-icon="record_voice_over">record_voice_over</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-base">Whisper</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Visual secrets shared with strangers. A confession booth for the digital age, where every image told a story no one wanted to sign their name to.
+                        </p>
+</div>
+<div class="mt-lg">
+<button class="w-full py-md border border-primary text-primary rounded-full font-label-md text-label-md hover:bg-primary-container/10 transition-colors">
+                            Explore Archive
+                        </button>
+</div>
+</div>
+<!-- PostSecret Side Note -->
+<div class="md:col-span-4 bg-surface-dim p-lg rounded-lg border border-outline-variant/30">
+<h4 class="font-label-md text-label-md text-outline uppercase mb-md">Precursor</h4>
+<p class="font-body-md text-body-md italic mb-md">"The things we are most afraid to say are the things that connect us the most."</p>
+<p class="font-body-md text-body-md text-on-surface-variant">PostSecret: The physical inspiration for the digital anonymous wave.</p>
+</div>
+<!-- Interactive Relic Card -->
+<div class="md:col-span-8 glass-card rounded-lg p-lg border border-outline-variant/30 flex flex-col md:flex-row gap-lg items-center">
+<div class="w-full md:w-1/3">
+<div class="aspect-square bg-surface-container rounded-lg flex items-center justify-center relative overflow-hidden group">
+<span class="material-symbols-outlined text-[64px] text-outline-variant group-hover:scale-110 transition-transform duration-500" data-icon="blur_circular">blur_circular</span>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
+<div class="w-full md:w-2/3">
+<h3 class="font-headline-md text-headline-md mb-base text-primary">The Ephemeral Code</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg">
+                            Access the decrypted server logs of 2014. View the most frequently whispered fears and hopes from the height of the anonymous app era.
+                        </p>
+<a class="inline-flex items-center gap-base text-primary font-bold hover:underline" href="#">
+                            Open Terminal
+                            <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Side Navigation (Mobile/Menu Overlay style) -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-surface-container dark:bg-surface-container-high border-r border-outline-variant shadow-md transform -translate-x-full transition-transform duration-300 z-[60]" id="side-nav">
+<div class="flex flex-col h-full p-md">
+<div class="mb-xl px-base">
+<h2 class="text-primary font-headline-md mb-xs">System Admin</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Vigil of the Void</p>
+</div>
+<nav class="flex flex-col gap-sm flex-grow">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-105" data-icon="door_open">door_open</span>
+<span class="font-label-md">Entrance</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-105" data-icon="account_balance">account_balance</span>
+<span class="font-label-md">Archive</span>
+</a>
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container rounded-lg font-bold transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-md">Timeline</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-105" data-icon="brightness_high">brightness_high</span>
+<span class="font-label-md">Rituals</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-105" data-icon="terminal">terminal</span>
+<span class="font-label-md">Terminal</span>
+</a>
+</nav>
+<button class="mt-xl px-lg py-md bg-primary text-on-primary rounded-full font-bold shadow-md hover:shadow-lg transition-all active:scale-95">
+                New Memorial
+            </button>
+<div class="mt-auto pt-lg border-t border-outline-variant">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-label-md">Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Footer -->
+<footer class="w-full px-lg mt-auto flex flex-col md:flex-row justify-between items-center bg-surface-dim py-xl border-t border-outline-variant">
+<div class="mb-lg md:mb-0">
+<span class="font-label-md text-label-md uppercase tracking-widest text-outline">Internet Graveyard</span>
+</div>
+<p class="font-body-md text-body-md text-outline text-center md:text-left mb-lg md:mb-0">
+            © 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.
+        </p>
+<div class="flex gap-lg">
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Terms of Decay</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Privacy Protocol</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Relic Licensing</a>
+</div>
+</footer>
+<script>
+        // Whisper Input Interaction
+        const whisperInput = document.getElementById('whisper-input');
+        whisperInput.addEventListener('input', (e) => {
+            const length = e.target.value.length;
+            // More characters = more blur/fading
+            const blurAmount = Math.min(length * 0.2, 4);
+            const opacity = Math.max(1 - (length * 0.02), 0.3);
+            whisperInput.style.filter = `blur(${blurAmount}px)`;
+            whisperInput.style.opacity = opacity;
+        });
+
+        // Simple SideNav Toggle logic (for demo purposes)
+        let navOpen = false;
+        document.querySelector('[data-icon="account_circle"]').addEventListener('click', () => {
+            navOpen = !navOpen;
+            const nav = document.getElementById('side-nav');
+            if (navOpen) {
+                nav.classList.remove('-translate-x-full');
+            } else {
+                nav.classList.add('-translate-x-full');
+            }
+        });
+    </script>
+</body></html>

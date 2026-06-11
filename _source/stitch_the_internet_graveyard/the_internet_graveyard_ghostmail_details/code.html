@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GHOSTMAIL | THE INTERNET GRAVEYARD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Geist:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-dim": "#111417",
+                "primary-fixed": "#6dfe9c",
+                "on-surface": "#e1e2e7",
+                "secondary": "#ddb7ff",
+                "outline-variant": "#3d4a3e",
+                "error-container": "#93000a",
+                "on-tertiary-fixed-variant": "#930013",
+                "surface-variant": "#323539",
+                "secondary-fixed": "#f0dbff",
+                "on-secondary-container": "#d6a9ff",
+                "inverse-surface": "#e1e2e7",
+                "tertiary": "#ffd7d3",
+                "surface-container-low": "#191c1f",
+                "surface-container-high": "#282a2e",
+                "secondary-container": "#6f00be",
+                "secondary-fixed-dim": "#ddb7ff",
+                "surface-bright": "#37393d",
+                "on-error-container": "#ffdad6",
+                "on-tertiary": "#68000a",
+                "tertiary-container": "#ffb0aa",
+                "on-primary-fixed": "#00210c",
+                "on-primary": "#003919",
+                "outline": "#869486",
+                "primary-fixed-dim": "#4de082",
+                "on-primary-container": "#005e2d",
+                "tertiary-fixed-dim": "#ffb3ad",
+                "surface-container-highest": "#323539",
+                "on-secondary": "#490080",
+                "on-error": "#690005",
+                "primary": "#6bfb9a",
+                "error": "#ffb4ab",
+                "surface": "#111417",
+                "surface-container": "#1d2023",
+                "on-background": "#e1e2e7",
+                "inverse-on-surface": "#2e3134",
+                "tertiary-fixed": "#ffdad7",
+                "background": "#111417",
+                "surface-container-lowest": "#0c0e12",
+                "on-tertiary-fixed": "#410004",
+                "primary-container": "#4ade80",
+                "inverse-primary": "#006d36",
+                "on-tertiary-container": "#a50318",
+                "on-surface-variant": "#bccabb",
+                "on-secondary-fixed-variant": "#6900b3",
+                "on-secondary-fixed": "#2c0051",
+                "surface-tint": "#4de082",
+                "on-primary-fixed-variant": "#005227"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "margin-mobile": "20px",
+                "unit": "4px",
+                "margin-desktop": "64px",
+                "gutter": "24px",
+                "section-gap": "160px",
+                "container-max": "1440px"
+            },
+            "fontFamily": {
+                "body-md": ["Geist"],
+                "headline-lg-mobile": ["Space Grotesk"],
+                "display-lg": ["Space Grotesk"],
+                "headline-md": ["Space Grotesk"],
+                "body-lg": ["Geist"],
+                "label-mono": ["IBM Plex Mono"],
+                "label-caps": ["Space Grotesk"],
+                "headline-lg": ["Space Grotesk"]
+            },
+            "fontSize": {
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                "display-lg": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "label-mono": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "400"}],
+                "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #05070A;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(17, 20, 23, 0.5) 0%, rgba(5, 7, 10, 1) 100%),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3column%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: auto, 200px 200px;
+            overflow-x: hidden;
+        }
+
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(109, 254, 156, 0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            pointer-events: none;
+            animation: scanline 8s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { top: -2%; }
+            100% { top: 100%; }
+        }
+
+        .glitch-text {
+            position: relative;
+            text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75),
+                        -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+                        0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            animation: glitch 500ms infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75), -0.05em -0.025em 0 rgba(0, 255, 0, 0.75), -0.025em 0.05em 0 rgba(0, 0, 255, 0.75); }
+            14% { text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75), -0.05em -0.025em 0 rgba(0, 255, 0, 0.75), -0.025em 0.05em 0 rgba(0, 0, 255, 0.75); }
+            15% { text-shadow: -0.05em -0.025em 0 rgba(255, 0, 0, 0.75), 0.025em 0.025em 0 rgba(0, 255, 0, 0.75), -0.05em -0.05em 0 rgba(0, 0, 255, 0.75); }
+            49% { text-shadow: -0.05em -0.025em 0 rgba(255, 0, 0, 0.75), 0.025em 0.025em 0 rgba(0, 255, 0, 0.75), -0.05em -0.05em 0 rgba(0, 0, 255, 0.75); }
+            50% { text-shadow: 0.025em 0.05em 0 rgba(255, 0, 0, 0.75), 0.05em 0 0 rgba(0, 255, 0, 0.75), 0 -0.05em 0 rgba(0, 0, 255, 0.75); }
+            99% { text-shadow: 0.025em 0.05em 0 rgba(255, 0, 0, 0.75), 0.05em 0 0 rgba(0, 255, 0, 0.75), 0 -0.05em 0 rgba(0, 0, 255, 0.75); }
+            100% { text-shadow: -0.025em 0 0 rgba(255, 0, 0, 0.75), -0.025em -0.025em 0 rgba(0, 255, 0, 0.75), -0.025em -0.05em 0 rgba(0, 0, 255, 0.75); }
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .cursor-blink::after {
+            content: '_';
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .relic-card {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(109, 254, 156, 0.1);
+        }
+
+        .relic-card:hover {
+            border-color: rgba(109, 254, 156, 0.4);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<div class="scanline"></div>
+<div class="floating-particles" id="particles"></div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_0_15px_rgba(74,222,128,0.1)] z-50 flex justify-between items-center px-margin-desktop py-4">
+<div class="font-headline-md text-headline-md tracking-tighter text-primary animate-pulse">THE INTERNET GRAVEYARD</div>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">ARCHIVES</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">TIMELINE</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">RITUALS</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">ADMIN</a>
+<button class="ml-4 p-2 hover:bg-primary/10 rounded-full transition-all">
+<span class="material-symbols-outlined text-primary">terminal</span>
+</button>
+</div>
+</nav>
+<main class="relative z-10 pt-32 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Hero Section -->
+<section class="mb-24">
+<div class="flex flex-col items-center md:items-start text-center md:text-left">
+<div class="inline-block px-3 py-1 mb-6 border border-primary/30 rounded-sm">
+<span class="font-label-mono text-label-mono text-primary uppercase tracking-widest">Entry #8821-X</span>
+</div>
+<h1 class="font-display-lg text-display-lg md:text-[120px] glitch-text uppercase tracking-tighter leading-none mb-4">GHOSTMAIL</h1>
+<p class="font-headline-md text-headline-md text-on-surface-variant">2014 — 2019</p>
+</div>
+</section>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Image & Eulogy -->
+<div class="lg:col-span-8 space-y-gutter">
+<!-- Visual -->
+<div class="relic-card overflow-hidden group relative">
+<div class="absolute top-4 right-4 z-20 font-label-mono text-label-mono text-primary bg-background/80 px-2 py-1">
+                        0x47_48_4f_53_54
+                    </div>
+<img class="w-full h-auto grayscale brightness-75 group-hover:brightness-100 transition-all duration-700 aspect-video object-cover" data-alt="A highly stylized, glitchy digital interface representing a long-forgotten email service. The image features layers of translucent windows, corrupted text, and pixelated fragments of a web application layout from the mid-2010s. The color scheme is dominated by deep navy blues and vibrant ghost green accents, with digital noise and scanlines overlapping the entire composition to evoke a haunting, archived feeling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwR7U5h6oUb4IIMVu1o8E6R98T7jKg8UITipW1o9396m8LC1KDl632J6aHvhi8NIIkgxF20XE1eLC95KsrH3KLKPuCjCBU3NWEZ_2QR6GJWgI5OYm9zWCISxXeE92IghLEKnb4i6dfdNaLoQkJtqDdSeR2LxJhLKaKgSHGgyBLL7eGZ7Gbp_0mr-ADsZKQ6Jr9PNt-IwWTx4LEzBqvDxzT7s43N884_69Vp9APLb-bNhWY9oL47B_fjNp7QFxuFiv_J3UaElx1_XK0"/>
+<div class="absolute inset-0 bg-primary/5 mix-blend-overlay pointer-events-none"></div>
+</div>
+<!-- Obituary Terminal -->
+<div class="bg-surface-container-lowest p-8 border-t border-primary/20 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]">content_paste_off</span>
+</div>
+<h3 class="font-label-caps text-label-caps text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">terminal</span> TERMINAL_LOG: EULOGY.TXT
+                    </h3>
+<div class="font-label-mono text-label-mono text-on-surface-variant space-y-4 leading-relaxed max-w-2xl">
+<p class="text-primary italic">&gt; ACCESSING ARCHIVAL DATA...</p>
+<p>Here lies <span class="text-on-surface font-bold">GhostMail</span>, the "minimalist" savior of our digital souls that promised to make communication "effortless" by hiding the very thing it was designed for: messages.</p>
+<p>GhostMail was the darling of the productivity cult, famously boasting a 'Zero-Inbox' algorithm that literally deleted emails it deemed 'unimportant' without asking. It was bold. It was visionary. It was absolutely infuriating for anyone expecting a paycheck or a legal summons.</p>
+<p>In the end, GhostMail didn't succumb to competition. It simply vanished into the same ethereal void it celebrated. It left behind thousands of confused users and millions of "Important notification!" pings that eventually coalesced into a singular, high-pitched scream of Notification Fatigue.</p>
+<p class="cursor-blink text-primary">EOF</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Metadata & CTA -->
+<div class="lg:col-span-4 space-y-gutter">
+<!-- Metadata Panel -->
+<div class="relic-card p-8">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-8 border-b border-outline-variant/30 pb-4">FILE_METADATA</h3>
+<div class="space-y-8">
+<div>
+<span class="font-label-mono text-[10px] text-on-surface-variant/50 uppercase block mb-1">Category</span>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">mail</span>
+<span class="font-headline-md text-headline-md">Email Tool</span>
+</div>
+</div>
+<div>
+<span class="font-label-mono text-[10px] text-on-surface-variant/50 uppercase block mb-1">Cause of Death</span>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error">warning</span>
+<span class="font-headline-md text-headline-md">Notification Fatigue</span>
+</div>
+</div>
+<div>
+<span class="font-label-mono text-[10px] text-on-surface-variant/50 uppercase block mb-1">Current Status</span>
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 bg-error rounded-full animate-pulse"></span>
+<span class="font-headline-md text-headline-md">Buried</span>
+</div>
+</div>
+<div class="pt-8">
+<div class="bg-surface-variant/30 p-4 rounded-sm border-l-2 border-primary">
+<p class="font-label-mono text-label-mono italic">"The inbox is empty because the inbox doesn't exist. Perfection achieved."</p>
+<p class="text-right font-label-caps text-[10px] mt-2">— GhostMail Founder, 2015</p>
+</div>
+</div>
+</div>
+</div>
+<!-- CTA -->
+<button class="group w-full py-8 border border-primary text-primary font-headline-md text-headline-md hover:bg-primary hover:text-surface-dim transition-all duration-500 flex flex-col items-center justify-center gap-2 relative overflow-hidden shadow-[0_0_20px_rgba(74,222,128,0)] hover:shadow-[0_0_40px_rgba(74,222,128,0.4)]">
+<span class="material-symbols-outlined text-4xl group-hover:animate-bounce">keyboard_double_arrow_up</span>
+                    UPVOTE SOUL
+                    <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+</button>
+<div class="text-center font-label-mono text-[11px] text-on-surface-variant/40">
+                    4,102 souls have paid their respects.
+                </div>
+</div>
+</div>
+<!-- Related Fragment Section -->
+<section class="mt-section-gap">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-12 border-b border-primary/10 pb-4">FRAGMENT_LINKS</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Related 1 -->
+<a class="relic-card p-6 group" href="#">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary">link</span>
+<span class="font-label-mono text-[10px] text-on-surface-variant">#321-A</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-2 group-hover:text-primary transition-colors">VINE_LOOPS</h4>
+<p class="font-body-md text-on-surface-variant text-sm">A 6-second eternity of chaotic digital energy.</p>
+</a>
+<!-- Related 2 -->
+<a class="relic-card p-6 group" href="#">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary">link</span>
+<span class="font-label-mono text-[10px] text-on-surface-variant">#992-B</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-2 group-hover:text-primary transition-colors">ORCHUT_SOCIAL</h4>
+<p class="font-body-md text-on-surface-variant text-sm">The proto-social graveyard of global connections.</p>
+</a>
+<!-- Related 3 -->
+<a class="relic-card p-6 group" href="#">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary">link</span>
+<span class="font-label-mono text-[10px] text-on-surface-variant">#042-C</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-2 group-hover:text-primary transition-colors">GEOCITIES_PRO</h4>
+<p class="font-body-md text-on-surface-variant text-sm">Under construction... forever.</p>
+</a>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-section-gap border-t border-outline-variant/20 bg-surface-container-lowest flex flex-col items-center gap-unit py-12 px-margin-desktop text-center opacity-80 hover:opacity-100 transition-all duration-300">
+<div class="font-label-mono text-on-tertiary-fixed-variant mb-4">SYSTEM ERROR: DATA_CORRUPTION_DETECTED // SESSION_ID: 0xDEADBEEF</div>
+<div class="flex gap-gutter mb-8">
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-primary underline decoration-dotted" href="#">Terms of Service</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-primary underline decoration-dotted" href="#">Privacy Protocol</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant hover:text-primary underline decoration-dotted" href="#">Reclamation Request</a>
+</div>
+<div class="font-label-mono text-label-mono text-tertiary">© 2024 ARCHIVAL_NODE_01</div>
+</footer>
+<script>
+        // Micro-interaction: Floating particles background
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 40;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'absolute bg-primary/20 rounded-full pointer-events-none';
+            const size = Math.random() * 3 + 1;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.top = `${Math.random() * 100}%`;
+            particle.style.opacity = Math.random() * 0.5;
+            
+            // Animation for particles
+            const duration = 15 + Math.random() * 20;
+            const delay = Math.random() * -20;
+            particle.animate([
+                { transform: 'translateY(0) translateX(0)', opacity: 0 },
+                { transform: 'translateY(-100px) translateX(20px)', opacity: 0.5 },
+                { transform: 'translateY(-200px) translateX(-20px)', opacity: 0 }
+            ], {
+                duration: duration * 1000,
+                iterations: Infinity,
+                delay: delay * 1000,
+                easing: 'linear'
+            });
+
+            particlesContainer.appendChild(particle);
+        }
+
+        // micro-interaction: subtle mouse parallax for hero text
+        document.addEventListener('mousemove', (e) => {
+            const hero = document.querySelector('.glitch-text');
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            hero.style.transform = `translate(${x}px, ${y}px)`;
+        });
+    </script>
+</body></html>

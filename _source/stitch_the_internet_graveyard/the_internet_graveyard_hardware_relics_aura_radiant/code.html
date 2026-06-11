@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&amp;family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&amp;family=Domine:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&amp;family=Bodoni+Moda:wght@100..900&amp;family=Domine:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Domine', serif;
+            scroll-behavior: smooth;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .glass-card {
+            background: rgba(255, 248, 244, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(133, 116, 96, 0.1);
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(132, 84, 0, 0.2);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#e7d7c8",
+                        "outline": "#857460",
+                        "on-secondary-container": "#795420",
+                        "secondary": "#7d5722",
+                        "on-error": "#ffffff",
+                        "primary-container": "#ffa808",
+                        "on-tertiary-fixed-variant": "#004d64",
+                        "on-tertiary-fixed": "#001f2a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#845400",
+                        "primary-fixed-dim": "#ffb958",
+                        "tertiary-fixed": "#bde9ff",
+                        "surface-variant": "#f0e0d0",
+                        "surface-container-highest": "#f0e0d0",
+                        "on-primary-fixed-variant": "#643f00",
+                        "tertiary": "#006684",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#005168",
+                        "surface-container-low": "#fff1e5",
+                        "surface": "#fff8f4",
+                        "on-background": "#221a11",
+                        "inverse-surface": "#382f24",
+                        "surface-bright": "#fff8f4",
+                        "on-secondary-fixed-variant": "#62400c",
+                        "on-primary-container": "#694200",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#f5e6d6",
+                        "on-primary-fixed": "#2a1800",
+                        "outline-variant": "#d8c3ac",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#ffddb6",
+                        "primary-fixed": "#ffddb5",
+                        "on-surface": "#221a11",
+                        "inverse-primary": "#ffb958",
+                        "surface-tint": "#845400",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#f0be7f",
+                        "on-surface-variant": "#534433",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#66d3ff",
+                        "on-secondary-fixed": "#2a1800",
+                        "background": "#fff8f4",
+                        "secondary-container": "#ffcb8b",
+                        "surface-container": "#fbebdb",
+                        "tertiary-container": "#0bc9ff",
+                        "inverse-on-surface": "#feeede"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "8px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Arimo"],
+                        "label-md": ["Bodoni Moda"],
+                        "headline-md": ["Arimo"],
+                        "body-md": ["Domine"],
+                        "body-lg": ["Domine"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center px-lg py-md w-full sticky top-0 z-50 bg-surface-container-low shadow-sm">
+<div class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terminal</a>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary cursor-pointer">account_circle</span>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-gutter py-xl">
+<!-- Hero Header -->
+<header class="mb-xl text-center md:text-left">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-xs">Hardware Relics</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">A curated digital necropsy of devices that dared to define the future, only to be consumed by it.</p>
+</div>
+<div class="bg-secondary-container px-lg py-sm rounded-full inline-flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-secondary-container">history</span>
+<span class="font-label-md text-label-md text-on-secondary-container">Updated: 2024.11.08</span>
+</div>
+</div>
+</header>
+<!-- Artifact Showcase: Google Glass -->
+<section class="mb-xl">
+<div class="bento-grid">
+<!-- Visual Core -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container-low rounded-lg overflow-hidden relative min-h-[400px] flex items-center justify-center p-xl">
+<div class="absolute inset-0 z-0 opacity-20">
+
+</div>
+<div class="relative z-10 w-full h-full flex flex-col items-center justify-center">
+<img alt="Google Glass Explorer Edition" class="w-4/5 h-auto object-contain rounded-lg drop-shadow-2xl mb-lg" data-alt="A high-resolution, professional studio photograph of the Google Glass Explorer Edition headset resting on a minimalist concrete plinth. The lighting is soft and cinematic, casting gentle shadows that emphasize the device's titanium frame and glass prism. The background is a clean, warm-toned neutral gradient consistent with a corporate modern aesthetic, highlighting the sleek, experimental nature of the wearable technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2oK43nxl4sdeOEz9Y9hWUEPspBfR7pLgGqWPuvF_m41Vs1pcsJyea45lY7Egm42ycu5-f3nSzo_ciPMXC8bbQKJQsCH7V8xp5J87PGcFMuY05i1K8UfJkzLZdPa-LfYD5WrtZW1576i_rfDaaoi0Z9UBYYT5Hs-jVlRzy3cobB3MhJVAvkKdJSerJBG011tkDXVmwtFHthmcNL7JjKVp6WAd0qZgOLQjhlUtZfBPbfulk3e-KFPJrgQME26VyG-qflPxptAyFznR6"/>
+<div class="flex gap-md mt-lg">
+<div class="glass-card px-md py-sm rounded-full flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-sm">visibility</span>
+<span class="font-label-md text-label-md">Optical Engine</span>
+</div>
+<div class="glass-card px-md py-sm rounded-full flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-sm">touch_app</span>
+<span class="font-label-md text-label-md">Touchpad Nav</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Spec Sheet -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter">
+<div class="bg-surface-container rounded-lg p-lg shadow-sm border border-outline-variant">
+<h2 class="font-headline-md text-headline-md text-primary mb-md">Google Glass (Explorer Ed.)</h2>
+<div class="space-y-md">
+<div class="flex justify-between border-b border-outline-variant pb-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Launched</span>
+<span class="font-body-md text-body-md font-bold">2013</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant pb-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Processor</span>
+<span class="font-body-md text-body-md font-bold">TI OMAP 4430</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant pb-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Display</span>
+<span class="font-body-md text-body-md font-bold">640×360 px Prism</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant pb-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Price</span>
+<span class="font-body-md text-body-md font-bold">$1,500.00</span>
+</div>
+</div>
+</div>
+<!-- Obsolescence Report -->
+<div class="bg-surface-dim rounded-lg p-lg border-l-4 border-primary">
+<div class="flex items-center gap-sm mb-sm text-primary">
+<span class="material-symbols-outlined">warning</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider">Cause of Obsolescence</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-md">
+                            "The Glasshole Phenomenon."
+                        </p>
+<p class="font-body-md text-body-md leading-relaxed">
+                            Despite its technical prowess, Google Glass failed due to a catastrophic failure of social integration. Privacy concerns regarding the always-available camera turned users into social pariahs, and the high price point kept it trapped in a permanent beta phase.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Artifact Showcase: Pebble Watch -->
+<section class="mb-xl">
+<div class="bento-grid">
+<!-- Spec Sheet -->
+<div class="order-2 lg:order-1 col-span-12 lg:col-span-5 flex flex-col gap-gutter">
+<div class="bg-surface-container rounded-lg p-lg shadow-sm border border-outline-variant">
+<h2 class="font-headline-md text-headline-md text-primary mb-md">Pebble Smartwatch</h2>
+<div class="space-y-md">
+<div class="flex justify-between border-b border-outline-variant pb-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Launched</span>
+<span class="font-body-md text-body-md font-bold">2012 (Kickstarter)</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant pb-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Battery Life</span>
+<span class="font-body-md text-body-md font-bold">7 Days (e-Ink)</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant pb-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">OS</span>
+<span class="font-body-md text-body-md font-bold">Pebble OS (C-based)</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant pb-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Fate</span>
+<span class="font-body-md text-body-md font-bold">Acquired &amp; Shuttered</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-high rounded-lg p-lg">
+<div class="flex items-center gap-sm mb-sm text-tertiary">
+<span class="material-symbols-outlined">sentiment_very_dissatisfied</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider">Cause of Obsolescence</h3>
+</div>
+<p class="font-body-md text-body-md leading-relaxed">
+                            Pebble was a victim of its own niche success. While beloved by geeks for its incredible battery life and open API, it couldn't compete with the capital and ecosystem integration of the Apple Watch. Fitbit eventually purchased the assets only to kill the hardware line entirely.
+                        </p>
+</div>
+</div>
+<!-- Visual Core -->
+<div class="order-1 lg:order-2 col-span-12 lg:col-span-7 bg-surface-container-low rounded-lg overflow-hidden relative min-h-[400px] flex items-center justify-center p-xl border border-outline-variant">
+<div class="absolute inset-0 z-0 opacity-10">
+
+</div>
+<div class="relative z-10 w-full h-full flex flex-col items-center justify-center">
+<img alt="Pebble Classic Watch" class="w-3/5 h-auto object-contain rounded-lg drop-shadow-lg" data-alt="A macro studio shot of a Pebble Classic Smartwatch with its iconic black-and-white e-paper display. The watch is positioned elegantly against a warm, sun-drenched wooden surface with soft bokeh in the background. The aesthetic is organic and approachable, using amber and cream tones to highlight the friendly, utilitarian design of the device. High-end lighting creates sharp details on the screen's texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkYs8FU9R6Uz20k9ww-B47hxUJbbfqcV3MzqcRnQgdGfa7O-xVMHJFbX0vvI9VKPKMCa2o07nWNGqTQdyx3CmgZX_F7uoVhcVyZ05GillkcjDL4_7pCCZyqchuhDtO2pd_YzK9vnVNBwsqwN_cYfipWSwZbixs2b05AXauAXNrNG-qfJHy-6-HPkxrROJdGIZMh1bLDf5xwWwTjSJbth3Rqr_MinZwkp1P4vrsf789UAsxZao29btH022ETG2TbSdTbS7cQ6uKVwPT"/>
+<div class="flex gap-md mt-lg">
+<span class="bg-tertiary-container text-on-tertiary-container px-md py-xs rounded-full font-label-md text-label-md">Iconic Status</span>
+<span class="bg-primary-container text-on-primary-container px-md py-xs rounded-full font-label-md text-label-md">Open Source Community</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- More Relics Grid -->
+<section class="mt-xl">
+<h3 class="font-headline-md text-headline-md text-primary mb-lg">Expiring Assets</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Microsoft Zune -->
+<div class="group bg-surface-container p-md rounded-lg hover:shadow-md transition-all cursor-pointer">
+<div class="aspect-square bg-surface-variant rounded-lg mb-md overflow-hidden relative">
+<img alt="Microsoft Zune" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A conceptual art piece representing the Microsoft Zune, focusing on its unique brown and orange translucent casing. The device is surrounded by digital artifacts and geometric light patterns in a warm amber and brown color scheme. The lighting is dramatic and low-key, evoking a sense of nostalgia and lost technology. The style is clean, professional, and corporate modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBU0fuLwgmpBLDlYtTi7sSugSBcwOC_cZ5NVNImxWlAd6A3XId6XifEe4bwZOqjMk2eURwuVCGlXd2nDw4ElyPqJzC89Q0VfdlZPHtUwVbygMxKDs4F7YkPK74ZfLdteTKc135VUyfx8WXT-0KbnYs-bZV_mOfhbxUKc-YC_12mtn9qNQx6a-Hgbp9viUe-oJA4seaweDXOOxXy0-KNAAY5Vvd7SNAInH8pW3LQBzwpv9rlnxG-2gFwfn9daiJI4cEbP_DlOsDrcgPD"/>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary mb-xs">Zune HD</h4>
+<p class="font-label-md text-label-md text-on-surface-variant mb-base">Died: 2011</p>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">The brown-colored alternative that was actually better than the iPod, but too late to the party.</p>
+</div>
+<!-- HP TouchPad -->
+<div class="group bg-surface-container p-md rounded-lg hover:shadow-md transition-all cursor-pointer">
+<div class="aspect-square bg-surface-variant rounded-lg mb-md overflow-hidden relative">
+<img alt="HP TouchPad" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A sleek tablet computer lying on a designer workspace. The lighting is bright and clean, emphasizing the glossy black finish of the device and the vibrant colors of its webOS interface displayed on screen. The surrounding environment is a modern, airy office with warm wooden accents and soft lighting, creating a high-quality radiant brand feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC49TXtLqbpZ2cSpOx8Th6LZy5iKzubTgjIRfwzFlLRjQqQOBtdKk8zgwP6dbvlD4w1qJ5OIPZHWugyFdKQli2QwYv2hXkjHRU5kf5sYWplfXCa4oDetachRoDA6NZfqiv9cB8Rda7HB4h8vrdw7_Mto5UvmZuaSGxfmmuPPLlH25Sqn9GyAi76-NxhqZKfZbP4WdJJjRk0C8omv0RVj2dcv-1v7O0o-a0YkKS3L9miM8zhlfUsx3XYxckKeZfu9J2dPWTrPJqBkN10"/>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary mb-xs">HP TouchPad</h4>
+<p class="font-label-md text-label-md text-on-surface-variant mb-base">Died: 2011 (49 days after launch)</p>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">The webOS tablet that lasted less than two months before being discontinued in a fire sale.</p>
+</div>
+<!-- Jawbone UP -->
+<div class="group bg-surface-container p-md rounded-lg hover:shadow-md transition-all cursor-pointer">
+<div class="aspect-square bg-surface-variant rounded-lg mb-md overflow-hidden relative">
+<img alt="Jawbone UP" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A close-up artistic photograph of a minimalist fitness tracker wristband with a distinct texture. The lighting is soft and focused, creating subtle gradients across the band's surface. The color palette is composed of warm neutrals and muted ambers, reflecting the Aura Radiant brand style. The mood is sophisticated and clean, portraying hardware as a fashion accessory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp6KU5r5jilaZQm-JJTN_3sG5DbH6Q9RvJ8eBMyk6agWObXMJPyAVECG6ZsJareRle3NDbKMJN2HfY5KkG3WyJ6uYu04ZcPC0hsHN-wZk1MvkteWiQ6jHFQQDB0mNbrYe0BDWG3e8HjR1Jm1xRBgu0H0uIdDWeXm47kzQ9zF_lZsMQQr0hP-w1ZB916uh1X9Ln8DhBHP6UJwgTqwFYsu5YwBBrTui7FCo8J8uiHEVhzxjkqtC5-SSoNPFU38fP35VyF6mKtTg40N__"/>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary mb-xs">Jawbone UP</h4>
+<p class="font-label-md text-label-md text-on-surface-variant mb-base">Died: 2017</p>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">The fitness tracker that looked like jewelry but suffered from fatal engineering defects.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- SideNavBar (Mobile Trigger Hidden, Desktop Persistent) -->
+<aside class="hidden lg:flex fixed left-0 top-0 h-full w-64 bg-surface-container border-r border-outline-variant flex-col p-md z-40 translate-x-[-100%] transition-transform duration-300" id="sideNav">
+<div class="text-primary font-headline-md mb-xl flex items-center gap-sm">
+<span class="material-symbols-outlined">analytics</span>
+<span>Museum Stats</span>
+</div>
+<div class="flex flex-col gap-md">
+<div class="bg-primary-container text-on-primary-container p-md rounded-lg">
+<p class="font-label-md text-label-md opacity-80 uppercase">Total Artifacts</p>
+<p class="font-headline-lg text-headline-lg">142</p>
+</div>
+<div class="bg-surface-container-high p-md rounded-lg border border-outline-variant">
+<p class="font-label-md text-label-md opacity-80 uppercase">Most Viewed</p>
+<p class="font-body-md text-body-md font-bold">Newton MessagePad</p>
+</div>
+</div>
+<div class="mt-auto space-y-md">
+<button class="w-full bg-primary text-on-primary rounded-full py-md font-label-md text-label-md hover:scale-105 transition-all">
+                New Memorial
+            </button>
+<nav class="flex flex-col gap-xs">
+<a class="flex items-center gap-md p-sm text-on-surface-variant hover:bg-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md p-sm text-on-surface-variant hover:bg-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Footer -->
+<footer class="w-full px-lg py-xl mt-auto flex flex-col md:flex-row justify-between items-center bg-surface-dim border-t border-outline-variant">
+<div class="font-label-md text-label-md uppercase tracking-widest text-outline mb-md md:mb-0">
+            © 2024 Internet Graveyard - Data Never Dies.
+        </div>
+<div class="flex gap-lg">
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Terms of Decay</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Relic Licensing</a>
+</div>
+</footer>
+<!-- FAB -->
+<div class="fixed bottom-lg right-lg flex flex-col gap-md items-end">
+<button class="w-14 h-14 bg-primary-container text-on-primary-container rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-all">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<script>
+        // Simple Interaction logic
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

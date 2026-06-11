@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inquiry | Internet Graveyard Foundation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&amp;family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400&amp;family=Domine:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&amp;family=Bodoni+Moda:wght@100..900&amp;family=Domine:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#e7d7c8",
+                    "outline": "#857460",
+                    "on-secondary-container": "#795420",
+                    "secondary": "#7d5722",
+                    "on-error": "#ffffff",
+                    "primary-container": "#ffa808",
+                    "on-tertiary-fixed-variant": "#004d64",
+                    "on-tertiary-fixed": "#001f2a",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#845400",
+                    "primary-fixed-dim": "#ffb958",
+                    "tertiary-fixed": "#bde9ff",
+                    "surface-variant": "#f0e0d0",
+                    "surface-container-highest": "#f0e0d0",
+                    "on-primary-fixed-variant": "#643f00",
+                    "tertiary": "#006684",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-container": "#005168",
+                    "surface-container-low": "#fff1e5",
+                    "surface": "#fff8f4",
+                    "on-background": "#221a11",
+                    "inverse-surface": "#382f24",
+                    "surface-bright": "#fff8f4",
+                    "on-secondary-fixed-variant": "#62400c",
+                    "on-primary-container": "#694200",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#f5e6d6",
+                    "on-primary-fixed": "#2a1800",
+                    "outline-variant": "#d8c3ac",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#ffddb6",
+                    "primary-fixed": "#ffddb5",
+                    "on-surface": "#221a11",
+                    "inverse-primary": "#ffb958",
+                    "surface-tint": "#845400",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#f0be7f",
+                    "on-surface-variant": "#534433",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#66d3ff",
+                    "on-secondary-fixed": "#2a1800",
+                    "background": "#fff8f4",
+                    "secondary-container": "#ffcb8b",
+                    "surface-container": "#fbebdb",
+                    "tertiary-container": "#0bc9ff",
+                    "inverse-on-surface": "#feeede"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "base": "8px",
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Arimo"],
+                    "label-md": ["Bodoni Moda"],
+                    "headline-md": ["Arimo"],
+                    "body-md": ["Domine"],
+                    "body-lg": ["Domine"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-avatar {
+            box-shadow: 0 0 20px rgba(255, 168, 8, 0.3);
+            transition: all 0.3s ease;
+        }
+        .glow-avatar:hover {
+            box-shadow: 0 0 35px rgba(255, 168, 8, 0.6);
+            transform: scale(1.05);
+        }
+        .glass-panel {
+            background: rgba(255, 248, 244, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(133, 116, 96, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center px-lg py-md w-full sticky top-0 z-50 bg-surface-container-low shadow-sm">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-container">
+            Internet Graveyard
+        </div>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terminal</a>
+<div class="w-px h-6 bg-outline-variant mx-2"></div>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-80 transition-all">account_circle</span>
+</nav>
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary">menu</span>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-gutter py-xl flex flex-col gap-xl">
+<!-- Hero Section -->
+<section class="relative rounded-lg overflow-hidden h-[400px] flex items-center justify-center bg-surface-dim">
+
+<div class="relative z-10 text-center max-w-2xl px-md">
+<h1 class="font-headline-lg text-headline-lg text-on-background mb-md">Transmission to the Void</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Whether you are a Data Heir claiming a legacy or a Digital Archaeologist unearthing the forgotten, our frequencies are open.</p>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Inquiry Forms: Bento Grid Pattern -->
+<div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Data Heir Form -->
+<div class="md:col-span-2 glass-panel p-lg rounded-lg shadow-sm border-t-4 border-primary">
+<div class="flex items-center gap-base mb-md">
+<span class="material-symbols-outlined text-primary">history_edu</span>
+<h2 class="font-headline-md text-headline-md">Data Heir Inquiry</h2>
+</div>
+<p class="font-body-md text-on-surface-variant mb-lg">Claiming a digital relic or requesting a legacy transfer? Provide your decryption signature below.</p>
+<form class="space-y-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-outline">Lineage Name</label>
+<input class="w-full rounded-full border-outline-variant bg-surface-container-lowest focus:ring-primary focus:border-primary px-lg py-sm font-body-md" placeholder="User#0000" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-outline">Relic ID</label>
+<input class="w-full rounded-full border-outline-variant bg-surface-container-lowest focus:ring-primary focus:border-primary px-lg py-sm font-body-md" placeholder="0x...DEAD" type="text"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-outline">Intent of Retrieval</label>
+<textarea class="w-full rounded-lg border-outline-variant bg-surface-container-lowest focus:ring-primary focus:border-primary px-lg py-sm font-body-md" placeholder="Describe the ancestral data connection..." rows="4"></textarea>
+</div>
+<button class="bg-primary-container text-on-primary-container px-xl py-md rounded-full font-label-md hover:shadow-lg transition-all active:scale-95 flex items-center gap-base">
+                            Initiate Retrieval <span class="material-symbols-outlined">send</span>
+</button>
+</form>
+</div>
+<!-- Digital Archaeologist Inquiry -->
+<div class="glass-panel p-lg rounded-lg shadow-sm">
+<div class="flex items-center gap-base mb-md">
+<span class="material-symbols-outlined text-tertiary">travel_explore</span>
+<h2 class="font-headline-md text-headline-md">Archaeologist Access</h2>
+</div>
+<p class="font-body-md text-on-surface-variant mb-lg">Requesting deep-vault access for historical research?</p>
+<div class="space-y-md">
+<input class="w-full rounded-full border-outline-variant bg-surface-container-lowest focus:ring-primary px-lg py-sm font-body-md" placeholder="Researcher Email" type="email"/>
+<button class="w-full border-2 border-primary text-primary px-xl py-md rounded-full font-label-md hover:bg-primary-container hover:text-on-primary-container transition-all">Request Credentials</button>
+</div>
+</div>
+<!-- General Support -->
+<div class="glass-panel p-lg rounded-lg shadow-sm bg-secondary-container/10">
+<div class="flex items-center gap-base mb-md">
+<span class="material-symbols-outlined text-secondary">help_center</span>
+<h2 class="font-headline-md text-headline-md">System Help</h2>
+</div>
+<p class="font-body-md text-on-surface-variant mb-lg">Technical issues with the Graveyard terminal?</p>
+<ul class="space-y-sm font-label-md text-on-secondary-container">
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-[18px]">verified_user</span> Encryption Status</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-[18px]">cloud_off</span> Offline Access</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-[18px]">key</span> Private Key Recovery</li>
+</ul>
+</div>
+</div>
+<!-- Foundation Staff Directory -->
+<aside class="lg:col-span-4 flex flex-col gap-md">
+<div class="bg-surface-container-high p-lg rounded-lg">
+<h3 class="font-headline-md text-headline-md mb-lg flex items-center gap-base">
+<span class="material-symbols-outlined">group</span> Foundation Staff
+                    </h3>
+<div class="space-y-lg">
+<!-- Staff 1 -->
+<div class="flex items-center gap-md group">
+<div class="relative">
+<img class="w-16 h-16 rounded-full object-cover glow-avatar border-2 border-primary" data-alt="A professional headshot of a mature digital archivist with silver hair and warm, knowledgeable eyes. The lighting is soft and golden, reflecting the Aura Radiant design system's warmth. The background is a blurred digital library with amber glowing accents, creating an atmosphere of reliability and wisdom." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXa6ubGd-cOmQ7FOqmG2_aD9__aitvQWtJ7yle8yQZweLjeFn_H5KX7Rcc_YTFkOmUknTEx6LfwlmAe2bMB5jjpTqxFDFBdvrOhoMMIAd-uy6C3zs4omElWqU_6x0Nn0BklXscj-t2PtlTbUB96cNy33CmSm6e894SdJ5QkRWn-ofjcEJvrUZ2IgYFv6FljGD0p1sO4_2dbFO_R1xU59O_UQ3pO0d47p0u955ZALTbifW6hJFeJqYwKVkRkqjjCE0pfpK5ags22E1p"/>
+<div class="absolute -bottom-1 -right-1 bg-green-500 w-4 h-4 rounded-full border-2 border-surface-container-high"></div>
+</div>
+<div>
+<h4 class="font-headline-md text-[18px] leading-tight">Elias Thorne</h4>
+<p class="font-label-md text-outline">Chief Curator</p>
+<p class="font-body-md text-[12px] text-on-surface-variant">Vigil of the Void</p>
+</div>
+</div>
+<!-- Staff 2 -->
+<div class="flex items-center gap-md group">
+<div class="relative">
+<img class="w-16 h-16 rounded-full object-cover glow-avatar border-2 border-primary" data-alt="A portrait of a confident woman in her 30s with sharp features and a modern aesthetic. She is dressed in corporate chic attire. The lighting features a slight sky-blue tertiary tint, aligning with the brand's chip styling. She stands in front of a clean, minimalist architectural space with warm wood textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5kjfUDvbp7Gsnm3a156YHRwMd9FZoBdz7Wh_xr2ALy0jBYFqubONK5c53Pd3jFXyW4UkTu9Dare5bGCLb5wmz4hCnRePP1v1lczI_bdd4yvyuqji1K0MFfh8z9xOKsBVQXzKf2gbFKkXmqDuRnqRAupcBotsJDaR0TCkuEGWqbHe5umf51p4o28QSa5Ma_jtWZvgSCZY4iDY0iw7EAR86RW78z6bIPSocaOUfZxJEXGDV7apOk53S7vrHT8UH_s28GKUDHFrKgaqE"/>
+<div class="absolute -bottom-1 -right-1 bg-green-500 w-4 h-4 rounded-full border-2 border-surface-container-high"></div>
+</div>
+<div>
+<h4 class="font-headline-md text-[18px] leading-tight">Sarah Vane</h4>
+<p class="font-label-md text-outline">Protocol Officer</p>
+<p class="font-body-md text-[12px] text-on-surface-variant">Relic Licensing</p>
+</div>
+</div>
+<!-- Staff 3 -->
+<div class="flex items-center gap-md group">
+<div class="relative">
+<img class="w-16 h-16 rounded-full object-cover glow-avatar border-2 border-primary" data-alt="A portrait of a young male tech expert with a warm, approachable smile. He wears a dark, professional knit sweater. The scene is illuminated with amber backlighting, casting a soft halo effect that evokes the 'radiant' theme. He is positioned against a background of faint holographic code patterns." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARk_2o_Ep6EvJB8M34nZS7DY2dzSAxIv2RQKNA_7aHXQK-ckudUVfBKUAmyHHpSu7Lh602j81ibgVl-ZhR6yv-EDVKPyaI0KYlQSJFSk0jsqZFUCd7X67t_6IZxRmytbcJV1OjFHseNWhOKD-rlm2FZLhuKavFcef4aubeGLgMWUjyZHk0XC9ms9KXfbpB3inZowZ1nreUsoNCu2BXkMFTlHNv1mE4u7u_2VAeyuXEPsVB0k7y8tub8_7XzykarcJNN_Ss1HNBx8Ba"/>
+<div class="absolute -bottom-1 -right-1 bg-surface-dim w-4 h-4 rounded-full border-2 border-surface-container-high"></div>
+</div>
+<div>
+<h4 class="font-headline-md text-[18px] leading-tight">Marcus Null</h4>
+<p class="font-label-md text-outline">Terminal Admin</p>
+<p class="font-body-md text-[12px] text-on-surface-variant">System Security</p>
+</div>
+</div>
+</div>
+<div class="mt-xl p-md bg-primary-container/10 rounded-lg border border-primary-container/20">
+<p class="font-label-md text-on-primary-container italic text-center">"Guiding you through the silence between the bits."</p>
+</div>
+</div>
+<!-- Office Location Card -->
+<div class="bg-surface-container p-lg rounded-lg">
+<h3 class="font-headline-md text-headline-md mb-base">Terminal Hub</h3>
+<p class="font-body-md text-on-surface-variant mb-md">Located at the edge of the digital horizon.</p>
+<div class="w-full h-32 bg-outline-variant rounded-lg overflow-hidden relative grayscale hover:grayscale-0 transition-all duration-500">
+<img class="w-full h-full object-cover" data-alt="A panoramic view of a modern, sleek skyscraper reflecting a warm sunset. The building's glass surface is tinged with amber and gold light, contrasting with the soft shadows of the evening. The style is professional, high-end, and corporate-modern, emphasizing stability and architectural beauty in a radiant light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2UoJPXaDcGFT9dzRDP4JW2-9J7nGzzd8164lpZS9MGPqdVnfoshg7dJ07L-3IHwX_9vnU1UoBZVCkMzuOJLJgCldML-SAcnC56JMSpY_A2eiaDvsGLNM5bD0miuqWfTzYLFpmwEqpUjjCL_LcOjLD3AYspi1Jt_eqVAF-Ki0SCVouGHr5purfIVQ4kPDnkZJge6bGJmsloCzTjKyIhb3nTpHHGDWa-Xv-5dZxd6p3oSEK72JVuwv6T15dFd8Wf9h-_m0SJ9OZryvt"/>
+<div class="absolute inset-0 bg-primary/20 pointer-events-none"></div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full px-lg mt-auto flex flex-col md:flex-row justify-between items-center bg-surface-dim py-xl border-t border-outline-variant">
+<div class="font-label-md text-label-md uppercase tracking-widest text-outline mb-md md:mb-0">
+            Internet Graveyard - Data Never Dies
+        </div>
+<div class="flex gap-lg">
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Terms of Decay</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Privacy Protocol</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Relic Licensing</a>
+</div>
+<div class="font-body-md text-body-md text-outline mt-md md:mt-0">
+            © 2024 Aura Radiant System.
+        </div>
+</footer>
+<script>
+        // Micro-interactions for form inputs
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('translate-x-1');
+                input.parentElement.style.transition = 'transform 0.2s ease';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('translate-x-1');
+            });
+        });
+
+        // Hover effect for staff cards
+        const staffCards = document.querySelectorAll('.group');
+        staffCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateX(8px)';
+                card.style.transition = 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>THE INTERNET GRAVEYARD // ADMIN_CORE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@300;400;500;600&amp;family=Geist:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>body {
+    background-color: #05070A;
+    background-image: radial-gradient(circle at 50% 50%, rgba(109, 254, 156, 0.05) 0%, transparent 100%);
+    overflow-x: hidden
+    }
+.grain-overlay {
+    position: fixed;
+    inset: 0;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDaxP16aK9ATsdX0PsjeNrXULqGgZJOwdhbJKxsZpOH_5z0JstunyjrD498odrdXxA-Kb_gqsGRyhDqclBsrg-l5f7duYZJDmdZUUCarhdbB7lNzyZ2CUvH-4_HYTFWdqb14QFxl9u7aGdrqodJ9xCRqom8w6cRE4I8UHyLLGjMy2qgduRMxgcD7Za0xbuBkgwlUGrLGMYjIOrNYAnV5O2cdPGA1tq7LH4ZgdDeWkvDwT7g-CewXD9YuvgBDM4ycirTGMqZ_NPz_kag);
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999
+    }
+.scanline {
+    width: 100%;
+    height: 2px;
+    background: rgba(109, 254, 156, 0.05);
+    position: absolute;
+    animation: scan 4s linear infinite;
+    z-index: 10
+    }
+@keyframes scan {
+    0% {
+        top: 0;
+        } 100% {
+        top: 100%;
+        }
+    }
+.terminal-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1.2em;
+    background-color: #6bfb9a;
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+    margin-left: 4px
+    }
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+        } 50% {
+        opacity: 0;
+        }
+    }
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px
+    }
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #111417
+    }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #3d4a3e
+    }</style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#111417",
+                      "primary-fixed": "#6dfe9c",
+                      "on-surface": "#e1e2e7",
+                      "secondary": "#ddb7ff",
+                      "outline-variant": "#3d4a3e",
+                      "error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#930013",
+                      "surface-variant": "#323539",
+                      "secondary-fixed": "#f0dbff",
+                      "on-secondary-container": "#d6a9ff",
+                      "inverse-surface": "#e1e2e7",
+                      "tertiary": "#ffd7d3",
+                      "surface-container-low": "#191c1f",
+                      "surface-container-high": "#282a2e",
+                      "secondary-container": "#6f00be",
+                      "secondary-fixed-dim": "#ddb7ff",
+                      "surface-bright": "#37393d",
+                      "on-error-container": "#ffdad6",
+                      "on-tertiary": "#68000a",
+                      "tertiary-container": "#ffb0aa",
+                      "on-primary-fixed": "#00210c",
+                      "on-primary": "#003919",
+                      "outline": "#869486",
+                      "primary-fixed-dim": "#4de082",
+                      "on-primary-container": "#005e2d",
+                      "tertiary-fixed-dim": "#ffb3ad",
+                      "surface-container-highest": "#323539",
+                      "on-secondary": "#490080",
+                      "on-error": "#690005",
+                      "primary": "#6bfb9a",
+                      "error": "#ffb4ab",
+                      "surface": "#111417",
+                      "surface-container": "#1d2023",
+                      "on-background": "#e1e2e7",
+                      "inverse-on-surface": "#2e3134",
+                      "tertiary-fixed": "#ffdad7",
+                      "background": "#111417",
+                      "surface-container-lowest": "#0c0e12",
+                      "on-tertiary-fixed": "#410004",
+                      "primary-container": "#4ade80",
+                      "inverse-primary": "#006d36",
+                      "on-tertiary-container": "#a50318",
+                      "on-surface-variant": "#bccabb",
+                      "on-secondary-fixed-variant": "#6900b3",
+                      "on-secondary-fixed": "#2c0051",
+                      "surface-tint": "#4de082",
+                      "on-primary-fixed-variant": "#005227"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0px",
+                      "lg": "0px",
+                      "xl": "0px",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "unit": "4px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "section-gap": "160px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "body-md": ["Geist"],
+                      "headline-lg-mobile": ["Space Grotesk"],
+                      "display-lg": ["Space Grotesk"],
+                      "headline-md": ["Space Grotesk"],
+                      "body-lg": ["Geist"],
+                      "label-mono": ["IBM Plex Mono"],
+                      "label-caps": ["Space Grotesk"],
+                      "headline-lg": ["Space Grotesk"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "display-lg": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                      "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-mono": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                      "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary selection:text-surface-lowest">
+<div class="grain-overlay"></div>
+<!-- Top Bar Navigation (Shared Component Integration) -->
+<header class="fixed top-0 w-full bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_0_15px_rgba(74,222,128,0.1)] z-50 flex justify-between items-center px-6 md:px-margin-desktop py-4">
+<div class="flex items-center gap-6">
+<h1 class="font-headline-md text-headline-md tracking-tighter text-primary animate-pulse">THE INTERNET GRAVEYARD</h1>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">ARCHIVES</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">TIMELINE</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">RITUALS</a>
+<a class="font-label-caps text-label-caps text-primary border-b border-primary pb-1" href="#">ADMIN</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:bg-primary/10 p-2 transition-all">terminal</span>
+</div>
+</header>
+<main class="pt-24 min-h-screen px-4 md:px-margin-desktop max-w-container-max mx-auto">
+<!-- System Status Header -->
+<div class="mb-12 border-l-4 border-primary pl-6 py-2">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-3 h-3 bg-primary rounded-full animate-ping"></div>
+<h2 class="font-label-mono text-label-mono text-primary uppercase tracking-widest">SYSTEM_LIVE: SESSION_0x89AB_LOGGED</h2>
+</div>
+<p class="font-label-mono text-on-surface-variant max-w-2xl">
+                &gt; Accessing archival submission queue. Total relics awaiting classification: <span class="text-primary">124</span>. 
+                System priority: <span class="text-secondary font-bold">RECLAMATION_PROTOCOL_ALPHA</span>.
+            </p>
+</div>
+<!-- Terminal Interface Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Sidebar: Navigation & Filters -->
+<aside class="lg:col-span-3 space-y-6">
+<div class="border border-outline-variant/30 bg-surface-container-lowest p-6 relative overflow-hidden group">
+<div class="scanline opacity-20"></div>
+<h3 class="font-label-mono text-label-mono text-on-surface-variant mb-4 uppercase tracking-tighter border-b border-outline-variant/20 pb-2">Navigation</h3>
+<nav class="flex flex-col gap-2 font-label-mono text-sm">
+<button class="flex items-center justify-between group px-3 py-2 bg-primary/5 border-r-4 border-primary text-primary transition-all">
+<span>PENDING_SUBMISSIONS</span>
+<span class="text-xs">12</span>
+</button>
+<button class="flex items-center justify-between group px-3 py-2 text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-all">
+<span>VERIFIED_RELICS</span>
+<span class="text-xs">1,024</span>
+</button>
+<button class="flex items-center justify-between group px-3 py-2 text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-all">
+<span>VOIDED_ENTRIES</span>
+<span class="text-xs">56</span>
+</button>
+<button class="flex items-center justify-between group px-3 py-2 text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-all">
+<span>SYSTEM_LOGS</span>
+<span class="material-symbols-outlined text-xs">monitoring</span>
+</button>
+</nav>
+</div>
+<div class="border border-outline-variant/30 bg-surface-container-lowest p-6 relative">
+<h3 class="font-label-mono text-label-mono text-on-surface-variant mb-4 uppercase tracking-tighter border-b border-outline-variant/20 pb-2">Diagnostic</h3>
+<div class="space-y-4 font-label-mono text-xs text-on-surface-variant">
+<div class="flex justify-between">
+<span>CPU_LOAD</span>
+<span class="text-primary">12%</span>
+</div>
+<div class="w-full bg-outline-variant/20 h-1">
+<div class="bg-primary h-full w-[12%]"></div>
+</div>
+<div class="flex justify-between">
+<span>VOID_DEPTH</span>
+<span class="text-secondary">42.8km</span>
+</div>
+<div class="flex justify-between">
+<span>ENTROPY</span>
+<span class="text-error">CRITICAL</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace: Submission Review -->
+<section class="lg:col-span-9 space-y-gutter">
+<!-- Submission List Container -->
+<div class="border border-outline-variant/30 bg-surface-container-lowest overflow-hidden shadow-2xl">
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-outline-variant/50 bg-surface-container font-label-mono text-xs uppercase text-on-surface-variant tracking-widest">
+<div class="col-span-5">Entity_Name</div>
+<div class="col-span-2">Classification</div>
+<div class="col-span-2">Status</div>
+<div class="col-span-3 text-right">Sequence_ID</div>
+</div>
+<!-- Entries -->
+<div class="divide-y divide-outline-variant/20 custom-scrollbar max-h-[700px] overflow-y-auto">
+<!-- Row 1 -->
+<div class="grid grid-cols-12 gap-4 px-6 py-8 items-center hover:bg-primary/5 transition-colors group relative cursor-pointer" onclick="toggleDetails('detail-1')">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 border border-primary flex items-center justify-center text-primary font-label-mono text-lg bg-primary/10">V2</div>
+<div>
+<h4 class="font-label-mono text-body-lg text-primary">Vine 2.0</h4>
+<p class="text-xs text-on-surface-variant font-label-mono mt-1 opacity-60">Submitted: 14:02 UTC-7</p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="font-label-mono text-xs border border-outline-variant px-2 py-1">SOCIAL_LEGACY</span>
+</div>
+<div class="col-span-2">
+<span class="flex items-center gap-2 font-label-mono text-xs text-[#FFD700]">
+<span class="w-2 h-2 bg-[#FFD700] animate-pulse"></span> PENDING
+                                </span>
+</div>
+<div class="col-span-3 text-right font-label-mono text-xs text-outline tracking-tighter">
+                                #0xDEAD_BEEF_01
+                            </div>
+<!-- Expandable Context -->
+<div class="col-span-12 mt-6 p-6 border-t border-dashed border-outline-variant/40 hidden" id="detail-1">
+<div class="grid md:grid-cols-2 gap-8">
+<div class="space-y-4">
+<h5 class="font-label-caps text-label-caps text-on-surface-variant border-b border-outline-variant/20 pb-1">Submittal Lore</h5>
+<p class="font-label-mono text-sm leading-relaxed text-on-surface italic">
+                                            "A persistent ghost in the shell. Efforts to resurrect the 6-second loop failed due to structural decay in the short-form attention span protocols of 2017."
+                                        </p>
+<div class="flex gap-4">
+<button class="bg-primary text-background font-label-mono text-xs px-4 py-2 hover:bg-primary-fixed transition-all active:scale-95 uppercase font-bold">APPROVE_ENTRY</button>
+<button class="border border-error text-error font-label-mono text-xs px-4 py-2 hover:bg-error/10 transition-all uppercase font-bold">REJECT_ENTRY</button>
+<button class="border border-outline text-on-surface-variant font-label-mono text-xs px-4 py-2 hover:bg-surface-variant transition-all uppercase">EDIT_LORE</button>
+</div>
+</div>
+<div class="relative aspect-video border border-outline-variant overflow-hidden group/img">
+<img class="w-full h-full object-cover grayscale opacity-50 group-hover/img:grayscale-0 group-hover/img:opacity-100 transition-all duration-700" data-alt="A high-contrast macro shot of glowing green server circuit boards in a dark, atmospheric data center room. The lighting is harsh and technical, highlighting the complexity of the hardware. Subtle digital noise and scanlines are visible over the image, evoking a feeling of archaeological data recovery from a forgotten system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC27ancXYjSwgBw-3mxDQLobfa-vrwKBZLNMGKLCKQDickX7b5DqeQgY11zZ3113aGcSS9FXVObdFOEha5BuJi6LaYHrxXcFWd-2F_t6Ik-eQ2qAgHQjdo8qXWdsmaCnoZ88JNW8Agr8xzJ20cyChla4QgtCET8ObZkf1awPjffDhkIQOJfV-Q5-Yitg6NTKCOl36_C4McDfUekCZ9EzcJXgL2aZaLpIO9UMymnUqVc3f79vdYX9ieMYGOmh6w4qBo1nJH0w85NNs4n"/>
+<div class="absolute inset-0 bg-primary/10 pointer-events-none mix-blend-overlay"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-12 gap-4 px-6 py-8 items-center hover:bg-primary/5 transition-colors group cursor-pointer" onclick="toggleDetails('detail-2')">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 border border-primary flex items-center justify-center text-primary font-label-mono text-lg bg-primary/10">SB</div>
+<div>
+<h4 class="font-label-mono text-body-lg text-primary">SocialBox</h4>
+<p class="text-xs text-on-surface-variant font-label-mono mt-1 opacity-60">Submitted: 09:15 UTC-7</p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="font-label-mono text-xs border border-outline-variant px-2 py-1">UTILITY_VOID</span>
+</div>
+<div class="col-span-2">
+<span class="flex items-center gap-2 font-label-mono text-xs text-[#FFD700]">
+<span class="w-2 h-2 bg-[#FFD700] animate-pulse"></span> PENDING
+                                </span>
+</div>
+<div class="col-span-3 text-right font-label-mono text-xs text-outline tracking-tighter">
+                                #0xCAFE_BABE_99
+                            </div>
+<div class="col-span-12 mt-6 p-6 border-t border-dashed border-outline-variant/40 hidden" id="detail-2">
+<div class="grid md:grid-cols-2 gap-8">
+<div class="space-y-4">
+<h5 class="font-label-caps text-label-caps text-on-surface-variant border-b border-outline-variant/20 pb-1">Submittal Lore</h5>
+<p class="font-label-mono text-sm leading-relaxed text-on-surface italic">
+                                            "Initial data suggests SocialBox was a containerized social platform that collapsed after a massive entropy leak in the trust-validation layer."
+                                        </p>
+<div class="flex gap-4">
+<button class="bg-primary text-background font-label-mono text-xs px-4 py-2 hover:bg-primary-fixed transition-all uppercase font-bold">APPROVE_ENTRY</button>
+<button class="border border-error text-error font-label-mono text-xs px-4 py-2 hover:bg-error/10 transition-all uppercase font-bold">REJECT_ENTRY</button>
+<button class="border border-outline text-on-surface-variant font-label-mono text-xs px-4 py-2 hover:bg-surface-variant transition-all uppercase">EDIT_LORE</button>
+</div>
+</div>
+<div class="relative aspect-video border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover grayscale opacity-50" data-alt="Close-up of a vintage mainframe computer's control panel with various glowing indicators and physical switches. The aesthetic is industrial and retro-futuristic, with deep shadows and harsh green lighting. Small dust particles and a grainy texture give it an authentic archival film look, representing a relic of a past digital age." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjKN-bef8nXA_An9xet65xqnzUev7GWRZX3t5SEnQikhFzBOfmyzm6glNQifb2ooqMMOVtaMVxDvoJGQd-XPFESl3-5SRFvsQTSNnpPZjJSzvQ9qvM3MOBeEpkNf-gfYlE6KuoJb9mXIEWn-4u2hOPrloaJdzIdZyRpvur47HILhGqpggdEuVghsqRxrQZW3S5l1yBJ_GI0Y6ZV2oKEmMPFFX_rv1Cj4WhkjRhgsbOLFMjEilk6xn1-ee91RFiCCVIAspGo6JV4QQC"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 3 (Status Example) -->
+<div class="grid grid-cols-12 gap-4 px-6 py-8 items-center opacity-60">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 border border-outline flex items-center justify-center text-on-surface-variant font-label-mono text-lg">GP</div>
+<div>
+<h4 class="font-label-mono text-body-lg">GeoPulse</h4>
+<p class="text-xs text-on-surface-variant font-label-mono mt-1">Archived: 03.12.2023</p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="font-label-mono text-xs border border-outline-variant px-2 py-1">MAP_DATA</span>
+</div>
+<div class="col-span-2">
+<span class="flex items-center gap-2 font-label-mono text-xs text-primary">
+<span class="w-2 h-2 bg-primary"></span> APPROVED
+                                </span>
+</div>
+<div class="col-span-3 text-right font-label-mono text-xs text-outline tracking-tighter">
+                                #0xBAAD_F00D_04
+                            </div>
+</div>
+<!-- Row 4 (Status Example) -->
+<div class="grid grid-cols-12 gap-4 px-6 py-8 items-center opacity-60">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 border border-error/50 flex items-center justify-center text-error font-label-mono text-lg">CL</div>
+<div>
+<h4 class="font-label-mono text-body-lg text-error">CloudLayer</h4>
+<p class="text-xs text-on-surface-variant font-label-mono mt-1">Rejected: 05.02.2024</p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="font-label-mono text-xs border border-outline-variant px-2 py-1">SaaS_VOID</span>
+</div>
+<div class="col-span-2">
+<span class="flex items-center gap-2 font-label-mono text-xs text-error">
+<span class="w-2 h-2 bg-error"></span> REJECTED
+                                </span>
+</div>
+<div class="col-span-3 text-right font-label-mono text-xs text-outline tracking-tighter">
+                                #0xFEED_FACE_22
+                            </div>
+</div>
+</div>
+<!-- Footer Controls -->
+<div class="bg-surface-container-high px-6 py-4 flex justify-between items-center border-t border-outline-variant/30">
+<div class="font-label-mono text-xs text-on-surface-variant">
+                            PAGE [01] OF [24]
+                        </div>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant hover:bg-primary hover:text-background transition-colors font-label-mono text-xs"> &lt; </button>
+<button class="w-8 h-8 flex items-center justify-center border border-primary bg-primary text-background font-label-mono text-xs"> 1 </button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant hover:bg-primary hover:text-background transition-colors font-label-mono text-xs"> 2 </button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant hover:bg-primary hover:text-background transition-colors font-label-mono text-xs"> 3 </button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant hover:bg-primary hover:text-background transition-colors font-label-mono text-xs"> &gt; </button>
+</div>
+</div>
+</div>
+<!-- Input / Terminal Command Prompt -->
+<div class="border border-outline-variant/30 bg-surface-lowest p-4 font-label-mono text-sm relative">
+<div class="flex items-center gap-4">
+<span class="text-primary font-bold">&gt;</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-primary placeholder-primary/30" placeholder="EXECUTE_COMMAND (e.g., ARCHIVE_ALL, PURGE_QUEUE)..." type="text"/>
+<span class="terminal-cursor"></span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer class="w-full mt-section-gap border-t border-outline-variant/20 bg-surface-container-lowest flex flex-col items-center gap-unit py-12 px-margin-desktop text-center opacity-80 hover:opacity-100 transition-all">
+<div class="font-label-mono text-on-tertiary-fixed-variant mb-4">THE INTERNET GRAVEYARD // v4.2.0-STABLE</div>
+<div class="flex gap-8 font-label-mono text-label-mono mb-6">
+<a class="text-on-surface-variant hover:text-primary underline decoration-dotted transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary underline decoration-dotted transition-colors" href="#">Privacy Protocol</a>
+<a class="text-on-surface-variant hover:text-primary underline decoration-dotted transition-colors" href="#">Reclamation Request</a>
+</div>
+<div class="font-label-mono text-label-mono text-tertiary max-w-md mx-auto">
+            SYSTEM ERROR: DATA_CORRUPTION_DETECTED // SESSION_ID: 0xDEADBEEF
+        </div>
+</footer>
+<script>
+        function toggleDetails(id) {
+            const el = document.getElementById(id);
+            const isHidden = el.classList.contains('hidden');
+            
+            // Close all others first for focus
+            document.querySelectorAll('[id^="detail-"]').forEach(d => d.classList.add('hidden'));
+            
+            if (isHidden) {
+                el.classList.remove('hidden');
+            }
+        }
+
+        // Simulate terminal input interactions
+        document.querySelector('input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const cmd = this.value.toUpperCase();
+                this.value = '';
+                alert(`COMMAND_SENT: ${cmd}\nSTATUS: ACCESS_DENIED\nREASON: ADMINISTRATIVE_PRIVILEGES_REQUIRED`);
+            }
+        });
+
+        // Background noise micro-interaction
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            document.body.style.backgroundPosition = `${x * 10}px ${y * 10}px`;
+        });
+    </script>
+</body></html>

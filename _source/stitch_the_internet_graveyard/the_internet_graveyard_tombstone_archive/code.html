@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARCHIVE // NEKROPOLIS.SYS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=IBM+Plex+Mono:wght@300;400;600&amp;family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#323539",
+                    "secondary-container": "#6f00be",
+                    "on-secondary-fixed": "#2c0051",
+                    "surface-container": "#1d2023",
+                    "secondary-fixed-dim": "#ddb7ff",
+                    "surface-dim": "#111417",
+                    "primary": "#6bfb9a",
+                    "on-secondary-container": "#d6a9ff",
+                    "on-tertiary-fixed": "#410004",
+                    "surface-container-high": "#282a2e",
+                    "tertiary": "#ffd7d3",
+                    "on-tertiary": "#68000a",
+                    "surface": "#111417",
+                    "surface-bright": "#37393d",
+                    "primary-fixed": "#6dfe9c",
+                    "background": "#111417",
+                    "on-error": "#690005",
+                    "tertiary-container": "#ffb0aa",
+                    "primary-container": "#4ade80",
+                    "on-background": "#e1e2e7",
+                    "on-primary-fixed-variant": "#005227",
+                    "surface-container-lowest": "#0c0e12",
+                    "error": "#ffb4ab",
+                    "on-error-container": "#ffdad6",
+                    "primary-fixed-dim": "#4de082",
+                    "on-primary-fixed": "#00210c",
+                    "outline": "#869486",
+                    "on-primary": "#003919",
+                    "on-secondary": "#490080",
+                    "secondary": "#ddb7ff",
+                    "outline-variant": "#3d4a3e",
+                    "inverse-surface": "#e1e2e7",
+                    "inverse-primary": "#006d36",
+                    "tertiary-fixed": "#ffdad7",
+                    "on-primary-container": "#005e2d",
+                    "surface-tint": "#4de082",
+                    "on-tertiary-container": "#a50318",
+                    "on-secondary-fixed-variant": "#6900b3",
+                    "surface-container-highest": "#323539",
+                    "inverse-on-surface": "#2e3134",
+                    "secondary-fixed": "#f0dbff",
+                    "error-container": "#93000a",
+                    "tertiary-fixed-dim": "#ffb3ad",
+                    "on-tertiary-fixed-variant": "#930013",
+                    "on-surface": "#e1e2e7",
+                    "surface-container-low": "#191c1f",
+                    "on-surface-variant": "#bccabb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "gutter": "24px",
+                    "section-gap": "160px",
+                    "unit": "4px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Space Grotesk"],
+                    "label-caps": ["Space Grotesk"],
+                    "headline-md": ["Space Grotesk"],
+                    "headline-lg-mobile": ["Space Grotesk"],
+                    "body-md": ["Geist"],
+                    "body-lg": ["Geist"],
+                    "label-mono": ["IBM Plex Mono"],
+                    "display-lg": ["Space Grotesk"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #05070A;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(10, 15, 25, 0.5) 0%, rgba(5, 7, 10, 1) 100%),
+                url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+            background-attachment: fixed;
+            color: #e1e2e7;
+            overflow-x: hidden;
+        }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 9999;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+        }
+
+        .fog-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .fog-cloud {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(107, 251, 154, 0.05) 0%, transparent 70%);
+            animation: drift 60s linear infinite;
+        }
+
+        @keyframes drift {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-30%, -30%) rotate(360deg); }
+        }
+
+        .relic-card {
+            background: rgba(17, 20, 23, 0.6);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(107, 251, 154, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .relic-card:hover {
+            border-color: #6bfb9a;
+            box-shadow: 0 0 20px rgba(107, 251, 154, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .terminal-cursor::after {
+            content: '_';
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .scanner-line {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, #6bfb9a, transparent);
+            opacity: 0.05;
+            animation: scan 8s linear infinite;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            from { transform: translateY(-100vh); }
+            to { transform: translateY(100vh); }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md">
+<div class="noise-overlay"></div>
+<div class="scanner-line"></div>
+<div class="fog-container">
+<div class="fog-cloud" style="top: -20%; left: -20%;"></div>
+<div class="fog-cloud" style="top: 40%; left: 30%; animation-delay: -30s;"></div>
+</div>
+<!-- Navigation Shell (TopAppBar) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_0_15px_rgba(74,222,128,0.1)]">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4">
+<div class="flex items-center gap-4">
+<span class="font-label-mono text-label-mono font-bold tracking-tighter text-primary animate-pulse">NEKROPOLIS.SYS</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 transition-colors duration-300" href="#">ARCHIVE</a>
+<a class="text-on-surface-variant font-label-mono hover:text-primary transition-colors duration-300" href="#">TERMINAL</a>
+<a class="text-on-surface-variant font-label-mono hover:text-primary transition-colors duration-300" href="#">OAXA</a>
+<a class="text-on-surface-variant font-label-mono hover:text-primary transition-colors duration-300" href="#">LOGS</a>
+</nav>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-primary hover:scale-110 transition-transform" data-icon="settings_input_component">settings_input_component</button>
+<button class="material-symbols-outlined text-primary hover:scale-110 transition-transform" data-icon="history_edu">history_edu</button>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Hero Section -->
+<section class="mb-24">
+<div class="flex flex-col gap-4 max-w-3xl">
+<span class="font-label-mono text-primary text-label-mono tracking-widest uppercase">FRAGMENT_ID: 0x9942</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface leading-tight">
+                    The Internet <span class="text-primary italic">Graveyard</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-4">
+                    A curated archive of digital ghosts. Explore the relics of once-mighty ecosystems that collapsed under the weight of evolution, acquisition, or total data fragmentation.
+                </p>
+</div>
+</section>
+<!-- Search & Filter Bar -->
+<section class="mb-16">
+<div class="flex flex-col md:flex-row gap-8 items-end justify-between border-t border-outline-variant/30 pt-8">
+<div class="w-full md:w-1/2 group">
+<div class="flex items-center gap-3 text-primary mb-2">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-label-mono text-label-mono uppercase tracking-tighter">QUERY_DATABASE</span>
+</div>
+<div class="relative">
+<span class="absolute left-0 top-1/2 -translate-y-1/2 text-primary font-label-mono text-lg terminal-cursor">&gt;</span>
+<input class="w-full bg-transparent border-t border-b-0 border-l-0 border-r-0 border-outline-variant/50 focus:border-primary focus:ring-0 text-primary font-label-mono py-4 pl-6 placeholder:text-outline/40" placeholder="SEARCH RELICS..." type="text"/>
+</div>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="px-6 py-2 border border-primary bg-primary text-background font-label-mono text-label-mono hover:bg-transparent hover:text-primary transition-all duration-300">ALL</button>
+<button class="px-6 py-2 border border-outline-variant hover:border-primary text-on-surface-variant hover:text-primary font-label-mono text-label-mono transition-all duration-300">SOCIAL</button>
+<button class="px-6 py-2 border border-outline-variant hover:border-primary text-on-surface-variant hover:text-primary font-label-mono text-label-mono transition-all duration-300">MESSAGING</button>
+<button class="px-6 py-2 border border-outline-variant hover:border-primary text-on-surface-variant hover:text-primary font-label-mono text-label-mono transition-all duration-300">GAMES</button>
+<button class="px-6 py-2 border border-outline-variant hover:border-primary text-on-surface-variant hover:text-primary font-label-mono text-label-mono transition-all duration-300">TOOLS</button>
+</div>
+</div>
+</section>
+<!-- Grid of Relics -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Relic Card 1 -->
+<article class="relic-card p-6 flex flex-col h-full group relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 font-label-mono text-[10px] text-primary/40">HEX_ID: #FF004A</div>
+<div class="w-full h-48 mb-6 overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-60 group-hover:opacity-100" data-alt="A dark, abstract digital composition showing distorted glowing lines and geometric fragments in a deep teal and black space. The visual style is cinematic and high-fidelity, suggesting a decaying software interface from a forgotten era. Neon green accents flicker like corrupted data streams across the dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3B-Tq9c1sYiQKJCuuOi7BAKk9MnP3jE1UdkiDhdhvZgCUjZIAQlRh09e9ndWv4kxbQ5x1S3sUqsnfNvYmBL64_px9V-Pc5XRSDK6B7BF1yNegV75FUOLxTG-0kXnpdxSQoBmMFhJhzcTB1Rw-y9KzPr3WPEQrAOp7uGYN0C5j3JQdO-Jvhx6yTErJCsa42T4ZtKcykPmn05DD1UCksiL_puHCVmoZSmO0Rvun7WAxO8gn68ImqoJPHuyoM7tuo7APC9qeH75MxV0a"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">GhostMail</h3>
+<span class="font-label-mono text-label-mono text-primary bg-primary/10 px-2 py-1">SOCIAL</span>
+</div>
+<div class="font-label-mono text-label-mono text-outline/60 mb-4">2014 — 2019</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">
+                    Encrypted ephemeral messaging that vanished after read. Server infrastructure collapsed after a major spectral interference event.
+                </p>
+<div class="flex justify-between items-center pt-6 border-t border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="heart_broken">heart_broken</span>
+<span class="font-label-mono text-label-mono text-on-surface">12.4k</span>
+</div>
+<div class="flex items-center gap-2 text-error">
+<span class="font-label-mono text-[10px] uppercase tracking-widest">Cause: DEPRECATED</span>
+</div>
+</div>
+</article>
+<!-- Relic Card 2 -->
+<article class="relic-card p-6 flex flex-col h-full group relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 font-label-mono text-[10px] text-primary/40">HEX_ID: #A4F922</div>
+<div class="w-full h-48 mb-6 overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-60 group-hover:opacity-100" data-alt="A high-contrast macro shot of vintage circuit boards and microchips glowing with an eerie internal neon green light. The atmosphere is dense with digital dust particles floating in a deep navy void. The lighting is dramatic and moody, emphasizing the textures of the old tech components as if they were ancient relics found in a technological ruin." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwAWKs0afCgP8ZTgNAJmI-RcnC19uYL9972AxCNaS4V7xatfPi601YqyZ97_ubxidibgiokUOeMjmzUwv14e0kEcQSILWMMSbs2my2C98r1XDpCND8qlKmNJpRfiIIlut8G6_pqVl-h9xq8u5iB8Upkc5ddBuOVVGOuuK94DY8jiPBY1lTC8xU2Du-5d-XFzaWpP8opNHEshKQSU9ca_6DxZ3leLnSJ4QqAEEIhX_7YB37E8yKrRxJgUFXTA1P_pN2ANowFfmuypW7"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">404 Social</h3>
+<span class="font-label-mono text-label-mono text-primary bg-primary/10 px-2 py-1">SOCIAL</span>
+</div>
+<div class="font-label-mono text-label-mono text-outline/60 mb-4">2010 — 2022</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">
+                    A network built on anonymity. Acquired by a data harvester in 2021; the community deleted the source code in protest.
+                </p>
+<div class="flex justify-between items-center pt-6 border-t border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="heart_broken">heart_broken</span>
+<span class="font-label-mono text-label-mono text-on-surface">45.1k</span>
+</div>
+<div class="flex items-center gap-2 text-error">
+<span class="font-label-mono text-[10px] uppercase tracking-widest">Cause: ACQUISITION</span>
+</div>
+</div>
+</article>
+<!-- Relic Card 3 -->
+<article class="relic-card p-6 flex flex-col h-full group relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 font-label-mono text-[10px] text-primary/40">HEX_ID: #BADA55</div>
+<div class="w-full h-48 mb-6 overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-60 group-hover:opacity-100" data-alt="A stylized digital landscape showing an abandoned farm made of pixelated blocks under a fractured glowing sky. Deep purples and neon greens dominate the palette, creating a nostalgic yet haunting retro-futuristic mood. The image feels like a snapshot from a lost 8-bit game world that is slowly being reclaimed by digital noise and static." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHClxOsmQJrlLs2MTIr8GFhC0PieXDs-SbvkE6-eWla41uEyj5QsWbQ7apKx7gPnZGeCd-ubrPfHcv7Vil1Cu4viR_miOR7JghDD71rOIwXNQDWox4W31uicspyVrRqWP82TWZbL0xEC8Wes2VnLUfx71iiA_7rxvLJ--2oUJk5X13qrp5yvHHCYNub3EMpguQKFCMFaJe5LaRZYb5TDKskLgV92QmcHSKXgeVlLn46N9jsM8PYwBmofLCJtk85pnr6PNXp9EUUM_v"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">PixelFarm</h3>
+<span class="font-label-mono text-label-mono text-primary bg-primary/10 px-2 py-1">GAMES</span>
+</div>
+<div class="font-label-mono text-label-mono text-outline/60 mb-4">2009 — 2015</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">
+                    The original digital agriculture simulator. Servers went dark after the Flash-pocalypse of the late teens.
+                </p>
+<div class="flex justify-between items-center pt-6 border-t border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="heart_broken">heart_broken</span>
+<span class="font-label-mono text-label-mono text-on-surface">8.9k</span>
+</div>
+<div class="flex items-center gap-2 text-error">
+<span class="font-label-mono text-[10px] uppercase tracking-widest">Cause: TECH_DEBT</span>
+</div>
+</div>
+</article>
+<!-- Relic Card 4 -->
+<article class="relic-card p-6 flex flex-col h-full group relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 font-label-mono text-[10px] text-primary/40">HEX_ID: #00FF11</div>
+<div class="w-full h-48 mb-6 overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-60 group-hover:opacity-100" data-alt="A futuristic terminal console reflecting lines of green code in a glass screen. The environment is dark and industrial, with soft cyan lighting coming from unknown hardware sources. The overall aesthetic is cyberpunk and gritty, representing the deep-level programming of a bygone digital era. Subtle lens flares and bokeh add a sense of cinematic depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA3qo3CsPbWMu0guHvMmuARkJMIoLkv_NKD__u-DLl5G6tsgnIhwQ6WXi9wfJn7yAmmGF2T4qoqs5A6kWhDY0gdnLgY7jpKVSKqCXJ2hVSdCziTCubLr2OMf2Tq0ktGkxM2Evbylql0GeW1bgQioiOAj-Fd52BXxKRN4Z7B8t16Qr3SoUxHcL94n0U5u5qXM5o9RfHQqyNQUD2KcfxJV98Q4pQd4qqBcJxWkVvFOCHu-YJcn8znuqKzgpA1VQtm_ahn0zxGkTz6J2_"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">Chatroom 9</h3>
+<span class="font-label-mono text-label-mono text-primary bg-primary/10 px-2 py-1">MESSAGING</span>
+</div>
+<div class="font-label-mono text-label-mono text-outline/60 mb-4">1998 — 2011</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">
+                    A text-only sanctuary for early net-surfers. Lost during the Great Transition to visual-heavy social media.
+                </p>
+<div class="flex justify-between items-center pt-6 border-t border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="heart_broken">heart_broken</span>
+<span class="font-label-mono text-label-mono text-on-surface">102k</span>
+</div>
+<div class="flex items-center gap-2 text-error">
+<span class="font-label-mono text-[10px] uppercase tracking-widest">Cause: OBSOLETE</span>
+</div>
+</div>
+</article>
+<!-- Relic Card 5 -->
+<article class="relic-card p-6 flex flex-col h-full group relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 font-label-mono text-[10px] text-primary/40">HEX_ID: #FF9900</div>
+<div class="w-full h-48 mb-6 overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-60 group-hover:opacity-100" data-alt="Macro photography of a shattered smartphone screen lying on a cold metallic surface. The cracks in the glass are lit by a faint blue light, making the patterns look like a web of digital failure. The background is a blurry dark navy, creating a mood of solitude and technological decay. High-end cinematic lighting emphasizes the sharp edges of the broken glass." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBro-xOCEL-7BmXp2bjaeebvQlZ0bBPf3H0-4Q41CGHDh6oY3V-k0nCebc2v3V4uGx5hkKEdIuWHOs-dtAhl9kDUymQxBXz7RdMCV9P0Mcbs9E9Nvij_Zf3e197G60hcYtiKk963TJlXf-NhSyGjOrHVvcS9hvSCEvZZKeXAS6RQlAy6rlwniY0ljrnFpe7CVgsQngc3kXY6AlJc-4ArWRWXXcvUHPbxEBMFejpQg556iDrfhdbcqaerRR8lD-wTzRuQMzRPS6SZ30m"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">LinkRotter</h3>
+<span class="font-label-mono text-label-mono text-primary bg-primary/10 px-2 py-1">TOOLS</span>
+</div>
+<div class="font-label-mono text-label-mono text-outline/60 mb-4">2016 — 2021</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">
+                    A link shortener that purposefully decayed URLs over time. Ironically, the service itself decayed and died in 2021.
+                </p>
+<div class="flex justify-between items-center pt-6 border-t border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="heart_broken">heart_broken</span>
+<span class="font-label-mono text-label-mono text-on-surface">3.2k</span>
+</div>
+<div class="flex items-center gap-2 text-error">
+<span class="font-label-mono text-[10px] uppercase tracking-widest">Cause: IRONIC_FATALITY</span>
+</div>
+</div>
+</article>
+<!-- Relic Card 6 -->
+<article class="relic-card p-6 flex flex-col h-full group relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 font-label-mono text-[10px] text-primary/40">HEX_ID: #CDCDCD</div>
+<div class="w-full h-48 mb-6 overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-60 group-hover:opacity-100" data-alt="A sweeping view of a planetary digital network from space, but the nodes are dark and flickering out. The atmosphere is a blend of deep navy blue and ghostly green glowing filaments that are slowly breaking apart. The aesthetic is epic and sorrowful, capturing the death of a global connection system in a high-fidelity cinematic style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-IUWh1UCZCvyLZTqEta98EjwSrETGHrVcNNsZzk8wyn20KNCPDZexbg12WbNcPWkDXNkpxzPrMa9bI0_bpeykUgHx6TjT1kpvIN3zJuHtGd9o8DIyKEo3uqmgwLkknxMcNIM42MXn1GQFoO3YWqjNV2gpRw7xvrh6rjE4AyrrlR8Oss8RccmTjthcI_2c7-HGx3_74TgG11E6gVByut9zPFbaroASPuGW62RsCfvXJnxM2x91b5aU1bp036ntJdFj7UxX3-rOa6KR"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">DeadFeed</h3>
+<span class="font-label-mono text-label-mono text-primary bg-primary/10 px-2 py-1">SOCIAL</span>
+</div>
+<div class="font-label-mono text-label-mono text-outline/60 mb-4">2018 — 2024</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">
+                    An algorithmic feed that only prioritized "unpopular" content. Shutdown by a major cloud provider for being "economically unviable."
+                </p>
+<div class="flex justify-between items-center pt-6 border-t border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="heart_broken">heart_broken</span>
+<span class="font-label-mono text-label-mono text-on-surface">56.7k</span>
+</div>
+<div class="flex items-center gap-2 text-error">
+<span class="font-label-mono text-[10px] uppercase tracking-widest">Cause: HOSTING_VOID</span>
+</div>
+</div>
+</article>
+</section>
+<!-- Pagination / Load More -->
+<section class="mt-24 flex justify-center">
+<button class="group relative px-12 py-4 border border-primary text-primary font-label-mono overflow-hidden transition-all duration-300 hover:text-background">
+<span class="relative z-10">FETCH_MORE_DATA</span>
+<div class="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+</button>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="bg-surface-dim border-t border-error/20 bg-surface-container-lowest w-full relative overflow-hidden">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-8 gap-4">
+<div class="flex flex-col gap-2">
+<span class="font-label-mono text-error font-bold">SYSTEM_ERR_EXPIRED_REALITY</span>
+<span class="font-label-mono text-label-mono text-error/60">© 1994-2024. ALL DATA FRAGMENTED.</span>
+</div>
+<div class="flex gap-8">
+<a class="font-label-mono text-label-mono text-error/60 hover:text-error hover:bg-error-container/10 transition-all duration-75 active:skew-x-12" href="#">RECOVER_KEY</a>
+<a class="font-label-mono text-label-mono text-error/60 hover:text-error hover:bg-error-container/10 transition-all duration-75 active:skew-x-12" href="#">DEBUG_DUMP</a>
+<a class="font-label-mono text-label-mono text-error/60 hover:text-error hover:bg-error-container/10 transition-all duration-75 active:skew-x-12" href="#">LEGAL_VOID</a>
+</div>
+</div>
+<!-- Subtle Glitch Stripe -->
+<div class="h-1 w-full bg-gradient-to-r from-transparent via-error/20 to-transparent opacity-30"></div>
+</footer>
+<script>
+        // Micro-interactions for terminal input
+        const searchInput = document.querySelector('input[type="text"]');
+        const terminalIcon = document.querySelector('.terminal-cursor');
+        
+        searchInput.addEventListener('focus', () => {
+            terminalIcon.classList.add('animate-pulse');
+        });
+        
+        searchInput.addEventListener('blur', () => {
+            terminalIcon.classList.remove('animate-pulse');
+        });
+
+        // Add random hex IDs to cards if not specified
+        document.querySelectorAll('.relic-card .absolute.top-0.right-0').forEach(el => {
+            if (el.textContent === "HEX_ID: #") {
+                const hex = Math.floor(Math.random()*16777215).toString(16).toUpperCase();
+                el.textContent = `HEX_ID: #${hex}`;
+            }
+        });
+
+        // Hover sound simulation (visual only)
+        document.querySelectorAll('.relic-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const scanLine = document.querySelector('.scanner-line');
+                scanLine.style.animationDuration = '2s';
+                scanLine.style.opacity = '0.15';
+            });
+            card.addEventListener('mouseleave', () => {
+                const scanLine = document.querySelector('.scanner-line');
+                scanLine.style.animationDuration = '8s';
+                scanLine.style.opacity = '0.05';
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Domine:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&family=Bodoni+Moda:wght@100..900&family=Domine:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .glass-card {
+            background: rgba(255, 248, 244, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(133, 116, 96, 0.1);
+        }
+        .circles-visual-container {
+            perspective: 1000px;
+        }
+        .fragment {
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .fragment:hover {
+            transform: translateZ(50px) rotateX(10deg) rotateY(10deg);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#e7d7c8",
+                        "outline": "#857460",
+                        "on-secondary-container": "#795420",
+                        "secondary": "#7d5722",
+                        "on-error": "#ffffff",
+                        "primary-container": "#ffa808",
+                        "on-tertiary-fixed-variant": "#004d64",
+                        "on-tertiary-fixed": "#001f2a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#845400",
+                        "primary-fixed-dim": "#ffb958",
+                        "tertiary-fixed": "#bde9ff",
+                        "surface-variant": "#f0e0d0",
+                        "surface-container-highest": "#f0e0d0",
+                        "on-primary-fixed-variant": "#643f00",
+                        "tertiary": "#006684",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#005168",
+                        "surface-container-low": "#fff1e5",
+                        "surface": "#fff8f4",
+                        "on-background": "#221a11",
+                        "inverse-surface": "#382f24",
+                        "surface-bright": "#fff8f4",
+                        "on-secondary-fixed-variant": "#62400c",
+                        "on-primary-container": "#694200",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#f5e6d6",
+                        "on-primary-fixed": "#2a1800",
+                        "outline-variant": "#d8c3ac",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#ffddb6",
+                        "primary-fixed": "#ffddb5",
+                        "on-surface": "#221a11",
+                        "inverse-primary": "#ffb958",
+                        "surface-tint": "#845400",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#f0be7f",
+                        "on-surface-variant": "#534433",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#66d3ff",
+                        "on-secondary-fixed": "#2a1800",
+                        "background": "#fff8f4",
+                        "secondary-container": "#ffcb8b",
+                        "surface-container": "#fbebdb",
+                        "tertiary-container": "#0bc9ff",
+                        "inverse-on-surface": "#feeede"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "8px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Arimo"],
+                        "label-md": ["Bodoni Moda"],
+                        "headline-md": ["Arimo"],
+                        "body-md": ["Domine"],
+                        "body-lg": ["Domine"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center px-lg py-md w-full sticky top-0 z-50 bg-surface-container-low shadow-sm">
+<div class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</div>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terminal</a>
+</nav>
+<div class="flex items-center gap-md">
+<div class="bg-surface-variant rounded-full px-md py-xs hidden sm:flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md text-on-surface w-32" placeholder="Search relics..." type="text"/>
+</div>
+<button class="flex items-center justify-center p-sm rounded-full hover:bg-surface-variant transition-all">
+<span class="material-symbols-outlined text-primary" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-gutter py-xl">
+<!-- Hero Section: The Memorial Header -->
+<section class="mb-xl text-center md:text-left flex flex-col md:flex-row gap-xl items-center">
+<div class="flex-1">
+<span class="inline-block bg-tertiary-container text-on-tertiary-container px-md py-xs rounded-full font-label-md text-label-md mb-md">DECOMMISSIONED 2019</span>
+<h1 class="font-headline-lg text-headline-lg mb-md text-primary">Memorial for Google+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                    A tribute to the ambitious social backbone that never quite found its soul. Born from the desire to map human relationships into digital circles, now resting in the quiet expanse of the graveyard.
+                </p>
+<div class="mt-lg flex flex-wrap gap-md justify-center md:justify-start">
+<button class="bg-primary text-on-primary px-xl py-md rounded-full font-label-md text-label-md flex items-center gap-sm transition-all hover:scale-105 hover:shadow-lg">
+<span class="material-symbols-outlined">favorite</span> Leave a Flower
+                    </button>
+<button class="border-2 border-outline text-outline px-xl py-md rounded-full font-label-md text-label-md transition-all hover:bg-surface-variant">
+                        View Log Files
+                    </button>
+</div>
+</div>
+<div class="w-full md:w-1/3 aspect-square rounded-xl overflow-hidden shadow-xl border-4 border-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="A vintage, slightly dusty server rack in a dimly lit, atmospheric room with warm amber lighting coming from the side. The scene is shot with a shallow depth of field, emphasizing the technical decay and the quiet, reverent mood of a digital museum. Soft textures and rich brown and gold tones reflect the Aura Radiant design system's warmth and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq-aBrycrvs5iBFG_DgfEMoV77YXPfn6GN73F7DypuLMjZNhk6idQsyVckLRz0n18Aa5_BThMbrLVaErbn6_WmHwYUy9ayXrBk7JCtUqoEG1FtHI5xvg5IQOXFmfCbgzrELX_MrpYp20yexPA1MULrluyGq_LgCBeXTpSTXpOSI4ek3T2l7Ce-BhIRt0XS_rrCvEy3bC2GNJFQfi5wgnZPTaxFdVjyKUvRJrYkdBBQGE3TJFcdo-y48B3zpUeuOtoOr6uL2feDVQDd"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"></div>
+</div>
+</section>
+<!-- Bento Grid: The Circles Fragmented Data Visualization -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+<!-- Large Feature: The Circles Visualization -->
+<div class="md:col-span-8 bg-surface-container p-xl rounded-lg shadow-sm border border-outline-variant relative overflow-hidden h-[500px] flex flex-col">
+<div class="z-10">
+<h2 class="font-headline-md text-headline-md text-primary mb-sm">Fragmented Circles</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Interactions that once felt seamless are now scattered data points across the void.</p>
+</div>
+<div class="circles-visual-container flex-grow relative mt-lg">
+<!-- Circles Abstract UI -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 border-2 border-dashed border-primary/30 rounded-full animate-[spin_20s_linear_infinite]"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 border border-outline/20 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+<!-- Floating Fragments -->
+<div class="fragment absolute top-10 left-20 w-16 h-16 bg-primary-container/80 rounded-full flex items-center justify-center shadow-lg cursor-pointer" style="top: 20%; left: 30%;">
+<span class="material-symbols-outlined text-on-primary-container">person</span>
+</div>
+<div class="fragment absolute w-12 h-12 bg-secondary-container/80 rounded-full flex items-center justify-center shadow-lg cursor-pointer" style="top: 60%; left: 15%;">
+<span class="material-symbols-outlined text-on-secondary-container">group</span>
+</div>
+<div class="fragment absolute w-20 h-20 bg-tertiary-container/80 rounded-full flex items-center justify-center shadow-lg cursor-pointer" style="top: 45%; left: 70%;">
+<span class="material-symbols-outlined text-on-tertiary-container">share</span>
+</div>
+<div class="fragment absolute w-10 h-10 bg-surface-dim border border-outline rounded-full flex items-center justify-center shadow-md cursor-pointer" style="top: 10%; left: 80%;">
+<span class="material-symbols-outlined text-outline">hub</span>
+</div>
+<div class="fragment absolute w-14 h-14 bg-error-container/40 border border-error/20 rounded-full flex items-center justify-center shadow-sm cursor-pointer blur-[1px]" style="top: 75%; left: 55%;">
+<span class="material-symbols-outlined text-error">link_off</span>
+</div>
+</div>
+</div>
+<!-- Side Bento: The Ghost Identity -->
+<div class="md:col-span-4 flex flex-col gap-gutter">
+<div class="bg-inverse-surface p-lg rounded-lg text-inverse-on-surface flex-grow flex flex-col justify-center">
+<span class="material-symbols-outlined text-primary-fixed-dim text-4xl mb-md">host</span>
+<h3 class="font-headline-md text-headline-md mb-sm text-primary-fixed-dim">The Ghost of Google Identity</h3>
+<p class="font-body-md text-body-md opacity-80">The profile that followed you across the web, now a hollow shell of linked accounts and dead URLs.</p>
+</div>
+<div class="bg-surface-container-highest p-lg rounded-lg border border-outline-variant">
+<div class="flex items-center gap-md mb-md">
+<div class="w-12 h-12 rounded-full bg-surface-dim border border-outline-variant"></div>
+<div class="flex-grow h-4 bg-surface-variant rounded-full"></div>
+</div>
+<p class="font-label-md text-label-md text-outline italic">"Your name is still there, but the person is long gone."</p>
+</div>
+</div>
+</section>
+<!-- Archive Gallery: Empty Comment Sections -->
+<section class="mb-xl">
+<div class="flex items-end justify-between mb-lg">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Archival Whispers</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Snapshots of the silence that once was 'Social'.</p>
+</div>
+<button class="font-label-md text-label-md text-primary flex items-center gap-xs">View Full Archive <span class="material-symbols-outlined">arrow_forward</span></button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Card 1 -->
+<div class="bg-surface p-md rounded-lg shadow-md border border-surface-variant flex flex-col gap-md group hover:-translate-y-1 transition-all duration-300">
+<div class="aspect-video overflow-hidden rounded-md">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A macro shot of a dusty computer screen showing a web interface with empty input fields and a flashing cursor. The light is dim and moody, with warm sepia tones and high contrast shadows. The atmosphere is melancholic and technological, capturing the essence of a digital ghost town in the Aura Radiant style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCNEbM3QYWsMobK1xhekUi6dd0-agSZmxV_MgSaxdqr2_W5hv4ff3XMFa6w_PE2VpGiuGO4Sma8wtX1aShoePbUFWL3pc2PY5n7qpRg_rrKjRQjKiKxexSSOS3XUlbXYN2j5TxfToIxWGSs3fhH8otECY2s6rSn1nP1BDA262Dk7hgGedcAIz82Y76lit3EYM4bZnOI7ULVjU1mcml1mpzVXQ0vid9Pw-ziYJpXxhZECgPhbzPlwFD8u3JgNQCCnWhH8KC62kOcwex"/>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-xs">0 COMMENTS FOUND</h4>
+<p class="font-body-md text-body-md text-on-surface">The empty thread of a viral post that never was. Dated April 2, 2013.</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface p-md rounded-lg shadow-md border border-surface-variant flex flex-col gap-md group hover:-translate-y-1 transition-all duration-300">
+<div class="aspect-video overflow-hidden rounded-md">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A close-up of complex server wiring that is neatly organized but disconnected at the ends. The lighting is soft and golden, illuminating the metallic textures and the depth of the hardware. This image represents the 'Circles' concept of Google+, showing broken connections within a warm, professional tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCVrgTI0tc_lxLR1cVh2wxo4k8XeMeiJcKzhMbkBG3uOp5Ys6LSVMolmPao3Qf5lqSK8ShukG1EYQuL9aysNvcWn8we8mLoXe01Nb5xL8YWuQVnoy0irIvwk1Ub-LYW4xc2xBW-tFaTIWw58QP3zMnZMiJCSobmHQ_jnV-DSMJ0Sq30YQOEqdZJxzlEJg5dirogYUGoqBwGODgt39kUf8qKQFxLlQUcAfbPgTChJJHX86_QkmLYnSEze7jtMmFrYu1A7Y4Jatab28u"/>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-xs">DISCONNECTED NODES</h4>
+<p class="font-body-md text-body-md text-on-surface">A visualization of the API shutdown, where millions of links severed at once.</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface p-md rounded-lg shadow-md border border-surface-variant flex flex-col gap-md group hover:-translate-y-1 transition-all duration-300">
+<div class="aspect-video overflow-hidden rounded-md">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="An abstract digital landscape featuring glowing data points that are slowly fading out into a dark horizon. The color palette uses deep browns, ambers, and soft blues, creating a warm yet final feeling. The image is clean and corporate modern, perfectly aligned with the Aura Radiant system's focus on clarity and warmth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBmoZOcgfUPV4jquJq405IZAnUd3KHayWszQinChpHS4bn2Hmn75iyGXE-27CJZLCxMsg_WEJ-xCBknftfqORnwOFK4v0Ku4Qm3DKudHNoeu9QfNM91K0TFTdaiiWwnD8_lMaQFOe73HrR1LXS3Tm-IrBLEjdKMtzwfHkn5h8ihgf5e6hkDSAWVN8gmKatOC6YrEUvvL-pT0kFYebSwcoUSg3WCbzx9OXGabxe3sSetEKggDmBuhxPRx-NBUWrvFeuWPxTwtsqF6Qg"/>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-xs">THE FINAL SYNC</h4>
+<p class="font-body-md text-body-md text-on-surface">Last recorded heartbeat of the platform before the data was purged for the last time.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA / Ritual Section -->
+<section class="bg-primary-container rounded-xl p-xl flex flex-col items-center text-center relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="w-full h-full" style="background-image: radial-gradient(circle at 20% 50%, #845400 1px, transparent 1px); background-size: 24px 24px;"></div>
+</div>
+<div class="z-10">
+<span class="material-symbols-outlined text-on-primary-container text-5xl mb-md">equal</span>
+<h2 class="font-headline-lg text-headline-lg text-on-primary-container mb-md">Add to the Timeline</h2>
+<p class="font-body-lg text-body-lg text-on-primary-container/80 max-w-xl mb-lg">
+                    Did you have a Circle that mattered? Share a memory of your time in the + ecosystem. Your data might be gone, but the impression remains.
+                </p>
+<button class="bg-inverse-surface text-inverse-on-surface px-xl py-md rounded-full font-label-md text-label-md shadow-xl hover:scale-105 transition-all">
+                    Start Memorial Record
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-lg py-xl mt-auto flex flex-col md:flex-row justify-between items-center bg-surface-dim border-t border-outline-variant">
+<div class="mb-md md:mb-0">
+<span class="font-label-md text-label-md uppercase tracking-widest text-outline">Internet Graveyard</span>
+</div>
+<div class="flex gap-lg mb-md md:mb-0">
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Terms of Decay</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Privacy Protocol</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Relic Licensing</a>
+</div>
+<div class="text-right">
+<p class="font-body-md text-body-md text-outline">© 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.</p>
+</div>
+</footer>
+<script>
+        // Micro-interaction for circles fragments
+        document.querySelectorAll('.fragment').forEach(fragment => {
+            fragment.addEventListener('mousemove', (e) => {
+                const rect = fragment.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 5;
+                const rotateY = (centerX - x) / 5;
+                
+                fragment.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.1) translateZ(30px)`;
+            });
+            
+            fragment.addEventListener('mouseleave', () => {
+                fragment.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1) translateZ(0)';
+            });
+        });
+    </script>
+</body></html>

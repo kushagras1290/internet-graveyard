@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Archive Filter: The Web 2.0 Era | Internet Graveyard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Bodoni+Moda:wght@400;500;700&family=Domine:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&family=Bodoni+Moda:wght@100..900&family=Domine:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .glossy-button {
+            background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.05) 100%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .beta-badge {
+            transform: rotate(-15deg);
+            text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+        }
+        .skeuomorphic-card {
+            background: linear-gradient(135deg, #ffffff 0%, #fbebdb 100%);
+            box-shadow: 0 10px 25px -5px rgba(129, 117, 104, 0.2);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#e7d7c8",
+                        "outline": "#857460",
+                        "on-secondary-container": "#795420",
+                        "secondary": "#7d5722",
+                        "on-error": "#ffffff",
+                        "primary-container": "#ffa808",
+                        "on-tertiary-fixed-variant": "#004d64",
+                        "on-tertiary-fixed": "#001f2a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#845400",
+                        "primary-fixed-dim": "#ffb958",
+                        "tertiary-fixed": "#bde9ff",
+                        "surface-variant": "#f0e0d0",
+                        "surface-container-highest": "#f0e0d0",
+                        "on-primary-fixed-variant": "#643f00",
+                        "tertiary": "#006684",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#005168",
+                        "surface-container-low": "#fff1e5",
+                        "surface": "#fff8f4",
+                        "on-background": "#221a11",
+                        "inverse-surface": "#382f24",
+                        "surface-bright": "#fff8f4",
+                        "on-secondary-fixed-variant": "#62400c",
+                        "on-primary-container": "#694200",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#f5e6d6",
+                        "on-primary-fixed": "#2a1800",
+                        "outline-variant": "#d8c3ac",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#ffddb6",
+                        "primary-fixed": "#ffddb5",
+                        "on-surface": "#221a11",
+                        "inverse-primary": "#ffb958",
+                        "surface-tint": "#845400",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#f0be7f",
+                        "on-surface-variant": "#534433",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#66d3ff",
+                        "on-secondary-fixed": "#2a1800",
+                        "background": "#fff8f4",
+                        "secondary-container": "#ffcb8b",
+                        "surface-container": "#fbebdb",
+                        "tertiary-container": "#0bc9ff",
+                        "inverse-on-surface": "#feeede"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "8px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Arimo"],
+                        "label-md": ["Bodoni Moda"],
+                        "headline-md": ["Arimo"],
+                        "body-md": ["Domine"],
+                        "body-lg": ["Domine"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md">
+<!-- TopNavBar -->
+<header class="bg-surface-container-low shadow-sm flex justify-between items-center px-lg py-md w-full sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</span>
+<div class="hidden md:flex gap-lg ml-xl">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md text-label-md transition-all" href="#">Archive</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Timeline</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Rituals</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Terminal</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface rounded-full border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary-container w-64" placeholder="Exhume memories..." type="text"/>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-primary">account_circle</span>
+</button>
+</div>
+</header>
+<div class="flex flex-1">
+<!-- SideNavBar -->
+<aside class="hidden md:flex w-64 flex-col p-md bg-surface-container border-r border-outline-variant fixed left-0 top-[72px] h-[calc(100vh-72px)] overflow-y-auto">
+<div class="mb-lg p-md">
+<div class="flex items-center gap-sm mb-base">
+<img alt="Avatar" class="w-12 h-12 rounded-lg border-2 border-primary" data-alt="A profile avatar portrait of a modern 'Crypt Keeper' character. The individual has subtle digital glitches overlaying their features, wearing a high-collared dark coat. The background is a soft, warm amber glow consistent with the Aura Radiant design system. Professional studio lighting with a warm, optimistic undertone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcfkiTHhoHzRE327N_9d5yLZFTG0qpU8yLyK5ilXsvXsjdbaqvo0YoRcNTqM-uFEGqbM0F_EhIPAGkukpMvAvNSg5d_jrmp51IBzQwzY5N5UET4j7AvQkca4jGRC3EF9qpPk8w0rwH4mL985SMm9WJOBUdUx1PgPb69eC6EKodapYqjY_BuP5wG-kyYemcMeGuyqJZYoYL4twHIiM6c1n467dtykV_SFUWlyZYRGg5tQXFm_Y2sXEQ-TwtoXHAZ1uJu1nLFiQH-e8J"/>
+<div>
+<h3 class="font-headline-md text-sm font-bold text-on-surface">System Admin</h3>
+<p class="text-xs text-on-surface-variant">Vigil of the Void</p>
+</div>
+</div>
+<button class="w-full py-3 px-md bg-primary-container text-on-primary-container rounded-full font-bold shadow-md hover:scale-105 transition-transform flex items-center justify-center gap-base">
+<span class="material-symbols-outlined">add</span>
+<span>New Memorial</span>
+</button>
+</div>
+<nav class="space-y-1 mb-xl">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">door_open</span>
+<span class="font-label-md">Entrance</span>
+</a>
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-md">Archive</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md">Timeline</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">brightness_high</span>
+<span class="font-label-md">Rituals</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-md">Terminal</span>
+</a>
+</nav>
+<div class="mt-auto pt-md border-t border-outline-variant">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-64 p-lg max-w-7xl mx-auto w-full">
+<!-- Hero / Header Section -->
+<section class="mb-xl text-center md:text-left">
+<div class="inline-block px-4 py-1 bg-tertiary-container text-on-tertiary-container rounded-full text-xs font-bold mb-md uppercase tracking-wider">
+                    Excavation Report #2004
+                </div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-md">
+                    The Web 2.0 Era: <span class="text-primary italic">The Social Explosion</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Filter through the digital sediment of 2004-2010. Revisit the era of high-gloss gradients, skeuomorphic icons, and the ubiquitous "Beta" sticker.
+                </p>
+</section>
+<!-- Filter Controls (Bento Grid Style) -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-xl">
+<!-- Time Range Filter -->
+<div class="md:col-span-2 p-lg skeuomorphic-card rounded-lg flex flex-col justify-between">
+<div>
+<h4 class="font-headline-md text-lg text-primary mb-md flex items-center gap-base">
+<span class="material-symbols-outlined">calendar_month</span> Temporal Focus
+                        </h4>
+<div class="relative pt-8">
+<input class="w-full h-2 bg-outline-variant rounded-lg appearance-none cursor-pointer accent-primary" max="2010" min="2004" type="range" value="2007"/>
+<div class="flex justify-between mt-md font-label-md text-xs text-outline">
+<span>2004</span>
+<span>2006</span>
+<span class="text-primary font-bold">2007 (Peak Gloss)</span>
+<span>2009</span>
+<span>2010</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Platform Categories -->
+<div class="p-lg skeuomorphic-card rounded-lg bg-surface-container-high border border-white">
+<h4 class="font-headline-md text-lg text-primary mb-md flex items-center gap-base">
+<span class="material-symbols-outlined">hub</span> Categories
+                    </h4>
+<div class="flex flex-wrap gap-sm">
+<span class="px-3 py-1 bg-white rounded-full border border-outline-variant text-xs glossy-button cursor-pointer hover:border-primary transition-all">Social Networking</span>
+<span class="px-3 py-1 bg-white rounded-full border border-outline-variant text-xs glossy-button cursor-pointer hover:border-primary transition-all">Blogosphere</span>
+<span class="px-3 py-1 bg-white rounded-full border border-outline-variant text-xs glossy-button cursor-pointer hover:border-primary transition-all">RSS Feeds</span>
+<span class="px-3 py-1 bg-white rounded-full border border-outline-variant text-xs glossy-button cursor-pointer hover:border-primary transition-all">P2P File Sharing</span>
+</div>
+</div>
+<!-- Visual State -->
+<div class="p-lg skeuomorphic-card rounded-lg relative overflow-hidden flex flex-col items-center justify-center text-center">
+<div class="absolute -top-2 -right-4 bg-[#ff0000] text-white px-8 py-1 font-bold text-xs beta-badge shadow-sm">BETA</div>
+<h4 class="font-headline-md text-lg text-primary mb-sm">Visual Fidelity</h4>
+<p class="text-xs text-on-surface-variant mb-md">High Skeuomorphism</p>
+<div class="w-16 h-16 bg-gradient-to-br from-primary-container to-primary rounded-xl flex items-center justify-center shadow-lg glossy-button">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</section>
+<!-- Results Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- MySpace Memorial -->
+<div class="bg-white rounded-lg overflow-hidden shadow-md group hover:-translate-y-1 transition-all duration-300 border border-outline-variant">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A nostalgic representation of mid-2000s social media profile design. The image shows a screen with chaotic, colorful HTML-customized layouts, glitter backgrounds, and small, low-resolution pixelated friend icons. The lighting is artificial, mimicking a late-night computer glow in a warm bedroom. The aesthetic is tactile, messy, and expressive, framed within a modern, clean light-mode container." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmMQakYxqEC3iYvrtC3-23po75spOv9vP5M8eAyNjdAmVWCJJBgtjDVyYYSHV60Va14b0qo5lFXrOTuqRRiB_nsicQQ0OUIhAY_9E15x1CH80HgGBvZbRoanjp5WNIeYHXj-xH2TPIm1y-0P2ZoNiZxPF0zOBciXKKZZh4-U_ay-l00MmZeQ_uu7EkBK4W08BrJivH8mY5ax4AyV-oxr6p1tiQF_GVqWQu1WPYKBynFMC02XdVBHqoi8-V-OZav8VPus5hpLuNjddt"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="px-2 py-1 bg-tertiary text-white text-[10px] rounded uppercase font-bold">Social Network</span>
+<h3 class="text-white font-headline-md text-lg mt-1">MySpace (v2.0)</h3>
+</div>
+</div>
+<div class="p-md">
+<p class="text-on-surface-variant text-sm mb-md font-body-md">The era of "Tom", auto-playing music, and ranking your top 8 friends. A chaotic masterpiece of personalized HTML.</p>
+<div class="flex justify-between items-center">
+<span class="text-xs text-outline font-label-md">Status: Extinct</span>
+<button class="px-4 py-2 bg-surface-container rounded-full text-primary font-bold text-xs glossy-button hover:bg-primary-container hover:text-white transition-all">View Relic</button>
+</div>
+</div>
+</div>
+<!-- Google Reader Burial -->
+<div class="bg-white rounded-lg overflow-hidden shadow-md group hover:-translate-y-1 transition-all duration-300 border border-outline-variant">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A high-end macro shot of an old RSS icon with glossy orange glass-like textures and soft reflections. The background is a blurred digital feed of text lines and blue links, reminiscent of a minimalist news aggregator. The lighting is soft and corporate-warm, typical of early 2000s tech optimism. Pristine white spaces surround the subject." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwMS4eO0tB8xmvbjKZzfOUazEGXpsIn3WCG35_w3m71j5U-KJR0lnRR6tF-_bNQ13R5QYvvyt2nXq_ffXUfTC4zDBiBAUgCHFyX5oKCVwrS9j65sAyPws8vLm-oVwFm28FGYdsx_8ZihdaqHkSjwdx-QrlwvMrPyYlYwUjDFG3wpDg_SIk91dOH7CLcQj687LBYwryyuLS3amufY1BQek77fssOVE-uACfQLiOi2CAP3RRpnXmHzy9y-vaDj7c_cjh8bbtdlsFB5rj"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="px-2 py-1 bg-primary-container text-on-primary-container text-[10px] rounded uppercase font-bold">News / RSS</span>
+<h3 class="text-white font-headline-md text-lg mt-1">Google Reader</h3>
+</div>
+</div>
+<div class="p-md">
+<p class="text-on-surface-variant text-sm mb-md font-body-md">The gold standard for information consumption before the algorithmic feed took over. Killed in its prime.</p>
+<div class="flex justify-between items-center">
+<span class="text-xs text-outline font-label-md">Status: Sunsetted</span>
+<button class="px-4 py-2 bg-surface-container rounded-full text-primary font-bold text-xs glossy-button hover:bg-primary-container hover:text-white transition-all">View Relic</button>
+</div>
+</div>
+</div>
+<!-- Flickr Beta -->
+<div class="bg-white rounded-lg overflow-hidden shadow-md group hover:-translate-y-1 transition-all duration-300 border border-outline-variant">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A clean, minimalist photography studio setting with vintage digital cameras and printed glossy photos spread out on a white table. The mood is light and airy with natural sunlight streaming in, highlighting the pink and blue accents characteristic of the era's photo-sharing sites. The composition is professional and spacious, embodying 'Radiant' brand clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_ZYywNsEasxwWt60_EfIdLBHhxKv3F2iT_IiNLgPQgxC126HVNUpW2ttPm_77R-3nNJh7wJKv9gdYx8TAJr5IRtkIq0IG3TeauWF9KNhfT0F1HBjK16mBW90xuFz3n7Hmdh_3g9rc1xrCoO8Ri0k-cz_4DmduAFPXkHJV3rDJGMQU7xbrNoZcB2Xi6h1Y5tnBjUpbsIT58jZllRWNOg3umrbX8GIy6LD8UfDqekGNf_4ds-7mN0kW2HZLapNeyXZoJU3TqZGU2Xs2"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="px-2 py-1 bg-[#ff0084] text-white text-[10px] rounded uppercase font-bold">Photo Sharing</span>
+<h3 class="text-white font-headline-md text-lg mt-1">Flickr (Original)</h3>
+</div>
+<div class="absolute top-4 right-4 bg-white/90 px-2 py-1 rounded text-[10px] font-bold text-primary shadow-sm border border-primary-container">BETA</div>
+</div>
+<div class="p-md">
+<p class="text-on-surface-variant text-sm mb-md font-body-md">When high-res photography felt like the future. Pink, blue, and rounded corners everywhere.</p>
+<div class="flex justify-between items-center">
+<span class="text-xs text-outline font-label-md">Status: Legacy</span>
+<button class="px-4 py-2 bg-surface-container rounded-full text-primary font-bold text-xs glossy-button hover:bg-primary-container hover:text-white transition-all">View Relic</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Floating Action -->
+<div class="fixed bottom-lg right-lg flex flex-col items-end gap-sm">
+<button class="bg-primary text-on-primary p-lg rounded-full shadow-xl hover:scale-110 transition-transform group relative">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">add</span>
+<span class="absolute right-full mr-md top-1/2 -translate-y-1/2 bg-inverse-surface text-inverse-on-surface px-md py-1 rounded-md text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Exhume New Site</span>
+</button>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-dim border-t border-outline-variant w-full px-lg py-xl mt-auto flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="text-center md:text-left">
+<span class="font-label-md text-label-md uppercase tracking-widest text-outline">Internet Graveyard</span>
+<p class="font-body-md text-sm text-outline mt-base">© 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.</p>
+</div>
+<div class="flex gap-lg">
+<a class="text-outline hover:text-primary transition-colors font-label-md text-sm" href="#">Terms of Decay</a>
+<a class="text-outline hover:text-primary transition-colors font-label-md text-sm" href="#">Privacy Protocol</a>
+<a class="text-outline hover:text-primary transition-colors font-label-md text-sm" href="#">Relic Licensing</a>
+</div>
+</footer>
+<script>
+        // Micro-interaction for the range slider
+        const slider = document.querySelector('input[type="range"]');
+        const peakText = document.querySelector('.text-primary.font-bold');
+        
+        slider.addEventListener('input', (e) => {
+            const year = e.target.value;
+            if (year == 2007) {
+                peakText.textContent = "2007 (Peak Gloss)";
+            } else {
+                peakText.textContent = year;
+            }
+        });
+
+        // Simple button active state logic
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.classList.add('opacity-80', 'scale-95');
+            });
+            el.addEventListener('mouseup', () => {
+                el.classList.remove('opacity-80', 'scale-95');
+            });
+            el.addEventListener('mouseleave', () => {
+                el.classList.remove('opacity-80', 'scale-95');
+            });
+        });
+    </script>
+</body></html>

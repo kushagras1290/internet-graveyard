@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>In Memoriam: Meerkat | Internet Graveyard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&amp;family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;1,400&amp;family=Domine:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&amp;family=Bodoni+Moda:wght@100..900&amp;family=Domine:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .glass-effect {
+            background: rgba(255, 248, 244, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .shimmer-text {
+            background: linear-gradient(90deg, #845400, #ffa808, #845400);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+        .vignette {
+            box-shadow: inset 0 0 100px rgba(132, 84, 0, 0.1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#e7d7c8",
+                        "outline": "#857460",
+                        "on-secondary-container": "#795420",
+                        "secondary": "#7d5722",
+                        "on-error": "#ffffff",
+                        "primary-container": "#ffa808",
+                        "on-tertiary-fixed-variant": "#004d64",
+                        "on-tertiary-fixed": "#001f2a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#845400",
+                        "primary-fixed-dim": "#ffb958",
+                        "tertiary-fixed": "#bde9ff",
+                        "surface-variant": "#f0e0d0",
+                        "surface-container-highest": "#f0e0d0",
+                        "on-primary-fixed-variant": "#643f00",
+                        "tertiary": "#006684",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#005168",
+                        "surface-container-low": "#fff1e5",
+                        "surface": "#fff8f4",
+                        "on-background": "#221a11",
+                        "inverse-surface": "#382f24",
+                        "surface-bright": "#fff8f4",
+                        "on-secondary-fixed-variant": "#62400c",
+                        "on-primary-container": "#694200",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#f5e6d6",
+                        "on-primary-fixed": "#2a1800",
+                        "outline-variant": "#d8c3ac",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#ffddb6",
+                        "primary-fixed": "#ffddb5",
+                        "on-surface": "#221a11",
+                        "inverse-primary": "#ffb958",
+                        "surface-tint": "#845400",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#f0be7f",
+                        "on-surface-variant": "#534433",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#66d3ff",
+                        "on-secondary-fixed": "#2a1800",
+                        "background": "#fff8f4",
+                        "secondary-container": "#ffcb8b",
+                        "surface-container": "#fbebdb",
+                        "tertiary-container": "#0bc9ff",
+                        "inverse-on-surface": "#feeede"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "8px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Arimo"],
+                        "label-md": ["Bodoni Moda"],
+                        "headline-md": ["Arimo"],
+                        "body-md": ["Domine"],
+                        "body-lg": ["Domine"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container font-body-md">
+<!-- TopNavBar -->
+<nav class="bg-surface-container-low shadow-sm flex justify-between items-center px-lg py-md w-full sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</span>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terminal</a>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden sm:block">
+<input class="bg-surface-container border-none rounded-full px-lg py-xs text-body-md focus:ring-2 focus:ring-primary-container transition-all" placeholder="Search the void..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary p-xs">account_circle</button>
+</div>
+</nav>
+<main class="relative min-h-screen overflow-hidden">
+<!-- Hero Section: The Memorial Header -->
+<section class="relative pt-xl pb-24 px-gutter md:px-lg overflow-hidden vignette">
+<div class="absolute inset-0 z-0">
+
+</div>
+<div class="relative z-10 max-w-6xl mx-auto flex flex-col items-center text-center">
+<div class="relative mb-lg group">
+<div class="absolute -inset-4 bg-primary-container opacity-20 blur-xl rounded-full group-hover:opacity-40 transition-opacity"></div>
+<img alt="Meerkat Mascot" class="w-48 h-48 rounded-full border-4 border-primary-container shadow-xl object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-700" data-alt="A stylized digital illustration of a meerkat mascot in a vibrant amber color palette, presented in a circular portrait frame. The background features soft, warm gradients and subtle digital artifacts suggesting a lost internet era. The overall visual style is radiant and slightly nostalgic, consistent with a high-end light-mode corporate modern design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAO1xzNaqAv5gwRvkeHMoLXRNGSjt0a7d6D9MGiPE9HknfpmPnuLYOBkF0q_glH6s3zVN-6sa2IPTcb9KaUv5xLIVN10j5VUa9nMyDqqTfQvF1RB7-OFm1Zyj5Dtp1fwdmBcRDL7gEo5cPZmAEfd29Pmc-lRkcVVT7eeqrUWvxhWhj5MUPzTmzt7E8GinsBoC0WVDQvc47a4M6DDpBDBkjzTGWA3iT4jotVsGaD8nCK-UJG227Ndi7xfWaWhxtUt7V3QSBcJiP4ZEg6"/>
+</div>
+<h1 class="font-headline-lg text-headline-lg mb-xs shimmer-text">Meerkat</h1>
+<p class="font-label-md text-label-md text-outline uppercase tracking-[0.2em] mb-md">Born: March 2015 — Fallen: October 2016</p>
+<div class="max-w-2xl">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        The pioneer of the ephemeral broadcast. A flash of brilliance before the dawn of the Livestream War, Meerkat turned every smartphone into a global lens, only to be eclipsed by the giants it inspired.
+                    </p>
+</div>
+<div class="mt-xl flex flex-wrap justify-center gap-md">
+<button class="bg-primary text-on-primary px-xl py-md rounded-full font-label-md text-label-md flex items-center gap-xs hover:scale-105 transition-transform shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                        Leave a Memory
+                    </button>
+<button class="bg-surface-container-high text-on-surface px-xl py-md rounded-full font-label-md text-label-md border border-outline-variant hover:bg-surface-variant transition-colors">
+                        View Rituals
+                    </button>
+</div>
+</div>
+</section>
+<!-- Bento Grid: The Livestream War Fragments -->
+<section class="max-w-6xl mx-auto px-gutter md:px-lg py-xl">
+<h2 class="font-headline-md text-headline-md mb-xl flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">videocam_off</span>
+                War Fragments: The Livestream Conflict
+            </h2>
+<div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-md">
+<!-- Fragment 1: The SXSW Breakout -->
+<div class="md:col-span-2 lg:col-span-3 bg-surface-container rounded-lg p-lg shadow-sm border border-outline-variant hover:shadow-md transition-shadow">
+<div class="aspect-video bg-inverse-surface rounded-md mb-md overflow-hidden relative group">
+<img alt="SXSW Crowd" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-1000" data-alt="A cinematic, low-angle shot of a vibrant tech conference crowd at SXSW, bathed in warm sunset lighting and amber stage glows. People are holding up smartphones, their screens displaying a streaming interface. The style is professional and documentary-like, featuring the warm neutral tones of the Aura Radiant system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKIeUEOYmFXn9q0zvsLi1DXmtADW_jBP3nBkxZSFxrcY_0fhohwYkg5ZheDhIricMJnlQpSScF0NMM0eYZCq4oz8-i_uF_DQhAssQndY_g7eWDtYAQR6h-qeR0phXwKWrv_xvrKZ5iRgSLWsKVWI2arr2y2fH6S6gBEASxrqRL7MFlQr-K4SeLsRhFZjDCenuQRgyYz36Ot1mi2G9xAPs1GsDE4oZheaiWrf2fSzv7Tk-q24RajQ6KRwSxXEEFREA43-aBUSO4cjFI"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-5xl opacity-80">play_circle</span>
+</div>
+<div class="absolute bottom-2 right-2 bg-error text-white text-[10px] px-2 py-1 rounded-sm font-bold uppercase">Archive: SXSW 2015</div>
+</div>
+<h3 class="font-headline-md text-headline-md mb-xs">The SXSW Spark</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">March 2015. The moment Meerkat captured the zeitgeist. A viral fever that promised a new era of radical transparency.</p>
+</div>
+<!-- Fragment 2: The Cutoff -->
+<div class="md:col-span-2 lg:col-span-3 bg-surface-dim rounded-lg p-lg shadow-sm border border-outline-variant flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-md">
+<span class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full text-xs font-bold uppercase">System Alert</span>
+<span class="material-symbols-outlined text-error">link_off</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-xs">The Twitter Cutoff</h3>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-md">"Access to the Social Graph has been restricted."</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Two hours before Periscope's launch, the air went thin. The primary oxygen supply of the Meerkat ecosystem was severed by the host organism.</p>
+</div>
+<div class="mt-md pt-md border-t border-outline-variant">
+<div class="flex items-center gap-base">
+<div class="w-8 h-8 rounded-full bg-outline-variant flex items-center justify-center text-xs text-white">IG</div>
+<span class="font-label-md text-label-md">Internet Graveyard Analyst</span>
+</div>
+</div>
+</div>
+<!-- Fragment 3: Archival Note - Surrender to Periscope -->
+<div class="md:col-span-4 lg:col-span-4 bg-primary-container/10 border-2 border-primary-container rounded-lg p-xl relative overflow-hidden">
+<div class="absolute -top-10 -right-10 opacity-10">
+<span class="material-symbols-outlined text-[160px]">archive</span>
+</div>
+<h3 class="font-label-md text-label-md text-primary mb-sm uppercase tracking-widest">Ritual Record #042</h3>
+<h2 class="font-headline-lg text-headline-lg mb-md italic">'Surrender to Periscope'</h2>
+<div class="font-body-lg text-body-lg text-on-surface leading-relaxed max-w-3xl">
+                        "We didn't lose the war because the product was inferior. We lost because we were the first ones on the field, and the giants were already watching from the ridge. To surrender to Periscope wasn't a failure of vision, but a lesson in platform gravity."
+                    </div>
+<div class="mt-lg flex items-center gap-md">
+<span class="font-label-md text-label-md text-primary font-bold">— Note found in the 'House of Decay' servers</span>
+</div>
+</div>
+<!-- Fragment 4: Tech Stack Fragment -->
+<div class="md:col-span-2 lg:col-span-2 bg-surface-container-high rounded-lg p-lg border border-outline-variant flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-tertiary text-4xl mb-md">terminal</span>
+<h4 class="font-label-md text-label-md mb-xs uppercase text-on-surface-variant">Last Known Payload</h4>
+<div class="font-mono text-xs text-outline text-left bg-surface p-md rounded-md w-full">
+                        { <br/>
+                          "app": "Meerkat",<br/>
+                          "status": "DEPRECATED",<br/>
+                          "broadcast_id": "VOID_NULL",<br/>
+                          "reason": "Acquisition_Pressure"<br/>
+                        }
+                    </div>
+</div>
+</div>
+</section>
+<!-- Gallery of Fragmented Memories -->
+<section class="bg-surface-container-low py-xl">
+<div class="max-w-6xl mx-auto px-gutter md:px-lg">
+<div class="flex items-end justify-between mb-xl">
+<div>
+<h2 class="font-headline-md text-headline-md">Visual Echoes</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Corrupted livestream thumbnails recovered from the cache.</p>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline">Download All Assets</button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-sm">
+<!-- Image Grid -->
+<div class="aspect-square bg-surface overflow-hidden rounded-md group relative">
+<img alt="Digital Noise" class="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105" data-alt="A macro shot of a digital screen showing pixelated color fragments and noise, dominated by amber, orange, and deep brown tones. The aesthetic is glitchy and artistic, representing fragmented digital memories in a modern corporate light-mode design environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYDEiEygdZNg7cgmo1FG01epav6yuSwroWLIolLAjleS9xkD4CUvwHp4aFGW-OUJOxDgMTS4GXscVwVdQ4azCAV1xm6llqkP2NuQYTpoIi98hmMRD-x5_RccQiNqSag5HQ7TZmlqlivmWclrHfeVlHOHRA9XYDl2gKTA9A7vtuTymbh1L_EZzPFXdEl3zSEN78X6R0r5bSWs-b8l0KlJwvLzn3p2HIwTcZriV2FH78DSB-pPXYuoeBVi7KM5viE9J1_Wl99etaG-gH"/>
+<div class="absolute inset-0 bg-primary-container/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white">zoom_in</span>
+</div>
+</div>
+<div class="aspect-square bg-surface overflow-hidden rounded-md group relative">
+<img alt="Retro Tech" class="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105" data-alt="A close-up photograph of a vintage smartphone lens, reflecting a soft amber light. The focus is sharp on the glass lens with a shallow depth of field. The lighting is warm and radiant, emphasizing a clean, professional tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAY8onqlklfb9VqwRKGy2bxLv13GwzYCS1HIdILTdTNZWnSSX-EDouqLiUiJafxd7qMkfWO3uXJ3NRncs3RHhDj9wAUROZNpiaHL6aPSvIrbvWKYAgS-NpM6nBNfAce6FNO6oJJANq-xuPrugddcM9emJe-nWoYBz6S-XIgnRt-cc3Usf509lIbf1jTSBN6EZwGAo_mjZIOg7NnuSxrY1JD-s5_prmaycmUZiQo-3tO0Y3tJJNOoEqinWud_QGxrtr11TVT_xIMHlPl"/>
+</div>
+<div class="aspect-square bg-surface overflow-hidden rounded-md group relative">
+<img alt="Code Lines" class="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105" data-alt="Abstract lines of glowing orange code flowing across a dark, warm-neutral background. The imagery is clean and high-tech, fitting for a sophisticated memorial page in the Aura Radiant system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXUOVI6bzEAllTVMfTjvAaVAXO-5U2JYp6jUAc2p_gYEi7kdy7Bh2mNK-s9jf7NCJ3D5y1awQoaH7njYxLBUreMWJLJCS7RNYgoggiPzDMpW5f8vCaVSq_Izo5scX4MeJKknsi9LC1mTyi7IQJ4UNdBrMHLYzcTeVwx4TIP29_WsAg8rH5fSkS668XzA3Ep7XOfGDQaZL8RoDv6zgOnTqmQKbVmHelk-twUhbof6WkHGXefGEMqbMhc7lnKzW3izZcDqiI0SePwc1b"/>
+</div>
+<div class="aspect-square bg-surface overflow-hidden rounded-md group relative">
+<img alt="Server Room" class="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105" data-alt="An artistic, slightly blurred shot of a data center with amber LED indicators glowing in the dark. The mood is one of quiet technological history and digital archiving. High-quality corporate aesthetic with warm tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5zsThy57FpZFG_orHrkUEkfwQF5FiHyNcZNZcbs3YLzA1IUoCeInR3zBsjyDR5H06ZS2vUb5O3Q-wSh_FM6cin7QJRdcCIIUP3XLEb49jCyvV-9QBqy4ga6mj8l6B65lILyRLIZ2vZ9MBQzccM8kNqVBXPoZYYxTVKo2oOkyp_cOzxy_zBOXFkscYRUm4MShX8WOezz-zHLQfpokl3snH3eit_QtIWrmr09UCcAp0yZkGTQVXo1nIR8aglVYOCtoLHy58g0Y1lptl"/>
+</div>
+<div class="aspect-square bg-surface overflow-hidden rounded-md group relative">
+<img alt="Signal" class="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105" data-alt="A graphic representation of a broadcast signal wave, rendered in a warm amber and gold gradient against a soft white background. The lines are fluid and elegant, maintaining a minimalist and radiant visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBchnoUasNfBHSD6_UJ1tv3eNyubpaeSI-QOdhv0DAei9XXNrIosuwDDX1ea_IHCPd9s6QgdSar_h4hK0LoF3zvOV7X4dyak1pS501w0g9gvScZWw9msjBLWzG6QnEaOxiQTEEADD_7a_rRjhTgteDImWyye4XsEVSuqIRlRw6awAYxgnxQ88O0JNiNR7kfhPOlVvFGn87DWB5JibuVWOyzsP9YWDByDQulreVdD1EutDVoNASFsp_IHHQ1Wk8PIOKucaxHVXH5FVYU"/>
+</div>
+<div class="aspect-square bg-surface overflow-hidden rounded-md group relative border-2 border-dashed border-outline-variant flex items-center justify-center">
+<div class="text-center">
+<span class="material-symbols-outlined text-outline">add_photo_alternate</span>
+<p class="text-[10px] uppercase font-bold text-outline mt-xs">Contribute</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Quote Section -->
+<section class="max-w-4xl mx-auto py-24 px-gutter text-center">
+<div class="relative inline-block">
+<span class="material-symbols-outlined text-primary-container opacity-30 text-6xl absolute -top-8 -left-12">format_quote</span>
+<blockquote class="font-headline-lg text-headline-lg text-on-surface mb-lg italic">
+                    "Live is the way we're going to communicate in the future. We just wanted to be there first."
+                </blockquote>
+<span class="material-symbols-outlined text-primary-container opacity-30 text-6xl absolute -bottom-8 -right-12">format_quote</span>
+</div>
+<cite class="block font-label-md text-label-md text-outline uppercase tracking-widest">— Ben Rubin, Founder</cite>
+</section>
+</main>
+<!-- SideNavBar (Suppressed for this task-focused view but structure kept for reference) -->
+<!-- Determined as task-focused memorial, primary nav in header is sufficient -->
+<!-- Footer -->
+<footer class="bg-surface-dim w-full py-xl px-lg mt-auto flex flex-col md:flex-row justify-between items-center border-t border-outline-variant">
+<div class="mb-md md:mb-0">
+<span class="font-label-md text-label-md uppercase tracking-widest text-outline">Internet Graveyard</span>
+</div>
+<div class="flex flex-col items-center md:items-end gap-xs">
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.</p>
+<div class="flex gap-md mt-sm">
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Terms of Decay</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Relic Licensing</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('.group').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                // Subtle interaction logic could go here
+            });
+        });
+
+        // Simulating the "Surrender to Periscope" Note expansion if it was interactive
+        const archivalNote = document.querySelector('.bg-primary-container\\/10');
+        if (archivalNote) {
+            archivalNote.addEventListener('click', () => {
+                archivalNote.classList.toggle('scale-[1.01]');
+            });
+        }
+    </script>
+</body></html>

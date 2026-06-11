@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Memorial: Flash Games | Internet Graveyard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Domine:wght@400;700&family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&family=Bodoni+Moda:wght@100..900&family=Domine:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+    }
+    .flash-flicker {
+      animation: flicker 3s infinite ease-in-out;
+    }
+    @keyframes flicker {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+      52% { opacity: 0.9; }
+      54% { opacity: 0.6; }
+    }
+    .scanline {
+      width: 100%;
+      height: 2px;
+      background: rgba(132, 84, 0, 0.1);
+      position: absolute;
+      animation: scan 4s linear infinite;
+    }
+    @keyframes scan {
+      from { top: 0; }
+      to { top: 100%; }
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#e7d7c8",
+            "outline": "#857460",
+            "on-secondary-container": "#795420",
+            "secondary": "#7d5722",
+            "on-error": "#ffffff",
+            "primary-container": "#ffa808",
+            "on-tertiary-fixed-variant": "#004d64",
+            "on-tertiary-fixed": "#001f2a",
+            "surface-container-lowest": "#ffffff",
+            "primary": "#845400",
+            "primary-fixed-dim": "#ffb958",
+            "tertiary-fixed": "#bde9ff",
+            "surface-variant": "#f0e0d0",
+            "surface-container-highest": "#f0e0d0",
+            "on-primary-fixed-variant": "#643f00",
+            "tertiary": "#006684",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#005168",
+            "surface-container-low": "#fff1e5",
+            "surface": "#fff8f4",
+            "on-background": "#221a11",
+            "inverse-surface": "#382f24",
+            "surface-bright": "#fff8f4",
+            "on-secondary-fixed-variant": "#62400c",
+            "on-primary-container": "#694200",
+            "error": "#ba1a1a",
+            "surface-container-high": "#f5e6d6",
+            "on-primary-fixed": "#2a1800",
+            "outline-variant": "#d8c3ac",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#ffddb6",
+            "primary-fixed": "#ffddb5",
+            "on-surface": "#221a11",
+            "inverse-primary": "#ffb958",
+            "surface-tint": "#845400",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#f0be7f",
+            "on-surface-variant": "#534433",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#66d3ff",
+            "on-secondary-fixed": "#2a1800",
+            "background": "#fff8f4",
+            "secondary-container": "#ffcb8b",
+            "surface-container": "#fbebdb",
+            "tertiary-container": "#0bc9ff",
+            "inverse-on-surface": "#feeede"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "xs": "4px",
+            "base": "8px",
+            "sm": "8px",
+            "gutter": "16px",
+            "xl": "32px",
+            "md": "16px",
+            "lg": "24px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Arimo"],
+            "label-md": ["Bodoni Moda"],
+            "headline-md": ["Arimo"],
+            "body-md": ["Domine"],
+            "body-lg": ["Domine"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+            "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+            "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+            "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center px-lg py-md w-full sticky top-0 z-50 bg-surface-container-low shadow-sm">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</span>
+</div>
+<div class="hidden md:flex gap-lg items-center">
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1 hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terminal</a>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary cursor-pointer" data-icon="account_circle">account_circle</span>
+</div>
+</nav>
+<main class="flex-grow container mx-auto px-gutter py-xl">
+<!-- Hero Section -->
+<header class="text-center mb-xl">
+<div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-primary-container text-on-primary-container mb-md shadow-lg flash-flicker">
+<span class="material-symbols-outlined text-5xl" data-icon="warning">warning</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-sm">Memorial: Flash Games</h1>
+<p class="font-body-lg text-body-lg text-outline max-w-2xl mx-auto">
+        Celebrating the creative explosion of the 2000s browser gaming era. An interactive relic dedicated to the vector dreams that died with the player.
+      </p>
+</header>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg auto-rows-min">
+<!-- Primary Memorial Card -->
+<div class="md:col-span-8 bg-surface-container rounded-lg p-lg shadow-md relative overflow-hidden flex flex-col justify-between group">
+<div class="scanline"></div>
+<div>
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-primary" data-icon="history_edu">history_edu</span>
+<span class="font-label-md text-label-md text-primary uppercase">Eternal Archive</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md">The Last Frame</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg">
+            On December 31, 2020, Adobe Flash Player officially reached its end of life. Across millions of web pages, vibrant animations and complex games were replaced by a single, static "Flash Player Not Supported" icon. We remember the physics engines, the stick-figure combat, and the escape-the-room mysteries that defined a generation of digital youth.
+          </p>
+</div>
+<div class="bg-surface-variant rounded-lg p-md border border-outline-variant flex items-center gap-lg">
+<div class="flex -space-x-4">
+<div class="w-12 h-12 rounded-full border-4 border-surface-container overflow-hidden bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="joystick">joystick</span>
+</div>
+<div class="w-12 h-12 rounded-full border-4 border-surface-container overflow-hidden bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="mouse">mouse</span>
+</div>
+<div class="w-12 h-12 rounded-full border-4 border-surface-container overflow-hidden bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="keyboard">keyboard</span>
+</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Preserving 14,000+ artifacts in the Vault.</span>
+</div>
+</div>
+<!-- Unsupported Memorial Icon Card -->
+<div class="md:col-span-4 bg-error-container rounded-lg p-lg shadow-md flex flex-col items-center justify-center text-center">
+<div class="w-32 h-32 mb-md text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-8xl" data-icon="block">block</span>
+</div>
+<h3 class="font-label-md text-label-md text-error-container bg-error px-md py-xs rounded-full mb-md uppercase tracking-tighter">Content Disabled</h3>
+<p class="font-headline-md text-headline-md text-on-error-container mb-xs">Flash Player Not Supported</p>
+<p class="font-body-md text-body-md text-on-error-container opacity-80">The plugin that built the web is no longer with us.</p>
+</div>
+<!-- Game Gallery Section -->
+<div class="md:col-span-12 mt-lg">
+<h3 class="font-headline-md text-headline-md text-primary mb-lg px-base">Iconic Relics</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- Alien Hominid -->
+<div class="bg-surface-container-high rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 group">
+<div class="h-48 w-full bg-primary-container relative">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A vibrant yellow cartoon alien character with big black eyes and a playful expression, rendered in a 2D hand-drawn vector style reminiscent of 2000s browser games. The background is a simplified, high-contrast desert scene under a warm amber sky, capturing the energetic and chaotic aesthetic of the Aura Radiant design system with saturated primary colors and bold outlines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzuVQWwR0e9DnVtTQODcytiQVJVK46sps93G3yFdN9Ju39O9uXSGSZ4RdprVwsOVflbLAIE9AWlFqokKM7Slk9XdWJUWlY8EH9BSKYE3AgV8-1K9njrK2XwsqKU63IK-M8-hDP1WGecVti1ezQYMslQIgJUSKfYUaF5dzSAqx2IdxWwh1oA5-zVxN5c9hTjcgWTT2EA0QuHlg72vTrYVHLBfOUOx8dF-Rxz1u21LXNMcSxa9GfBL82uqLX0TRTsjiceBvVreqUpbQR"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-high to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-tertiary text-on-tertiary text-[10px] uppercase font-bold px-2 py-1 rounded">2002</span>
+</div>
+</div>
+<div class="p-md">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs">Alien Hominid</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">The Behemoth's chaotic masterpiece that redefined indie quality.</p>
+</div>
+</div>
+<!-- Line Rider -->
+<div class="bg-surface-container-high rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 group">
+<div class="h-48 w-full bg-secondary-container relative">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A minimalist digital sketch of a small sledder on a single hand-drawn line moving across a vast white expanse. The style is clean and technical, with thin precise black lines against a warm-toned cream background. Soft amber lighting spills from the top corner, creating a sense of professional warmth and creative possibility in a modern light-mode interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAAFO2WTfIeukJIjXdsZRQN1Qv3C9MUfs0vgu_rGgtG4U2grla_sI6GL-fyYVPDTl7R8kkZf7Jm7aD6Iu5Z4NQR6FuX8PycYFgWR55S1_zaHoHR3Al-3KMqWMSMmoHBdoRjvniPqIEi2hfXLNY9nwFlIbA40mXCJrhZyDbxZulLpZHSXFJ-TcAwCP1hB7BOeuCo_nnb14n6d6XZsyTIOdM1Leg9ZsGJChM3oXfZWrNXKzFe6KRpvijvNLp7fRrQjRlbDuIscchOXlA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-high to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-tertiary text-on-tertiary text-[10px] uppercase font-bold px-2 py-1 rounded">2006</span>
+</div>
+</div>
+<div class="p-md">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs">Line Rider</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Pure physics and imagination on a simple white canvas.</p>
+</div>
+</div>
+<!-- Fancy Pants Adventure -->
+<div class="bg-surface-container-high rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 group">
+<div class="h-48 w-full bg-primary-container relative">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A stylized stick-figure character with oversized orange pants running through a whimsical, hand-drawn platforming world. The environment is filled with loopy architectural lines and soft watercolor washes of amber and sky blue. The lighting is bright and optimistic, reflecting a corporate modern aesthetic with a playful, artistic twist and generous white space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUCwV8hMx2c0XqHp1H0sRLi81_7iM5uGkcJ2FLMyQxg6PaASjy77Tk3N4WuNtkPA_EP8ygrXQviEaNbiePELbn6eHOOAXKbpBvRezVEY3X1P2usAG8YdncBVGpqRpMCQeQ-If8cU-CIrOiw_Lf5A7ueA1TTD58NBo5kqjqwu-NoI-P-afQVr1TN6JPZwbd02tAnoAwA5rt_B9oDTg2M569uOIHpoo2Rz_BUVc9xrrN6T688Tp6iyjoAe4M1CqoZwZ_y2TR7qwAuVqT"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-high to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-tertiary text-on-tertiary text-[10px] uppercase font-bold px-2 py-1 rounded">2006</span>
+</div>
+</div>
+<div class="p-md">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs">Fancy Pants</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Smooth-as-silk vector animation and platforming bliss.</p>
+</div>
+</div>
+<!-- Crimson Room -->
+<div class="bg-surface-container-high rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 group">
+<div class="h-48 w-full bg-outline relative">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A mysterious and moody room interior with deep red walls and sharp shadows, viewed from a first-person perspective. A single glowing lamp creates a warm amber pool of light on a wooden table. The aesthetic is sophisticated and minimalist, using a rich palette of crimson and brown to evoke the suspense of early 2000s escape-room browser games." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3qfhcrAa3_ga9AEM2f6HUAdemDIjiCZzAbxKwBg_jofk4vwV_oLg1rQ_Sr-JfwbPdrqJmKC7sjBco6_8X5iGtEMCL-Q3b51xs2g7S4bT7bLgrx3vkSaMnY02xd9-70OXUSt6bvIgLevIJ2Xkb3H8Lnn7gP9TUItzn9ct8Obh26gV5h1sx09tPW-SBpGb1BuvQxjGiRJiAlmxMYKIdQnRzYrSIHCH6ngq1dJOP9jztaUWGuLizM4jflCrZOL3ork0ZWBfWk9Afm-9n"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-high to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-tertiary text-on-tertiary text-[10px] uppercase font-bold px-2 py-1 rounded">2004</span>
+</div>
+</div>
+<div class="p-md">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs">Crimson Room</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">The pioneer of the 'Escape the Room' genre that puzzled millions.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Memorial Statistics / Trivia -->
+<div class="md:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-md mt-lg">
+<div class="p-lg bg-surface-container-low rounded-lg border border-outline-variant flex flex-col items-center">
+<span class="font-headline-lg text-headline-lg text-primary">24</span>
+<span class="font-label-md text-label-md text-outline uppercase tracking-widest">Years of Service</span>
+</div>
+<div class="p-lg bg-surface-container-low rounded-lg border border-outline-variant flex flex-col items-center">
+<span class="font-headline-lg text-headline-lg text-primary">∞</span>
+<span class="font-label-md text-label-md text-outline uppercase tracking-widest">Memories Created</span>
+</div>
+<div class="p-lg bg-surface-container-low rounded-lg border border-outline-variant flex flex-col items-center">
+<span class="font-headline-lg text-headline-lg text-primary">84%</span>
+<span class="font-label-md text-label-md text-outline uppercase tracking-widest">Internet Saturation</span>
+</div>
+</div>
+</div>
+</main>
+<!-- SideNavBar (Suppressed on this transactional-memorial focus page as per filter rules, but template exists) -->
+<!-- Footer -->
+<footer class="w-full px-lg mt-auto flex flex-col md:flex-row justify-between items-center bg-surface-dim py-xl border-t border-outline-variant">
+<div class="mb-md md:mb-0">
+<span class="font-label-md text-label-md uppercase tracking-widest text-outline">© 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.</span>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Terms of Decay</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Relic Licensing</a>
+</div>
+</footer>
+<script>
+    // Micro-interaction for hover effects on memory cards
+    document.querySelectorAll('.group').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.style.transform = 'translateY(-4px)';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0)';
+      });
+    });
+
+    // Toggle logic for any active states could go here
+    console.log("Internet Graveyard: Flash Memorial Protocol Initialized.");
+  </script>
+</body></html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Turntable.fm | Internet Graveyard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Domine:wght@400;700&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&family=Bodoni+Moda:wght@100..900&family=Domine:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(133, 116, 96, 0.2);
+        }
+        .avatar-hover:hover {
+            transform: translateY(-8px);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#e7d7c8",
+                      "outline": "#857460",
+                      "on-secondary-container": "#795420",
+                      "secondary": "#7d5722",
+                      "on-error": "#ffffff",
+                      "primary-container": "#ffa808",
+                      "on-tertiary-fixed-variant": "#004d64",
+                      "on-tertiary-fixed": "#001f2a",
+                      "surface-container-lowest": "#ffffff",
+                      "primary": "#845400",
+                      "primary-fixed-dim": "#ffb958",
+                      "tertiary-fixed": "#bde9ff",
+                      "surface-variant": "#f0e0d0",
+                      "surface-container-highest": "#f0e0d0",
+                      "on-primary-fixed-variant": "#643f00",
+                      "tertiary": "#006684",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-container": "#005168",
+                      "surface-container-low": "#fff1e5",
+                      "surface": "#fff8f4",
+                      "on-background": "#221a11",
+                      "inverse-surface": "#382f24",
+                      "surface-bright": "#fff8f4",
+                      "on-secondary-fixed-variant": "#62400c",
+                      "on-primary-container": "#694200",
+                      "error": "#ba1a1a",
+                      "surface-container-high": "#f5e6d6",
+                      "on-primary-fixed": "#2a1800",
+                      "outline-variant": "#d8c3ac",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed": "#ffddb6",
+                      "primary-fixed": "#ffddb5",
+                      "on-surface": "#221a11",
+                      "inverse-primary": "#ffb958",
+                      "surface-tint": "#845400",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#f0be7f",
+                      "on-surface-variant": "#534433",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed-dim": "#66d3ff",
+                      "on-secondary-fixed": "#2a1800",
+                      "background": "#fff8f4",
+                      "secondary-container": "#ffcb8b",
+                      "surface-container": "#fbebdb",
+                      "tertiary-container": "#0bc9ff",
+                      "inverse-on-surface": "#feeede"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "base": "8px",
+                      "sm": "8px",
+                      "gutter": "16px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Arimo"],
+                      "label-md": ["Bodoni Moda"],
+                      "headline-md": ["Arimo"],
+                      "body-md": ["Domine"],
+                      "body-lg": ["Domine"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container">
+<!-- Top Navigation -->
+<nav class="bg-surface-container-low shadow-sm flex justify-between items-center px-lg py-md w-full sticky top-0 z-50">
+<div class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terminal</a>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden sm:block relative">
+<input class="bg-surface-variant border-none rounded-full px-lg py-xs text-body-md focus:ring-2 focus:ring-primary w-48" placeholder="Search the void..." type="text"/>
+</div>
+<span class="material-symbols-outlined text-primary cursor-pointer text-3xl">account_circle</span>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-gutter py-xl">
+<!-- Hero Section -->
+<section class="relative rounded-lg overflow-hidden mb-xl h-[500px] flex items-center justify-center text-center">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40 grayscale-[20%]" data-alt="A cinematic, low-angle shot of a classic vinyl turntable spinning in a dimly lit room, with warm golden light spilling across the grooves. The atmosphere is nostalgic and atmospheric, utilizing a rich palette of deep ambers and soft sepias characteristic of the Aura Radiant design system. The background is a soft blur of musical equipment and floating digital dust particles, evoking a sense of lost digital history." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRAwC0OeUFxUi4Irb2yISykSRZBxDik8MUTOKQSqZvJ_NW7Fnj5W1xpBp5JEg9SXixBOFoBFiXGiL3w3LsN0Un7OaIOUG7psUNuSYJQmKTP1P-du1-xujZS--xsZkQSPDehGQjwoi8kdbBG43QiKFlBPCkVs8Gddv-6eLNr4Zjc3CJrH2AIOz9Agq4V2aB3MSl2gn2_UY3bEAY6RuK6LfojGHSD_KhUntEr2inQT1hLFP4Fe6K42a1TR_tLSC6MhMA1ulGLl2kPeC2"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 px-lg">
+<span class="inline-block px-md py-xs bg-tertiary-container text-on-tertiary-container rounded-full font-label-md text-label-md mb-md">DECOMMISSIONED 2013 / 2023</span>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-base">Turntable.fm</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto italic">
+                    "The shared dancefloor where avatars bobbed in unison to the pulse of a million collective playlists."
+                </p>
+<div class="mt-lg flex justify-center gap-md">
+<button class="bg-primary text-on-primary px-xl py-md rounded-full font-label-md hover:opacity-90 transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined">play_circle</span> Spin a Final Track
+                    </button>
+<button class="border-2 border-outline text-outline px-xl py-md rounded-full font-label-md hover:bg-surface-variant transition-all">
+                        View Records
+                    </button>
+</div>
+</div>
+</section>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Eulogy: The Room Went Silent -->
+<div class="md:col-span-8 glass-card rounded-lg p-xl flex flex-col justify-center">
+<div class="flex items-center gap-md mb-lg">
+<span class="material-symbols-outlined text-primary text-4xl">format_quote</span>
+<h2 class="font-headline-md text-headline-md text-primary">The Room Went Silent</h2>
+</div>
+<div class="space-y-md font-body-lg text-body-lg leading-relaxed text-on-surface-variant">
+<p>
+                        It wasn't just a site; it was a sanctuary for the auditory explorers. When the servers finally wound down, the silence was deafening. We remember the bobbing heads—the bears, the monkeys, the astronauts—all united by the shared 'Awesome' button.
+                    </p>
+<p>
+                        Turntable.fm redefined the social web by giving us a stage. Five DJs, a crowded room of peers, and the delicate social pressure of keeping the vibe alive. It was the digital equivalent of a late-night basement party where everyone was invited, and the music never stopped.
+                    </p>
+<p class="font-label-md italic border-l-4 border-primary-container pl-md">
+                        "The needle has lifted, the lights have dimmed, but the echo of that 2011 summer remains in our cached memories."
+                    </p>
+</div>
+</div>
+<!-- Stats Card -->
+<div class="md:col-span-4 bg-primary-container rounded-lg p-xl flex flex-col justify-between text-on-primary-container">
+<div>
+<h3 class="font-headline-md text-headline-md mb-lg">Legacy Metrics</h3>
+<div class="space-y-lg">
+<div>
+<p class="font-label-md opacity-80 uppercase tracking-tighter">Peak Active Rooms</p>
+<p class="text-4xl font-bold">14,200+</p>
+</div>
+<div>
+<p class="font-label-md opacity-80 uppercase tracking-tighter">Total "Awesomes" Cast</p>
+<p class="text-4xl font-bold">2.4 Billion</p>
+</div>
+<div>
+<p class="font-label-md opacity-80 uppercase tracking-tighter">Tracks Played</p>
+<p class="text-4xl font-bold">Infinite</p>
+</div>
+</div>
+</div>
+<div class="mt-xl pt-lg border-t border-on-primary-container/20">
+<p class="font-body-md italic">"A collective consciousness of sound."</p>
+</div>
+</div>
+<!-- Avatar Archival Selector -->
+<div class="md:col-span-12 glass-card rounded-lg p-xl">
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-xs">Avatar Reliquary</h2>
+<p class="font-body-md text-on-surface-variant">Select a persona to relive the DJ booth experience.</p>
+</div>
+<button class="bg-surface-variant text-primary px-lg py-sm rounded-full font-label-md hover:bg-outline-variant transition-colors">
+                        Unlock All Icons
+                    </button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-lg">
+<!-- Avatar Item 1 -->
+<div class="flex flex-col items-center gap-sm cursor-pointer group">
+<div class="w-20 h-20 bg-surface-container-high rounded-full flex items-center justify-center avatar-hover shadow-sm border border-outline-variant group-hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-4xl text-outline group-hover:text-on-primary-container" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">The Bear</span>
+</div>
+<!-- Avatar Item 2 -->
+<div class="flex flex-col items-center gap-sm cursor-pointer group">
+<div class="w-20 h-20 bg-surface-container-high rounded-full flex items-center justify-center avatar-hover shadow-sm border border-outline-variant group-hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-4xl text-outline group-hover:text-on-primary-container" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Cosmonaut</span>
+</div>
+<!-- Avatar Item 3 -->
+<div class="flex flex-col items-center gap-sm cursor-pointer group">
+<div class="w-20 h-20 bg-surface-container-high rounded-full flex items-center justify-center avatar-hover shadow-sm border border-outline-variant group-hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-4xl text-outline group-hover:text-on-primary-container" style="font-variation-settings: 'FILL' 1;">skull</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">The Reaper</span>
+</div>
+<!-- Avatar Item 4 -->
+<div class="flex flex-col items-center gap-sm cursor-pointer group">
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center avatar-hover shadow-md border border-primary group-hover:scale-110 transition-all ring-4 ring-primary-container ring-offset-2">
+<span class="material-symbols-outlined text-4xl text-on-primary-container" style="font-variation-settings: 'FILL' 1;">headphones</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-bold">Super DJ</span>
+</div>
+<!-- Avatar Item 5 -->
+<div class="flex flex-col items-center gap-sm cursor-pointer group">
+<div class="w-20 h-20 bg-surface-container-high rounded-full flex items-center justify-center avatar-hover shadow-sm border border-outline-variant group-hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-4xl text-outline group-hover:text-on-primary-container" style="font-variation-settings: 'FILL' 1;">person_apron</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">The Chef</span>
+</div>
+<!-- Avatar Item 6 -->
+<div class="flex flex-col items-center gap-sm cursor-pointer group">
+<div class="w-20 h-20 bg-surface-container-high rounded-full flex items-center justify-center avatar-hover shadow-sm border border-outline-variant group-hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-4xl text-outline group-hover:text-on-primary-container" style="font-variation-settings: 'FILL' 1;">host</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Glitcher</span>
+</div>
+<!-- Avatar Item 7 -->
+<div class="flex flex-col items-center gap-sm cursor-pointer group">
+<div class="w-20 h-20 bg-surface-container-high rounded-full flex items-center justify-center avatar-hover shadow-sm border border-outline-variant group-hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-4xl text-outline group-hover:text-on-primary-container" style="font-variation-settings: 'FILL' 1;">robot_2</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Synth-Bot</span>
+</div>
+<!-- Avatar Item 8 -->
+<div class="flex flex-col items-center gap-sm cursor-pointer group">
+<div class="w-20 h-20 bg-surface-container-high rounded-full flex items-center justify-center avatar-hover shadow-sm border border-outline-variant group-hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-4xl text-outline group-hover:text-on-primary-container" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Founder</span>
+</div>
+</div>
+</div>
+<!-- Ritual Box: The Collective DJ Experience -->
+<div class="md:col-span-6 bg-surface-container p-xl rounded-lg border border-outline-variant relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md text-secondary mb-md italic">The 5-Step Ritual</h3>
+<ul class="space-y-md font-body-md text-on-surface-variant">
+<li class="flex gap-md items-start">
+<span class="bg-primary-fixed text-on-primary-fixed w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold">1</span>
+<span>Enter a room themed by genre or mood; wait for a DJ spot to open.</span>
+</li>
+<li class="flex gap-md items-start">
+<span class="bg-primary-fixed text-on-primary-fixed w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold">2</span>
+<span>Queue up your most obscure indie-synth track to impress the regulars.</span>
+</li>
+<li class="flex gap-md items-start">
+<span class="bg-primary-fixed text-on-primary-fixed w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold">3</span>
+<span>Watch the 'Awesome' meter climb. Feel the dopamine of the collective bob.</span>
+</li>
+<li class="flex gap-md items-start">
+<span class="bg-primary-fixed text-on-primary-fixed w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold">4</span>
+<span>Chat with strangers about B-sides and deep cuts in the side-scrolling feed.</span>
+</li>
+<li class="flex gap-md items-start">
+<span class="bg-primary-fixed text-on-primary-fixed w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold">5</span>
+<span>Log off at 3 AM with a head full of new sounds and digital camaraderie.</span>
+</li>
+</ul>
+</div>
+<div class="absolute -right-12 -bottom-12 opacity-10 rotate-12">
+<span class="material-symbols-outlined text-[200px]" style="font-variation-settings: 'FILL' 1;">surround_sound</span>
+</div>
+</div>
+<!-- Relic Card -->
+<div class="md:col-span-6 overflow-hidden rounded-lg relative group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A vintage, close-up photograph of a record shop shelf, filled with rows of vinyl sleeves featuring diverse, artistic covers. The lighting is soft and warm, casting gentle shadows across the colorful paper edges. This image represents the spirit of music curation and discovery, set within a professional and inviting aesthetic that aligns with the Aura Radiant brand through its focus on warmth and historical reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBy3DW4Yk1Q2yQn8l7iHorGiKBQn5afJBC0U5FhGSmsD5koCVdA6jfw-EEjeKztRpFAiRYnjPqjVpn5_Bn6loL3Qx8U7vwaZ_T3rGMfB-4sawrT5f4qO9NswPb1YzsD-HLeNFplL3t1q39JO9z_qawGMB_VARCxWBkz2uQHvTbMSj65jMRS3VEgUqfsGjsN9aSQzXYLmzluysb_yt8S01cpQVHbrJj-TEJc4WqHJHus7xZKwBJ-uk4TfuEWmrirbloG7GT94i4Rd8rh"/>
+<div class="absolute inset-0 bg-primary/40 flex flex-col items-center justify-center p-xl text-center backdrop-blur-[2px]">
+<span class="material-symbols-outlined text-surface text-6xl mb-md animate-float">settings_input_component</span>
+<h3 class="font-headline-md text-headline-md text-surface mb-sm">The Tech Behind The Bob</h3>
+<p class="font-body-md text-surface max-w-sm">Built on real-time sockets and a love for Flash, Turntable was a technical marvel of its time.</p>
+</div>
+</div>
+</div>
+<!-- Memorial Wall / Comments -->
+<section class="mt-xl">
+<h2 class="font-headline-md text-headline-md text-primary mb-lg text-center underline decoration-primary-container decoration-4 underline-offset-8">Visions from the Void</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="bg-white p-lg rounded-lg shadow-sm border border-outline-variant/30 italic font-body-md text-on-surface-variant">
+                    "I met my best friend in the 'Liquid Drum & Bass' room. We haven't spoken in 10 years, but I still have the playlist we built together."
+                    <p class="mt-md font-label-md text-primary not-italic">— User: BassHunter99</p>
+</div>
+<div class="bg-white p-lg rounded-lg shadow-sm border border-outline-variant/30 italic font-body-md text-on-surface-variant">
+                    "Nothing topped the feeling of getting 50 people to bob their heads at the same time. Peak internet social achievement."
+                    <p class="mt-md font-label-md text-primary not-italic">— User: VinylVibe</p>
+</div>
+<div class="bg-white p-lg rounded-lg shadow-sm border border-outline-variant/30 italic font-body-md text-on-surface-variant">
+                    "The night the room went silent was the night the internet got a little bit lonelier. Rest in beats, Turntable."
+                    <p class="mt-md font-label-md text-primary not-italic">— User: NightOwl_DJ</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="bg-surface-dim w-full py-xl px-lg mt-auto flex flex-col md:flex-row justify-between items-center border-t border-outline-variant">
+<div class="font-label-md text-label-md uppercase tracking-widest text-outline mb-md md:mb-0">Internet Graveyard</div>
+<div class="text-on-surface-variant font-body-md text-center md:text-left mb-md md:mb-0">
+            © 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.
+        </div>
+<div class="flex gap-lg">
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Terms of Decay</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Relic Licensing</a>
+</div>
+</footer>
+<!-- FAB (Suppressed on details page usually, but kept for thematic 'Spin' action as requested) -->
+<button class="fixed bottom-lg right-lg w-16 h-16 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-3xl group-hover:rotate-180 transition-transform duration-500">sync</span>
+</button>
+<script>
+        // Micro-interaction for the Awesome meter simulation
+        const avatarItems = document.querySelectorAll('.avatar-hover');
+        avatarItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const label = item.nextElementSibling;
+                if(label) label.classList.add('text-primary', 'font-bold');
+            });
+            item.addEventListener('mouseleave', () => {
+                const label = item.nextElementSibling;
+                if(label && !label.classList.contains('font-bold')) {
+                    label.classList.remove('text-primary');
+                }
+            });
+        });
+    </script>
+</body></html>

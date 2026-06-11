@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global Activity | Internet Graveyard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Domine:wght@400;700&family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&family=Bodoni+Moda:wght@100..900&family=Domine:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#e7d7c8",
+                    "outline": "#857460",
+                    "on-secondary-container": "#795420",
+                    "secondary": "#7d5722",
+                    "on-error": "#ffffff",
+                    "primary-container": "#ffa808",
+                    "on-tertiary-fixed-variant": "#004d64",
+                    "on-tertiary-fixed": "#001f2a",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#845400",
+                    "primary-fixed-dim": "#ffb958",
+                    "tertiary-fixed": "#bde9ff",
+                    "surface-variant": "#f0e0d0",
+                    "surface-container-highest": "#f0e0d0",
+                    "on-primary-fixed-variant": "#643f00",
+                    "tertiary": "#006684",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-container": "#005168",
+                    "surface-container-low": "#fff1e5",
+                    "surface": "#fff8f4",
+                    "on-background": "#221a11",
+                    "inverse-surface": "#382f24",
+                    "surface-bright": "#fff8f4",
+                    "on-secondary-fixed-variant": "#62400c",
+                    "on-primary-container": "#694200",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#f5e6d6",
+                    "on-primary-fixed": "#2a1800",
+                    "outline-variant": "#d8c3ac",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#ffddb6",
+                    "primary-fixed": "#ffddb5",
+                    "on-surface": "#221a11",
+                    "inverse-primary": "#ffb958",
+                    "surface-tint": "#845400",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#f0be7f",
+                    "on-surface-variant": "#534433",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#66d3ff",
+                    "on-secondary-fixed": "#2a1800",
+                    "background": "#fff8f4",
+                    "secondary-container": "#ffcb8b",
+                    "surface-container": "#fbebdb",
+                    "tertiary-container": "#0bc9ff",
+                    "inverse-on-surface": "#feeede"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "base": "8px",
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Arimo"],
+                    "label-md": ["Bodoni Moda"],
+                    "headline-md": ["Arimo"],
+                    "body-md": ["Domine"],
+                    "body-lg": ["Domine"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,168,8,0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .glow-pulse {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .7; transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<!-- TopNavBar -->
+<header class="bg-surface-container-low shadow-sm flex justify-between items-center px-lg py-md w-full sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</span>
+</div>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-md text-label-md" href="#">Archive</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md text-label-md" href="#">Timeline</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-md text-label-md" href="#">Rituals</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-md text-label-md" href="#">Terminal</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="p-xs hover:bg-surface-variant rounded-full transition-all">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<button class="p-xs hover:bg-surface-variant rounded-full transition-all">
+<span class="material-symbols-outlined text-primary">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow flex flex-col md:flex-row">
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="hidden md:flex fixed left-0 top-[72px] h-[calc(100vh-72px)] w-64 flex-col p-md bg-surface-container border-r border-outline-variant shadow-md z-40">
+<div class="flex flex-col gap-sm mb-xl">
+<div class="flex items-center gap-md px-md py-sm">
+<img alt="Crypt Keeper Avatar" class="w-10 h-10 rounded-full bg-primary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSEKtZjzkY3d-ATyf_XNJU4bW2CaF8OE639mf0xT_8mXhOGatAvcvyHVFn3j_F2M70f3_k8KpXMDxTOiNU0LxobPY7eAUD9lxY4otNEgYGjlf6Ea0MSL49qAbAwz0JVbl1KnOXcbC3sG7bHtr8IJcAHGJ3fV81DnoH__xZBhGXo3jl3-r9IDsu_wW6cWw-GtFG5ZFnrpx2UtzxxQFKi9SeqCENOzq3NMCbTf4PlLvXmFeq89WMs8V-81ADHK0OCvHDwtVKkwm7_o4u"/>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">System Admin</p>
+<p class="text-xs text-outline italic">Vigil of the Void</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-base">
+<a class="flex items-center gap-md px-md py-base text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-105 duration-150">door_open</span>
+<span class="font-label-md text-label-md">Entrance</span>
+</a>
+<a class="flex items-center gap-md px-md py-base text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-105 duration-150">account_balance</span>
+<span class="font-label-md text-label-md">Archive</span>
+</a>
+<a class="flex items-center gap-md px-md py-base bg-primary-container text-on-primary-container rounded-lg font-bold transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-105 duration-150">history</span>
+<span class="font-label-md text-label-md">Timeline</span>
+</a>
+<a class="flex items-center gap-md px-md py-base text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-105 duration-150">brightness_high</span>
+<span class="font-label-md text-label-md">Rituals</span>
+</a>
+<a class="flex items-center gap-md px-md py-base text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-105 duration-150">terminal</span>
+<span class="font-label-md text-label-md">Terminal</span>
+</a>
+</nav>
+<button class="mt-xl bg-primary text-on-primary py-md px-lg rounded-full font-label-md text-label-md hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">add</span>
+                New Memorial
+            </button>
+<div class="mt-auto flex flex-col gap-base border-t border-outline-variant pt-md">
+<a class="flex items-center gap-md px-md py-base text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-base text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Canvas Area -->
+<div class="md:ml-64 w-full p-gutter md:p-xl flex flex-col gap-xl">
+<!-- Header Section -->
+<section class="flex flex-col gap-xs">
+<h1 class="font-headline-lg text-headline-lg text-primary">Global Activity Map</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Visualizing the real-time reclamation of lost digital artifacts. Our salvage teams are currently active across five continents, extracting fragments from decaying servers.</p>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Main Map Placeholder (3D-Style) -->
+<div class="lg:col-span-8 bg-surface-container-high rounded-lg shadow-md p-md relative min-h-[500px] overflow-hidden group">
+<div class="absolute inset-0 z-0">
+<!-- Simulated 3D Map Image -->
+<img alt="Global Salvage Map" class="w-full h-full object-cover opacity-80 mix-blend-multiply transition-transform duration-[10s] group-hover:scale-110" data-alt="A stylized, high-angle 3D visualization of a world map in a soft, light-mode corporate aesthetic. The continents are rendered in warm neutral tones like sand and soft amber, floating over a slightly darker ambient beige ocean. Glistening data nodes and glowing golden pulses emerge from major cities like San Francisco, London, and Tokyo, representing active salvage operations. The lighting is diffused and warm, evoking the Aura Radiant brand's welcoming and energetic personality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpqr_fmyt9NQixFXIXf0OsnxbHesq234rbNG_p4XuYpDmOpGKadk1LFllxqXZ7qiD3TixyUcVSJHuG96VuooxMue5vtbj0Swej2duVsPRopn8Qz4bN5NArusoLTZShF2BREENb-UBaIVX5cYB8Z_siE_w6fHSdKHcCjC8ibo3jtIj4aRoGQNqYvWpRZ_AkqeBaEWH6aNSS9Xn260opjU6OuAtJMZgyiNhuINAXDHTH04zKQ1x61fpf1qf7-vrGjY9G2cJoo99MwdjE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-high/80 to-transparent"></div>
+</div>
+<!-- HUD Overlays -->
+<div class="relative z-10 h-full flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant p-md rounded-lg flex items-center gap-md">
+<div class="w-3 h-3 bg-primary rounded-full animate-ping"></div>
+<span class="font-label-md text-label-md font-bold uppercase tracking-widest text-on-surface">Live Network Uplink</span>
+</div>
+<div class="flex gap-sm">
+<button class="w-10 h-10 bg-surface-container-lowest/90 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary">layers</span>
+</button>
+<button class="w-10 h-10 bg-surface-container-lowest/90 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary">zoom_in</span>
+</button>
+</div>
+</div>
+<!-- Data Pulse Tooltips -->
+<div class="absolute top-1/4 left-1/3 bg-primary-container text-on-primary-container px-md py-xs rounded-full font-label-md text-label-md flex items-center gap-sm shadow-lg glow-pulse cursor-pointer">
+<span class="material-symbols-outlined text-sm">relax</span>
+                            Salvaging: Geocities Cluster #912
+                        </div>
+<div class="absolute bottom-1/3 right-1/4 bg-tertiary-container text-on-tertiary-container px-md py-xs rounded-full font-label-md text-label-md flex items-center gap-sm shadow-lg glow-pulse cursor-pointer">
+<span class="material-symbols-outlined text-sm">bolt</span>
+                            High Velocity Extraction: Seoul
+                        </div>
+<div class="bg-surface-container-lowest/60 backdrop-blur-sm border border-outline-variant p-md rounded-lg self-end max-w-xs mb-md">
+<div class="flex justify-between mb-sm">
+<span class="text-xs font-bold uppercase text-outline">Extraction Rate</span>
+<span class="text-xs font-bold text-primary">1.2 TB/s</span>
+</div>
+<div class="h-1 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Feed of Real-time Salvage Operations -->
+<div class="lg:col-span-4 flex flex-col gap-lg">
+<div class="bg-surface-container rounded-lg shadow-md flex flex-col h-full max-h-[500px]">
+<div class="p-lg border-b border-outline-variant flex items-center justify-between bg-surface-container-high rounded-t-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface">Real-time Feed</h2>
+<span class="font-label-md text-label-md text-outline">v2.4.0-aura</span>
+</div>
+<div class="overflow-y-auto p-md flex flex-col gap-md custom-scrollbar">
+<!-- Operation Card 1 -->
+<div class="bg-surface-container-lowest p-md rounded-lg border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-sm">cloud_download</span>
+</div>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Op: Golden Sunset</p>
+<p class="text-xs text-outline">California, USA</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-primary bg-primary-container/20 px-sm py-xs rounded uppercase">Active</span>
+</div>
+<p class="text-sm text-on-surface-variant italic mb-md">Recovering legacy forum database shards from abandoned Silicon Valley basement servers.</p>
+<div class="flex items-center justify-between text-xs">
+<span class="text-outline">Success Rate: 98.2%</span>
+<span class="text-primary font-bold">In Progress</span>
+</div>
+</div>
+<!-- Operation Card 2 -->
+<div class="bg-surface-container-lowest p-md rounded-lg border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container text-sm">biotech</span>
+</div>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Op: Arctic Archive</p>
+<p class="text-xs text-outline">Svalbard, Norway</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-tertiary bg-tertiary-container/20 px-sm py-xs rounded uppercase">Stable</span>
+</div>
+<p class="text-sm text-on-surface-variant italic mb-md">Stabilizing cryo-preserved storage arrays containing social media relics from 2005.</p>
+<div class="flex items-center justify-between text-xs">
+<span class="text-outline">Data Vol: 12.4 PB</span>
+<span class="text-tertiary font-bold">Synchronizing</span>
+</div>
+</div>
+<!-- Operation Card 3 -->
+<div class="bg-surface-container-lowest p-md rounded-lg border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-sm">history_edu</span>
+</div>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Op: Neo-Tokyo Drift</p>
+<p class="text-xs text-outline">Tokyo, Japan</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-error bg-error-container/20 px-sm py-xs rounded uppercase">Urgent</span>
+</div>
+<p class="text-sm text-on-surface-variant italic mb-md">Rapid extraction of ephemeral blog content before regional server shutdown.</p>
+<div class="flex items-center justify-between text-xs">
+<span class="text-outline">ETA: 42 Minutes</span>
+<span class="text-error font-bold">Reclaiming</span>
+</div>
+</div>
+</div>
+<button class="m-md py-sm border-2 border-dashed border-outline-variant rounded-lg text-outline hover:text-primary hover:border-primary transition-all text-sm font-bold flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">expand_more</span>
+                            View All Operations
+                        </button>
+</div>
+<!-- Statistics Card -->
+<div class="bg-primary-container text-on-primary-container p-lg rounded-lg shadow-md relative overflow-hidden">
+<div class="absolute -right-8 -bottom-8 opacity-10">
+<span class="material-symbols-outlined text-[120px]">analytics</span>
+</div>
+<h3 class="font-label-md text-label-md font-bold mb-md uppercase tracking-widest">Total Reclamation</h3>
+<div class="flex items-baseline gap-sm mb-base">
+<span class="text-4xl font-bold font-headline-md">1.42</span>
+<span class="text-xl font-headline-md">Yottabytes</span>
+</div>
+<p class="text-sm opacity-90">Data successfully mirrored and ritualized in the Permanent Repository.</p>
+</div>
+</div>
+</div>
+<!-- Global Status Bar -->
+<section class="bg-inverse-surface text-inverse-on-surface p-lg rounded-lg flex flex-col md:flex-row justify-between items-center gap-lg">
+<div class="flex flex-col gap-xs">
+<p class="font-label-md text-label-md font-bold text-secondary-fixed">System Integrity: 99.9%</p>
+<p class="text-sm opacity-70">Aura Radiant Distributed Node Network is performing within nominal parameters.</p>
+</div>
+<div class="flex gap-xl">
+<div class="flex flex-col items-center">
+<span class="text-2xl font-bold font-headline-md">8,421</span>
+<span class="text-xs uppercase tracking-tighter opacity-70">Active Nodes</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-2xl font-bold font-headline-md">124</span>
+<span class="text-xs uppercase tracking-tighter opacity-70">Salvage Teams</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-2xl font-bold font-headline-md">14</span>
+<span class="text-xs uppercase tracking-tighter opacity-70">Secure Vaults</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-dim border-t border-outline-variant w-full px-lg py-xl mt-auto flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<span class="font-label-md text-label-md uppercase tracking-widest text-outline">Internet Graveyard</span>
+<p class="font-body-md text-body-md text-outline">© 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.</p>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Terms of Decay</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Privacy Protocol</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Relic Licensing</a>
+</div>
+</footer>
+<script>
+        // Micro-interactions and simulation for real-time feel
+        document.addEventListener('DOMContentLoaded', () => {
+            const feed = document.querySelector('.custom-scrollbar');
+            
+            // Randomly flash nodes on the map (simulated)
+            setInterval(() => {
+                const pulses = document.querySelectorAll('.glow-pulse');
+                pulses.forEach(p => {
+                    p.style.opacity = Math.random() > 0.5 ? '1' : '0.8';
+                });
+            }, 1000);
+
+            // Scroll interactivity
+            feed.addEventListener('scroll', () => {
+                // Potential for scroll-based data loading indicators
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Orkut Memorial | Internet Graveyard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Domine:wght@400;700&family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&family=Bodoni+Moda:wght@100..900&family=Domine:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#e7d7c8",
+                    "outline": "#857460",
+                    "on-secondary-container": "#795420",
+                    "secondary": "#7d5722",
+                    "on-error": "#ffffff",
+                    "primary-container": "#ffa808",
+                    "on-tertiary-fixed-variant": "#004d64",
+                    "on-tertiary-fixed": "#001f2a",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#845400",
+                    "primary-fixed-dim": "#ffb958",
+                    "tertiary-fixed": "#bde9ff",
+                    "surface-variant": "#f0e0d0",
+                    "surface-container-highest": "#f0e0d0",
+                    "on-primary-fixed-variant": "#643f00",
+                    "tertiary": "#006684",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-container": "#005168",
+                    "surface-container-low": "#fff1e5",
+                    "surface": "#fff8f4",
+                    "on-background": "#221a11",
+                    "inverse-surface": "#382f24",
+                    "surface-bright": "#fff8f4",
+                    "on-secondary-fixed-variant": "#62400c",
+                    "on-primary-container": "#694200",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#f5e6d6",
+                    "on-primary-fixed": "#2a1800",
+                    "outline-variant": "#d8c3ac",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#ffddb6",
+                    "primary-fixed": "#ffddb5",
+                    "on-surface": "#221a11",
+                    "inverse-primary": "#ffb958",
+                    "surface-tint": "#845400",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#f0be7f",
+                    "on-surface-variant": "#534433",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#66d3ff",
+                    "on-secondary-fixed": "#2a1800",
+                    "background": "#fff8f4",
+                    "secondary-container": "#ffcb8b",
+                    "surface-container": "#fbebdb",
+                    "tertiary-container": "#0bc9ff",
+                    "inverse-on-surface": "#feeede"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "base": "8px",
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Arimo"],
+                    "label-md": ["Bodoni Moda"],
+                    "headline-md": ["Arimo"],
+                    "body-md": ["Domine"],
+                    "body-lg": ["Domine"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(255, 248, 244, 0.8), rgba(245, 230, 214, 0.5));
+            backdrop-filter: blur(8px);
+        }
+        .scrap-line {
+            border-left: 2px dashed #outline-variant;
+        }
+        .orkut-pink-accent {
+            color: #ed008c; /* Nostalgic color preserved in specific UI hints */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+<!-- TopNavBar -->
+<header class="bg-surface-container-low shadow-sm flex justify-between items-center px-lg py-md w-full sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</span>
+</div>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terminal</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-primary">search</button>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-md py-xl">
+<!-- Hero Section: The Relic of Connection -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-center mb-xl">
+<div class="space-y-lg">
+<div class="inline-flex items-center gap-sm px-md py-xs bg-secondary-container text-on-secondary-container rounded-full">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Historical Archive: 2004 - 2014</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Orkut: The Social Garden</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                    Long before the feed became an algorithm, Orkut was a mosaic of communities. From the bustling digital streets of São Paulo to the tech hubs of Bangalore, millions found their first home in the cloud here. This is the memorial for the scrapbook generation.
+                </p>
+<div class="flex gap-md">
+<button class="bg-primary text-on-primary px-lg py-md rounded-full font-label-md hover:opacity-90 transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined">auto_stories</span> Leave a Scrap
+                    </button>
+<button class="border border-outline text-primary px-lg py-md rounded-full font-label-md hover:bg-surface-container transition-all">
+                        View Rituals
+                    </button>
+</div>
+</div>
+<div class="relative h-[450px] rounded-lg overflow-hidden shadow-xl">
+<img class="w-full h-full object-cover" data-alt="A cinematic, nostalgic image of a vintage computer monitor glowing in a warm, dimly lit room. The screen displays a blurry interface reminiscent of early 2000s social networking, with soft blue and pink tones. Around the desk are physical mementos like Polaroid photos and scattered wires, creating a cozy, evocative atmosphere that blends corporate modern aesthetics with personal history. The lighting is soft and golden, highlighting a sense of lost digital heritage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7OX5lQU4_ip7lQEk9MYE0kxnJdoKFjYApuo6JmsA5_gvJkT_DcQw6h3tw5_Ob0D5G9V-JiOV9QX34lpj4hlQHNm-da_6dq2cGo64e1UBVnP682eT3V_705qJ6eaCLH0d8Vj0x3JHAUX7nC59aG5Rs4Tc2ElynPRuPcg0GysnY7yNnvvIrDuNuqnE-9yCTSrZ3co9E1GmKRaD2KE2o12pmFZ595D3n-vgQAgM0fXlOM-qWaJWADfSc4YDd3jFFdGvbofB88-7xlDbn"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+<div class="absolute bottom-lg left-lg right-lg p-md bg-surface/90 backdrop-blur-md rounded-lg">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container">public</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface font-bold">Global Presence</p>
+<p class="text-[12px] text-on-surface-variant italic">90% of traffic originated from Brazil & India in the final years.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid: The Scrapbook Fragments -->
+<section class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-gutter mb-xl">
+<div class="md:col-span-2 bg-surface-container-high p-lg rounded-lg shadow-sm border border-outline-variant flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-md">
+<h2 class="font-headline-md text-headline-md text-primary">The Brazil Phenomenon</h2>
+<span class="material-symbols-outlined text-primary">favorite</span>
+</div>
+<p class="font-body-md text-on-surface-variant mb-lg">
+                        Orkut wasn't just a site in Brazil; it was the internet. From "Eu Amo Minha Mãe" (I Love My Mother) communities to organized street gatherings, it defined a decade of Brazilian digital culture.
+                    </p>
+</div>
+<div class="flex -space-x-4">
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-primary-container"></div>
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-secondary-container"></div>
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-tertiary-container"></div>
+<div class="flex items-center px-lg text-xs font-bold text-outline uppercase tracking-tighter">+ 30M Archives</div>
+</div>
+</div>
+<div class="bg-tertiary-container p-lg rounded-lg shadow-sm flex flex-col justify-center text-on-tertiary-container text-center">
+<span class="material-symbols-outlined text-[48px] mb-md">diversity_3</span>
+<h3 class="font-label-md text-lg font-bold mb-xs">Communities</h3>
+<p class="font-body-md opacity-90">Where 50,000,000 users found their niche.</p>
+</div>
+<div class="bg-surface-dim p-lg rounded-lg shadow-sm flex flex-col justify-between">
+<span class="font-label-md text-outline uppercase">India Chapter</span>
+<p class="font-headline-md text-on-surface leading-tight mt-md">A hub for engineering and friendship.</p>
+<button class="mt-lg flex items-center gap-xs font-label-md text-primary">
+                    Explore <span class="material-symbols-outlined">arrow_right_alt</span>
+</button>
+</div>
+<!-- Scrapbook Section -->
+<div class="lg:col-span-4 bg-surface-container-low p-xl rounded-lg border border-outline-variant">
+<div class="flex items-center gap-md mb-xl">
+<span class="material-symbols-outlined text-primary text-[32px]">archive</span>
+<h2 class="font-headline-md text-headline-md">Archive: The Scrapbook</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Scrap 1 -->
+<div class="scrap-line pl-md">
+<p class="font-label-md text-primary mb-xs">Tiago S. • 2008</p>
+<p class="font-body-md italic text-on-surface-variant">"Add as single? Só add com scrap! Saudades das comunidades de futebol..."</p>
+</div>
+<!-- Scrap 2 -->
+<div class="scrap-line pl-md">
+<p class="font-label-md text-primary mb-xs">Ananya R. • 2009</p>
+<p class="font-body-md italic text-on-surface-variant">"Happy Birthday! Check out my profile for the testimonial I wrote for you. Besties forever!"</p>
+</div>
+<!-- Scrap 3 -->
+<div class="scrap-line pl-md">
+<p class="font-label-md text-primary mb-xs">Admin • 2014</p>
+<p class="font-body-md italic text-on-surface-variant">"The lights are going out. Export your data before the graveyard closes its gates."</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials: Faded UI Cards -->
+<section class="mb-xl">
+<h2 class="font-headline-md text-headline-md text-center mb-xl">Echoes of the Past</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Testimonial 1 -->
+<div class="testimonial-card p-xl rounded-lg border border-white/40 shadow-lg transform hover:-translate-y-1 transition-all">
+<div class="flex gap-md items-center mb-md">
+<div class="w-14 h-14 rounded-full bg-surface-variant border-2 border-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a young woman with a soft, warm smile, captured in soft natural lighting. The image has a slight nostalgic film grain effect and warm tones, fitting the Aura Radiant aesthetic of approachability and memory. She is wearing a modern yet simple outfit, looking directly at the camera with a friendly expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtLfRY8ORgcJP82ky2rn6PhykDzBrtWBt-uGEsWwatk2uoMQul-TWMKy8T5zmJR4vCeSVuA6nf4nusFHyC_wogPHoCkXbDEkIgGyHZHbJG4ynYJ3ycU_J37bVK6si37QNGlu79M8vkD9Zv4PknFux0KluvSl05YH_G4zmUFUyydntop5qN3qltwPZ6913rUr0eYwsQ_alWqW1j3ufb2akKZ70xvVDdfggM1TMcPmjuv9vK44a5Og0bsdV8XbIdDkPhvYuvof1_ZIko"/>
+</div>
+<div>
+<h4 class="font-label-md text-lg font-bold">Fernanda L.</h4>
+<p class="text-[12px] text-outline">Rio de Janeiro, BR</p>
+</div>
+<div class="ml-auto flex gap-xs">
+<span class="material-symbols-outlined text-[#ffc107]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[#ffc107]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[#ffc107]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-on-surface leading-relaxed italic">
+                        "I met my husband in an Orkut community for people who loved obscure 80s synth-pop. We spent hours chatting on the scrapbook before we ever met. This site wasn't just a profile; it was our history."
+                    </p>
+</div>
+<!-- Testimonial 2 -->
+<div class="testimonial-card p-xl rounded-lg border border-white/40 shadow-lg transform hover:-translate-y-1 transition-all">
+<div class="flex gap-md items-center mb-md">
+<div class="w-14 h-14 rounded-full bg-surface-variant border-2 border-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a young man with a warm, confident expression. The lighting is bright and airy, reflecting the Radiant brand's optimism. He is posed against a soft, neutral-warm background that complements the UI's color palette. The image has a clean, high-quality look suitable for a digital memorial or profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeLfzPWxPf_izfFh_dP2p6-6UYNf_YsGJAEhZB6eJkEil2rTdNeumeyPcdwRd91V9wmajdu0F1VZG_amipZZXqhhs-4FHjnLL27Ja28qm1KPEbLl47s8x61IDq2KPLSI0zC0e-KDK3HXV-s2eU2FBuTu92xGAB2hvhFM_AYe9gSTWumnZLhSSV6MKLSkLO4vOsiiYOda1ov6Rpvyx07t9mp0l5TXm4r665Ho2BLtmf4k8fc7qClGcHfQboc0OWrOD1aq9UfeVnStFC"/>
+</div>
+<div>
+<h4 class="font-label-md text-lg font-bold">Arjun M.</h4>
+<p class="text-[12px] text-outline">Mumbai, IN</p>
+</div>
+<div class="ml-auto flex gap-xs">
+<span class="material-symbols-outlined text-[#ffc107]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[#ffc107]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-on-surface leading-relaxed italic">
+                        "Engineering college wouldn't have been the same. We shared notes in private communities and declared our 'crushes' through testimonials that we begged friends to approve. It felt safer, more human than anything today."
+                    </p>
+</div>
+</div>
+</section>
+<!-- The "Ritual" Interaction -->
+<section class="bg-inverse-surface text-surface rounded-xl p-xl flex flex-col items-center text-center space-y-md">
+<h3 class="font-headline-md text-headline-md">Light a Virtual Candle</h3>
+<p class="font-body-md max-w-lg opacity-80">Join the vigil for the social networks that shaped our youth. Your presence adds a pixel to the eternal flame.</p>
+<div class="w-24 h-24 relative mt-lg">
+<div class="absolute inset-0 bg-primary-container/30 animate-ping rounded-full"></div>
+<div class="relative z-10 w-24 h-24 bg-primary-container rounded-full flex items-center justify-center shadow-lg cursor-pointer hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-primary-container text-[40px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+</div>
+<p class="font-label-md text-primary-fixed-dim mt-md uppercase tracking-widest">12,402 Candles Lit Today</p>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-dim dark:bg-inverse-surface w-full px-lg py-xl mt-auto flex flex-col md:flex-row justify-between items-center border-t border-outline-variant">
+<div class="mb-md md:mb-0">
+<span class="font-label-md text-label-md uppercase tracking-widest text-outline">INTERNET GRAVEYARD</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs opacity-70">© 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.</p>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Terms of Decay</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Relic Licensing</a>
+</div>
+</footer>
+<script>
+        // Micro-interactions for the "Candle"
+        document.querySelector('.relative.z-10.w-24').addEventListener('click', function() {
+            const currentCount = document.querySelector('.tracking-widest');
+            const count = parseInt(currentCount.innerText.replace(/[^0-9]/g, '')) + 1;
+            currentCount.innerText = `${count.toLocaleString()} CANDLES LIT TODAY`;
+            
+            this.classList.add('scale-125');
+            setTimeout(() => this.classList.remove('scale-125'), 200);
+            
+            // Trigger simple particle effect logic could go here
+        });
+    </script>
+</body></html>

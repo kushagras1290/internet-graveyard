@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Internet Graveyard | Memorial: Early Mobile Web</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&amp;family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&amp;family=Domine:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&amp;family=Bodoni+Moda:wght@100..900&amp;family=Domine:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#e7d7c8",
+                    "outline": "#857460",
+                    "on-secondary-container": "#795420",
+                    "secondary": "#7d5722",
+                    "on-error": "#ffffff",
+                    "primary-container": "#ffa808",
+                    "on-tertiary-fixed-variant": "#004d64",
+                    "on-tertiary-fixed": "#001f2a",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#845400",
+                    "primary-fixed-dim": "#ffb958",
+                    "tertiary-fixed": "#bde9ff",
+                    "surface-variant": "#f0e0d0",
+                    "surface-container-highest": "#f0e0d0",
+                    "on-primary-fixed-variant": "#643f00",
+                    "tertiary": "#006684",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-container": "#005168",
+                    "surface-container-low": "#fff1e5",
+                    "surface": "#fff8f4",
+                    "on-background": "#221a11",
+                    "inverse-surface": "#382f24",
+                    "surface-bright": "#fff8f4",
+                    "on-secondary-fixed-variant": "#62400c",
+                    "on-primary-container": "#694200",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#f5e6d6",
+                    "on-primary-fixed": "#2a1800",
+                    "outline-variant": "#d8c3ac",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#ffddb6",
+                    "primary-fixed": "#ffddb5",
+                    "on-surface": "#221a11",
+                    "inverse-primary": "#ffb958",
+                    "surface-tint": "#845400",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#f0be7f",
+                    "on-surface-variant": "#534433",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#66d3ff",
+                    "on-secondary-fixed": "#2a1800",
+                    "background": "#fff8f4",
+                    "secondary-container": "#ffcb8b",
+                    "surface-container": "#fbebdb",
+                    "tertiary-container": "#0bc9ff",
+                    "inverse-on-surface": "#feeede"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "base": "8px",
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Arimo"],
+                    "label-md": ["Bodoni Moda"],
+                    "headline-md": ["Arimo"],
+                    "body-md": ["Domine"],
+                    "body-lg": ["Domine"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .skeuomorphic-icon {
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.2);
+            background: linear-gradient(180deg, #ffffff 0%, #e0e0e0 100%);
+        }
+        .low-res-text {
+            image-rendering: pixelated;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .glow-warm {
+            filter: drop-shadow(0 0 10px rgba(132, 84, 0, 0.2));
+        }
+        .grainy-overlay {
+            background-image: url("https://www.transparenttextures.com/patterns/p6.png");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container">
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center px-lg py-md w-full sticky top-0 z-50 bg-surface-container-low shadow-sm">
+<div class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terminal</a>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary cursor-pointer">account_circle</span>
+<button class="md:hidden material-symbols-outlined text-on-surface">menu</button>
+</div>
+</nav>
+<main class="relative min-h-screen">
+<div class="absolute inset-0 grainy-overlay"></div>
+<!-- Hero Section -->
+<section class="px-lg py-xl max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row gap-xl items-center">
+<div class="flex-1 space-y-md">
+<div class="inline-block px-md py-xs bg-tertiary-container rounded-full text-on-tertiary-container font-label-md text-label-md">
+                        Memorial ID: #WAP-2004
+                    </div>
+<h1 class="font-headline-lg text-headline-lg text-on-background">The Era of Pocket Pixels</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        A digital ossuary for the WAP protocol, J2ME applications, and the chunky skeuomorphism of early smartphones. Before the retina display, there was the shimmer of 128x128 pixel screens.
+                    </p>
+<div class="pt-md">
+<button class="bg-primary text-on-primary px-lg py-md rounded-full font-label-md text-label-md hover:shadow-lg transition-all active:scale-95 flex items-center gap-base">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                            Initiate Download (24kb)
+                        </button>
+</div>
+</div>
+<div class="flex-1 relative">
+<div class="bg-surface-container-high rounded-lg p-lg shadow-md border border-outline-variant relative overflow-hidden">
+<div class="flex gap-base mb-lg justify-center flex-wrap">
+<!-- Skeuomorphic Icons -->
+<div class="w-16 h-16 rounded-xl skeuomorphic-icon flex items-center justify-center p-base border border-white/50">
+<div class="w-full h-full rounded-lg bg-sky-400 flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-white text-[32px]">mail</span>
+</div>
+</div>
+<div class="w-16 h-16 rounded-xl skeuomorphic-icon flex items-center justify-center p-base border border-white/50">
+<div class="w-full h-full rounded-lg bg-green-500 flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-white text-[32px]">call</span>
+</div>
+</div>
+<div class="w-16 h-16 rounded-xl skeuomorphic-icon flex items-center justify-center p-base border border-white/50">
+<div class="w-full h-full rounded-lg bg-amber-500 flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-white text-[32px]">photo_camera</span>
+</div>
+</div>
+<div class="w-16 h-16 rounded-xl skeuomorphic-icon flex items-center justify-center p-base border border-white/50">
+<div class="w-full h-full rounded-lg bg-red-400 flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-white text-[32px]">music_note</span>
+</div>
+</div>
+</div>
+<div class="bg-[#c8d6e5] rounded-md h-64 p-md flex flex-col gap-base border-4 border-outline shadow-inner">
+<div class="bg-white/80 p-xs flex justify-between items-center text-[10px] uppercase font-bold tracking-tighter">
+<span>3G</span>
+<span>12:00 PM</span>
+<span class="material-symbols-outlined text-[12px]">battery_charging_full</span>
+</div>
+<div class="flex-1 bg-white p-base overflow-hidden border border-outline-variant">
+<p class="low-res-text text-[12px] leading-tight text-on-surface">
+                                    WAP Home<br/>
+                                    ----------<br/>
+                                    1. News &amp; Weather<br/>
+                                    2. Ringtones (Polyphonic)<br/>
+                                    3. Games<br/>
+                                    4. My Bookmarks<br/>
+<br/>
+                                    [Select]   [Back]
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid for Relics -->
+<section class="px-lg py-xl max-w-7xl mx-auto">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-lg">Artifacts of the First Mobile Web</h2>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Bento Item 1: J2ME Gaming -->
+<div class="md:col-span-8 bg-surface-container rounded-lg p-lg flex flex-col md:flex-row gap-lg group transition-all hover:bg-surface-container-high border border-transparent hover:border-outline-variant">
+<div class="w-full md:w-1/2 aspect-video bg-inverse-surface rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover opacity-80" data-alt="A macro shot of a classic handheld mobile device from the early 2000s, featuring a backlit liquid crystal display with visible pixels and a tactile keypad. The lighting is warm and nostalgic, using a soft amber and sky blue glow that aligns with the Aura Radiant design system. The background is slightly blurred, focusing on the textures of the vintage electronic plastic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByvHITpX8gIFlmpn621Re9MJ0cSVqP_-43uM8blU7aB8PNS49MJGQJUorOEy67R1unmA9vCmzS7RNRUY5yAGkFTCYDFZcEmSzkiKcL5Bwm113xozFHNOP1JtfC2-_LWODithUb1HjI69RWPxQhyIz83AlIemLCxGbAW0Jrnu6XUoSmaivhA7Df6UU9yNtAw2bKjHPkXhUdA_FgUAcx95PnooKIvziMuUlrrTtABJaRMogaGiMExQTQUyHBC7H2RH46fONXMNOh5F9c"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-6xl opacity-50">videogame_asset</span>
+</div>
+</div>
+<div class="w-full md:w-1/2 flex flex-col justify-center">
+<h3 class="font-headline-md text-headline-md text-primary mb-sm">The J2ME Renaissance</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">The "Write Once, Run Anywhere" promise that powered millions of pixelated adventures on Nokia and Sony Ericsson handsets.</p>
+<a class="mt-md text-primary font-label-md text-label-md flex items-center gap-xs" href="#">
+                            Explore Catalog <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Bento Item 2: Polyphonic Ringtones -->
+<div class="md:col-span-4 bg-surface-container-high rounded-lg p-lg border border-outline-variant flex flex-col items-center text-center">
+<div class="w-20 h-20 bg-secondary-container rounded-full flex items-center justify-center mb-md glow-warm">
+<span class="material-symbols-outlined text-on-secondary-container text-4xl">music_video</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-secondary">The Ringtone Gold Rush</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-sm">A time when MIDI-fied versions of pop hits were the ultimate status symbol of the digital age.</p>
+</div>
+<!-- Bento Item 3: SMS Culture -->
+<div class="md:col-span-4 bg-tertiary-container/10 rounded-lg p-lg flex flex-col">
+<div class="flex items-center gap-sm mb-md">
+<div class="w-10 h-10 bg-tertiary text-on-tertiary rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">sms</span>
+</div>
+<span class="font-label-md text-label-md text-tertiary">Protocol Legacy</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">T9 Prophecy</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">How predictive text changed human language before touchscreens made it obsolete.</p>
+</div>
+<!-- Bento Item 4: WebGL Shader Display -->
+<div class="md:col-span-8 h-64 rounded-lg overflow-hidden relative">
+
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-lg">
+<h3 class="font-headline-md text-headline-md text-white">The Ghost in the Machine</h3>
+<p class="font-body-md text-body-md text-white/80">Visualizing the flow of data packets over 2.5G GPRS networks.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="bg-surface-dim/30 py-xl mt-xl">
+<div class="max-w-7xl mx-auto px-lg grid grid-cols-2 md:grid-cols-4 gap-lg">
+<div class="text-center">
+<div class="font-headline-lg text-headline-lg text-primary">128px</div>
+<div class="font-label-md text-label-md text-outline">Standard Width</div>
+</div>
+<div class="text-center">
+<div class="font-headline-lg text-headline-lg text-primary">16kb</div>
+<div class="font-label-md text-label-md text-outline">Average Memory</div>
+</div>
+<div class="text-center">
+<div class="font-headline-lg text-headline-lg text-primary">9.6kbps</div>
+<div class="font-label-md text-label-md text-outline">Modem Speed</div>
+</div>
+<div class="text-center">
+<div class="font-headline-lg text-headline-lg text-primary">∞</div>
+<div class="font-label-md text-label-md text-outline">Nostalgia</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="px-lg py-xl max-w-5xl mx-auto text-center space-y-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-background">Contribute a Relic</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Do you have screenshots of lost WAP sites or old Java apps? Add them to the permanent archive of the Internet Graveyard.</p>
+<div class="flex justify-center gap-md">
+<button class="bg-primary text-on-primary px-lg py-md rounded-full font-label-md text-label-md shadow-md hover:scale-105 transition-transform">
+                    Upload Archive
+                </button>
+<button class="border border-outline text-outline px-lg py-md rounded-full font-label-md text-label-md hover:bg-surface-variant transition-colors">
+                    Join Ritual
+                </button>
+</div>
+</section>
+</main>
+<!-- SideNavBar (Mobile / Floating Drawer Logic) -->
+<aside class="fixed left-[-260px] top-0 h-full w-64 bg-surface-container shadow-md transition-all duration-300 z-[100] flex flex-col p-md border-r border-outline-variant" id="sideNav">
+<div class="text-primary font-headline-md mb-xl">Admin Panel</div>
+<div class="flex-1 space-y-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">door_open</span>
+<span class="font-label-md text-label-md">Entrance</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg bg-primary-container text-on-primary-container font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<span class="font-label-md text-label-md">Archive</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">Timeline</span>
+</a>
+</div>
+<div class="mt-auto space-y-xs border-t border-outline-variant pt-md">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Footer -->
+<footer class="w-full px-lg py-xl mt-auto flex flex-col md:flex-row justify-between items-center bg-surface-dim border-t border-outline-variant gap-lg">
+<div class="font-label-md text-label-md uppercase tracking-widest text-outline">
+            Internet Graveyard / 2024
+        </div>
+<div class="flex gap-lg">
+<a class="text-outline hover:text-primary-container transition-colors font-label-md text-label-md" href="#">Terms of Decay</a>
+<a class="text-outline hover:text-primary-container transition-colors font-label-md text-label-md" href="#">Privacy Protocol</a>
+<a class="text-outline hover:text-primary-container transition-colors font-label-md text-label-md" href="#">Relic Licensing</a>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant italic">
+            © 2024 - Data Never Dies.
+        </div>
+</footer>
+<!-- Interactive Layer: Simple Scroll Effect -->
+<script>
+        // Simple micro-interaction for side nav toggle on mobile (simulated)
+        const menuBtn = document.querySelector('.md\\:hidden.material-symbols-outlined');
+        const sideNav = document.getElementById('sideNav');
+        let isOpen = false;
+
+        if(menuBtn) {
+            menuBtn.addEventListener('click', () => {
+                isOpen = !isOpen;
+                sideNav.style.left = isOpen ? '0' : '-260px';
+            });
+        }
+
+        // Close sidebar if clicking outside
+        document.addEventListener('click', (e) => {
+            if (isOpen && !sideNav.contains(e.target) && e.target !== menuBtn) {
+                isOpen = false;
+                sideNav.style.left = '-260px';
+            }
+        });
+
+        // Hover effect for skeuomorphic icons
+        const icons = document.querySelectorAll('.skeuomorphic-icon');
+        icons.forEach(icon => {
+            icon.addEventListener('mouseenter', () => {
+                icon.style.transform = 'translateY(-4px) scale(1.05)';
+                icon.style.transition = 'all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            });
+            icon.addEventListener('mouseleave', () => {
+                icon.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body></html>

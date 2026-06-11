@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Internet Graveyard | Defunct API Archive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&amp;family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&amp;family=Domine:wght@400;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&amp;family=Bodoni+Moda:wght@100..900&amp;family=Domine:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 248, 244, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(133, 116, 96, 0.1);
+        }
+        .code-glow {
+            text-shadow: 0 0 8px rgba(132, 84, 0, 0.3);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff8f4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d8c3ac;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #857460;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#e7d7c8",
+                        "outline": "#857460",
+                        "on-secondary-container": "#795420",
+                        "secondary": "#7d5722",
+                        "on-error": "#ffffff",
+                        "primary-container": "#ffa808",
+                        "on-tertiary-fixed-variant": "#004d64",
+                        "on-tertiary-fixed": "#001f2a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#845400",
+                        "primary-fixed-dim": "#ffb958",
+                        "tertiary-fixed": "#bde9ff",
+                        "surface-variant": "#f0e0d0",
+                        "surface-container-highest": "#f0e0d0",
+                        "on-primary-fixed-variant": "#643f00",
+                        "tertiary": "#006684",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#005168",
+                        "surface-container-low": "#fff1e5",
+                        "surface": "#fff8f4",
+                        "on-background": "#221a11",
+                        "inverse-surface": "#382f24",
+                        "surface-bright": "#fff8f4",
+                        "on-secondary-fixed-variant": "#62400c",
+                        "on-primary-container": "#694200",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#f5e6d6",
+                        "on-primary-fixed": "#2a1800",
+                        "outline-variant": "#d8c3ac",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#ffddb6",
+                        "primary-fixed": "#ffddb5",
+                        "on-surface": "#221a11",
+                        "inverse-primary": "#ffb958",
+                        "surface-tint": "#845400",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#f0be7f",
+                        "on-surface-variant": "#534433",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#66d3ff",
+                        "on-secondary-fixed": "#2a1800",
+                        "background": "#fff8f4",
+                        "secondary-container": "#ffcb8b",
+                        "surface-container": "#fbebdb",
+                        "tertiary-container": "#0bc9ff",
+                        "inverse-on-surface": "#feeede"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "8px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Arimo"],
+                        "label-md": ["Bodoni Moda"],
+                        "headline-md": ["Arimo"],
+                        "body-md": ["Domine"],
+                        "body-lg": ["Domine"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="bg-surface-container-low shadow-sm flex justify-between items-center px-lg py-md w-full sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-3xl">terminal</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</h1>
+</div>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1 hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terminal</a>
+</nav>
+<div class="flex items-center gap-md">
+<div class="relative hidden lg:block">
+<input class="bg-surface-container-high border-none rounded-full px-lg py-xs text-body-md w-64 focus:ring-2 focus:ring-primary" placeholder="Search the void..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all active:scale-95">account_circle</button>
+</div>
+</header>
+<div class="flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-18 h-[calc(100vh-64px)] hidden xl:flex flex-col p-md bg-surface-container border-r border-outline-variant w-64 shadow-md">
+<div class="flex flex-col gap-base mb-xl p-md rounded-lg bg-surface-container-high border border-outline-variant/30">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">door_open</span>
+</div>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">System Admin</p>
+<p class="text-[10px] uppercase tracking-tighter text-outline">Vigil of the Void</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-xs flex-grow">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">door_open</span> Entrance
+                </a>
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container rounded-lg font-bold transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span> Archive
+                </a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">history</span> Timeline
+                </a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">brightness_high</span> Rituals
+                </a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">terminal</span> Terminal
+                </a>
+</nav>
+<button class="mt-xl mb-md bg-primary text-on-primary py-md rounded-full font-label-md text-label-md flex items-center justify-center gap-md hover:opacity-90 transition-all shadow-lg">
+<span class="material-symbols-outlined">add_circle</span> New Memorial
+            </button>
+<div class="mt-auto border-t border-outline-variant pt-md flex flex-col gap-xs">
+<a class="flex items-center gap-md p-sm text-outline hover:bg-surface-variant rounded-lg transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+                </a>
+<a class="flex items-center gap-md p-sm text-outline hover:bg-surface-variant rounded-lg transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">help_outline</span> Support
+                </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 xl:ml-64 p-lg md:p-xl">
+<!-- Hero Section -->
+<section class="relative overflow-hidden rounded-xl bg-surface-container-high p-xl md:p-32 flex flex-col items-center text-center mb-xl">
+
+<div class="relative z-10 max-w-2xl">
+<span class="inline-block px-md py-xs bg-tertiary-container text-on-tertiary-container rounded-full text-label-md font-label-md mb-md">PROTOCOL: DEFUNCT_API</span>
+<h2 class="font-headline-lg text-headline-lg mb-md text-on-surface">The Digital Reliquary</h2>
+<p class="text-body-lg text-on-surface-variant">Exploring the fossilized remainders of the web's most ambitious endpoints. A structured archive of APIs that shaped the developer landscape before fading into the binary void.</p>
+</div>
+</section>
+<!-- Bento Grid of Defunct APIs -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Google Wave -->
+<div class="md:col-span-8 bg-surface-container p-lg rounded-lg shadow-md border border-outline-variant hover:shadow-lg transition-shadow">
+<div class="flex justify-between items-start mb-lg">
+<div class="flex items-center gap-md">
+<div class="p-md rounded-lg bg-surface-variant">
+<span class="material-symbols-outlined text-primary text-3xl">waves</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md">Google Wave Federation Protocol</h3>
+<p class="text-label-md font-label-md text-outline">Active: 2009 — 2012</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">history_edu</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-lg mb-lg">
+<div class="space-y-md">
+<h4 class="font-label-md text-label-md font-bold text-primary uppercase">Fragmented Documentation</h4>
+<p class="text-body-md text-on-surface-variant">Wave was designed as a hybrid of email, IM, and wiki. The API focused on "Robots" (automated participants) and "Gadgets" (interactive UI elements).</p>
+<div class="bg-surface-container-lowest p-md rounded-lg border border-outline-variant font-mono text-sm overflow-x-auto">
+<span class="text-outline italic">// Robot capabilities.xml fragment</span><br/>
+<capability name="WAVE_MESSAGE_ADDED"></capability><br/>
+<capability name="DOCUMENT_CHANGED"></capability><br/>
+<filter name=".*"></filter>
+</div>
+</div>
+<div class="relative rounded-lg overflow-hidden h-48 lg:h-full">
+<img class="w-full h-full object-cover" data-alt="A macro photograph of an old circuit board with glowing golden traces and a soft warm atmosphere, reflecting the Aura Radiant theme of grounded technology and warmth. The lighting is soft and diffused, creating a sense of history and archival preservation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwjhPsAWgRd0z5UlxgsT9Bo7CoK9NElJdznUPkTeB4WAbprQHxDSegLRwqo8xWeejzCaNvSun47jOAWDLaiuQsY449Dg_nY4NfUTg9x1RG0qyzENI41OIqOkWC0o9jCFEEW4lV1cVUrgE0WaD6V9fQnjJNCRXQjGFcCGLjPorybm5lnBwudKcZT2k_9a-JGE_txQxGYnav760GjmKXXequ3FJqBF_uju1vsn1GA9zQC8G-8wQYqUcmXjnIIHgghn_bC53w0TW4TO1K"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+</div>
+</div>
+<div class="bg-surface-container-high p-md rounded-lg">
+<h4 class="font-label-md text-label-md font-bold text-on-surface-variant mb-sm">Archived Schema: Blip Object</h4>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<div class="p-base bg-surface-container-lowest rounded border border-outline-variant">
+<p class="text-[10px] text-outline">STRING</p>
+<p class="font-mono text-sm text-primary">blipId</p>
+</div>
+<div class="p-base bg-surface-container-lowest rounded border border-outline-variant">
+<p class="text-[10px] text-outline">ARRAY</p>
+<p class="font-mono text-sm text-primary">childBlips</p>
+</div>
+<div class="p-base bg-surface-container-lowest rounded border border-outline-variant">
+<p class="text-[10px] text-outline">OBJECT</p>
+<p class="font-mono text-sm text-primary">annotations</p>
+</div>
+<div class="p-base bg-surface-container-lowest rounded border border-outline-variant">
+<p class="text-[10px] text-outline">STRING</p>
+<p class="font-mono text-sm text-primary">waveId</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Status Sidebar / Metadata -->
+<div class="md:col-span-4 flex flex-col gap-lg">
+<div class="bg-inverse-surface text-inverse-on-surface p-lg rounded-lg shadow-md flex-1">
+<h3 class="font-headline-md text-headline-md mb-md flex items-center gap-md">
+<span class="material-symbols-outlined">analytics</span> Registry
+                        </h3>
+<div class="space-y-lg">
+<div class="flex justify-between items-center border-b border-outline/30 pb-sm">
+<span class="text-body-md opacity-80">Total Archived</span>
+<span class="font-headline-md text-primary-fixed-dim">1,204</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline/30 pb-sm">
+<span class="text-body-md opacity-80">Fragment Quality</span>
+<span class="font-headline-md text-secondary-fixed">84%</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline/30 pb-sm">
+<span class="text-body-md opacity-80">Last Ritual</span>
+<span class="font-headline-md text-tertiary-fixed-dim">2h ago</span>
+</div>
+</div>
+<div class="mt-lg p-md bg-white/5 rounded-lg border border-white/10 italic text-sm">
+                            "Protocol death is not the end of utility, only the beginning of study."
+                        </div>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-lg border border-outline-variant flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl">vibration</span>
+</div>
+<h4 class="font-headline-md text-headline-md">Pulse Monitor</h4>
+<p class="text-body-md text-outline">Monitoring legacy ping responses for orphan servers.</p>
+<button class="mt-lg w-full py-md border-2 border-primary text-primary rounded-full font-label-md hover:bg-primary hover:text-on-primary transition-all">Start Diagnostics</button>
+</div>
+</div>
+<!-- Yahoo Pipes -->
+<div class="md:col-span-12 bg-surface-container p-lg rounded-lg shadow-md border border-outline-variant overflow-hidden group">
+<div class="flex flex-col lg:flex-row gap-xl">
+<div class="lg:w-1/3">
+<div class="flex items-center gap-md mb-md">
+<div class="p-md rounded-lg bg-surface-variant">
+<span class="material-symbols-outlined text-primary text-3xl">account_tree</span>
+</div>
+<h3 class="font-headline-md text-headline-md">Yahoo! Pipes JSON/RSS</h3>
+</div>
+<p class="text-body-md text-on-surface-variant mb-lg">A powerful composition tool to aggregate, manipulate, and mashup content from around the web. The API allowed remote execution of pipes as JSON feeds.</p>
+<div class="flex flex-wrap gap-sm">
+<span class="px-md py-xs bg-surface-container-high rounded-full text-label-md font-label-md border border-outline-variant">Mashup Engine</span>
+<span class="px-md py-xs bg-surface-container-high rounded-full text-label-md font-label-md border border-outline-variant">Visual Logic</span>
+<span class="px-md py-xs bg-surface-container-high rounded-full text-label-md font-label-md border border-outline-variant">RSS to JSON</span>
+</div>
+</div>
+<div class="lg:w-2/3">
+<div class="bg-surface-dim rounded-lg p-md h-full min-h-[300px] flex flex-col relative overflow-hidden">
+<div class="flex items-center justify-between mb-md">
+<span class="text-label-md font-label-md text-outline">PIPE EXECUTION TRACE #9921</span>
+<div class="flex gap-xs">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary"></div>
+</div>
+</div>
+<div class="font-mono text-sm text-on-surface flex-grow bg-surface-container-lowest p-lg rounded border border-outline-variant overflow-auto max-h-64">
+<pre class="code-glow">{
+  "count": 1,
+  "value": {
+    "title": "Yahoo! Pipes Trace",
+    "link": "http://pipes.yahoo.com/pipes/pipe.info?_id=...",
+    "items": [
+      {
+        "title": "Data Fossil #1",
+        "y:id": "f5e6d6",
+        "y:repeat": "null",
+        "description": "Feed aggregated via regex filter...",
+        "content:encoded": "<div>Legacy Content</div>"
+      }
+    ]
+  }
+}
+</pre>
+</div>
+<div class="mt-md flex gap-md">
+<div class="flex-1 h-2 bg-outline-variant rounded-full overflow-hidden">
+<div class="w-[75%] h-full bg-primary transition-all duration-1000 group-hover:w-full"></div>
+</div>
+<span class="text-[10px] uppercase font-bold text-primary">Data Integrity</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Smaller Cards for other APIs -->
+<div class="md:col-span-4 bg-surface-container p-lg rounded-lg border border-outline-variant">
+<h4 class="font-label-md text-label-md font-bold text-primary mb-sm">Google Health API</h4>
+<p class="text-sm text-on-surface-variant mb-md">Sunsetting the PHR ecosystem. Legacy H9 protocol fragments retrieved.</p>
+<div class="flex justify-between items-center text-xs text-outline">
+<span>EST. 2008</span>
+<span class="px-sm py-xs bg-surface-variant rounded">XML/SOAP</span>
+</div>
+</div>
+<div class="md:col-span-4 bg-surface-container p-lg rounded-lg border border-outline-variant">
+<h4 class="font-label-md text-label-md font-bold text-primary mb-sm">Delicious API</h4>
+<p class="text-sm text-on-surface-variant mb-md">The pioneer of social bookmarking. V1 endpoints for tag retrieval.</p>
+<div class="flex justify-between items-center text-xs text-outline">
+<span>EST. 2003</span>
+<span class="px-sm py-xs bg-surface-variant rounded">REST</span>
+</div>
+</div>
+<div class="md:col-span-4 bg-surface-container p-lg rounded-lg border border-outline-variant">
+<h4 class="font-label-md text-label-md font-bold text-primary mb-sm">Panoramio API</h4>
+<p class="text-sm text-on-surface-variant mb-md">Geolocated imagery endpoints prior to Maps integration.</p>
+<div class="flex justify-between items-center text-xs text-outline">
+<span>EST. 2005</span>
+<span class="px-sm py-xs bg-surface-variant rounded">JSON-P</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-dim border-t border-outline-variant w-full px-lg py-xl mt-auto flex flex-col md:flex-row justify-between items-center gap-lg">
+<div class="flex flex-col gap-sm">
+<span class="font-label-md text-label-md uppercase tracking-widest text-outline">Internet Graveyard</span>
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.</p>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Terms of Decay</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Relic Licensing</a>
+</div>
+</footer>
+<!-- FAB (Suppressed on details/transactional, shown on main archive) -->
+<button class="fixed bottom-lg right-lg w-16 h-16 bg-primary-container text-on-primary-container rounded-full shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<script>
+        // Micro-interactions for code snippets and cards
+        document.querySelectorAll('.bg-surface-container').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

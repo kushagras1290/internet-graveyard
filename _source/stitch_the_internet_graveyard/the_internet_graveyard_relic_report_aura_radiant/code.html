@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Relic Condition Report | Internet Graveyard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&amp;family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&amp;family=Domine:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&amp;family=Bodoni+Moda:wght@100..900&amp;family=Domine:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .relic-grid-pattern {
+            background-image: radial-gradient(circle, var(--tw-colors-outline-variant) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(0.98); }
+        }
+        .animate-scan {
+            position: relative;
+            overflow: hidden;
+        }
+        .animate-scan::after {
+            content: "";
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(255, 168, 8, 0.1), transparent);
+            animation: scan-move 4s linear infinite;
+        }
+        @keyframes scan-move {
+            0% { top: -100%; }
+            100% { top: 100%; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#e7d7c8",
+                      "outline": "#857460",
+                      "on-secondary-container": "#795420",
+                      "secondary": "#7d5722",
+                      "on-error": "#ffffff",
+                      "primary-container": "#ffa808",
+                      "on-tertiary-fixed-variant": "#004d64",
+                      "on-tertiary-fixed": "#001f2a",
+                      "surface-container-lowest": "#ffffff",
+                      "primary": "#845400",
+                      "primary-fixed-dim": "#ffb958",
+                      "tertiary-fixed": "#bde9ff",
+                      "surface-variant": "#f0e0d0",
+                      "surface-container-highest": "#f0e0d0",
+                      "on-primary-fixed-variant": "#643f00",
+                      "tertiary": "#006684",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-container": "#005168",
+                      "surface-container-low": "#fff1e5",
+                      "surface": "#fff8f4",
+                      "on-background": "#221a11",
+                      "inverse-surface": "#382f24",
+                      "surface-bright": "#fff8f4",
+                      "on-secondary-fixed-variant": "#62400c",
+                      "on-primary-container": "#694200",
+                      "error": "#ba1a1a",
+                      "surface-container-high": "#f5e6d6",
+                      "on-primary-fixed": "#2a1800",
+                      "outline-variant": "#d8c3ac",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed": "#ffddb6",
+                      "primary-fixed": "#ffddb5",
+                      "on-surface": "#221a11",
+                      "inverse-primary": "#ffb958",
+                      "surface-tint": "#845400",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#f0be7f",
+                      "on-surface-variant": "#534433",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed-dim": "#66d3ff",
+                      "on-secondary-fixed": "#2a1800",
+                      "background": "#fff8f4",
+                      "secondary-container": "#ffcb8b",
+                      "surface-container": "#fbebdb",
+                      "tertiary-container": "#0bc9ff",
+                      "inverse-on-surface": "#feeede"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "base": "8px",
+                      "sm": "8px",
+                      "gutter": "16px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Arimo"],
+                      "label-md": ["Bodoni Moda"],
+                      "headline-md": ["Arimo"],
+                      "body-md": ["Domine"],
+                      "body-lg": ["Domine"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<nav class="flex justify-between items-center px-lg py-md w-full sticky top-0 z-50 bg-surface-container-low shadow-sm">
+<div class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#">Terminal</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant">search</button>
+<button class="material-symbols-outlined text-primary">account_circle</button>
+</div>
+</nav>
+<main class="flex-grow max-w-7xl mx-auto w-full px-lg py-xl">
+<!-- Header & Integrity Score -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg mb-xl">
+<div class="lg:col-span-2 flex flex-col justify-center">
+<div class="flex items-center gap-sm mb-sm">
+<span class="bg-tertiary-container text-on-tertiary-container px-md py-xs rounded-full font-label-md text-xs">ID: RELIC-8829-Ω</span>
+<span class="bg-secondary-container text-on-secondary-container px-md py-xs rounded-full font-label-md text-xs uppercase">Rare Archive</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-md">Relic: "The Final Geocities Guestbook"</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    A critical preservation task involving a high-entropy data cluster. Bit-decay has reached a threshold where semantic integrity is beginning to splinter. Restoration is urgent.
+                </p>
+</div>
+<!-- Integrity Score Card -->
+<div class="bg-surface-container border border-outline-variant rounded-lg p-lg flex flex-col items-center justify-center text-center shadow-md">
+<span class="font-label-md text-label-md text-outline uppercase mb-md">Integrity Score</span>
+<div class="relative w-32 h-32 flex items-center justify-center mb-md">
+<svg class="absolute inset-0 w-full h-full -rotate-90">
+<circle class="text-surface-variant" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary-container" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364" stroke-dashoffset="120" stroke-width="8"></circle>
+</svg>
+<span class="font-headline-lg text-headline-lg text-primary">67%</span>
+</div>
+<p class="font-label-md text-label-md text-secondary font-bold">WARNING: CRITICAL DECAY</p>
+</div>
+</div>
+<!-- Bento Grid Analysis -->
+<div class="grid grid-cols-1 md:grid-cols-6 gap-md mb-xl">
+<!-- Corrupted Sectors Map (Large Card) -->
+<div class="md:col-span-4 bg-surface-container-high rounded-lg p-lg border border-outline-variant relative overflow-hidden">
+<div class="flex justify-between items-center mb-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined">grid_view</span> Corrupted Sectors Map
+                    </h2>
+<span class="font-label-md text-label-md text-outline">Real-time Visualization</span>
+</div>
+<!-- Sector Grid -->
+<div class="grid grid-cols-8 sm:grid-cols-12 md:grid-cols-16 gap-2 relic-grid-pattern p-md rounded-lg bg-surface min-h-[240px] animate-scan">
+<!-- Iterative Sectors -->
+<script>
+                        for(let i=0; i<120; i++) {
+                            const states = ['bg-primary-container', 'bg-outline-variant', 'bg-outline-variant', 'bg-error', 'bg-outline-variant'];
+                            const state = states[Math.floor(Math.random() * states.length)];
+                            document.write(`<div class="aspect-square rounded-sm ${state} opacity-80 hover:opacity-100 transition-all cursor-crosshair" title="Sector ${i}"></div>`);
+                        }
+                    </script>
+</div>
+<div class="mt-lg flex gap-lg font-label-md text-xs">
+<div class="flex items-center gap-xs"><div class="w-3 h-3 bg-outline-variant rounded-sm"></div> Stable</div>
+<div class="flex items-center gap-xs"><div class="w-3 h-3 bg-primary-container rounded-sm"></div> Degrading</div>
+<div class="flex items-center gap-xs"><div class="w-3 h-3 bg-error rounded-sm"></div> Corrupted</div>
+</div>
+</div>
+<!-- Restoration Priority -->
+<div class="md:col-span-2 bg-inverse-surface text-inverse-on-surface rounded-lg p-lg flex flex-col">
+<h2 class="font-headline-md text-headline-md mb-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim">priority_high</span> Priority
+                </h2>
+<div class="space-y-md flex-grow">
+<div class="flex flex-col gap-xs p-md bg-white/5 rounded-lg border-l-4 border-primary-container">
+<span class="font-label-md text-label-md text-primary-fixed-dim">Tier 1: High</span>
+<p class="font-body-md text-sm">Semantic Logic Gates</p>
+</div>
+<div class="flex flex-col gap-xs p-md bg-white/5 rounded-lg border-l-4 border-outline">
+<span class="font-label-md text-label-md text-outline-variant">Tier 2: Medium</span>
+<p class="font-body-md text-sm">Visual Asset Compression</p>
+</div>
+<div class="flex flex-col gap-xs p-md bg-white/5 rounded-lg border-l-4 border-outline">
+<span class="font-label-md text-label-md text-outline-variant">Tier 3: Low</span>
+<p class="font-body-md text-sm">Metadata Headers</p>
+</div>
+</div>
+<button class="mt-lg w-full bg-primary text-on-primary font-label-md py-md rounded-full hover:bg-on-primary-container transition-all flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">auto_fix_high</span> Start Restoration
+                </button>
+</div>
+<!-- Bit-Decay Visualizer (Animation) -->
+<div class="md:col-span-3 bg-surface-container-highest rounded-lg p-lg border border-outline-variant h-[300px] relative overflow-hidden">
+<div class="absolute inset-0 z-0">
+
+</div>
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md text-primary">Decay Waveform</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Frequency: 0.84 Hz</p>
+</div>
+</div>
+<!-- Relic Preview Card -->
+<div class="md:col-span-3 bg-surface rounded-lg p-lg border border-outline-variant flex gap-lg items-center group">
+<div class="w-32 h-32 flex-shrink-0 overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A macro photograph of an aging computer motherboard with visible dust and warm, cinematic lighting. The golden circuits and copper traces are glowing faintly, creating a sense of ancient digital technology being preserved. The overall aesthetic is warm, nostalgic, and sophisticated with a focus on intricate textures and orange-amber highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzd5aLYUJwHdt2F7CRBDVH_CMcAs4GFDWlsprDnIVe4E0U8TDdULpfn9qkTsqK5WY3fvfGVSDCpv8Ql0u1X_KWwOlIhyw4767Lz-ptc4muO54Frs6CA9jD4b-F8CV9nr3ehWtlfVNYzOKF3DlNWLe-3o6zfEpDNZVubbuUom_81M25STRUOOQNq2mbfWzwurvyMatuySW8uvFhXRCxn9CL03MUOZXMdrGJGy8fAjA3hjG37ZGkLSvBnBSRXsPlTdCwQPJxeCpY8Xet"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Visual Artifacts</h3>
+<p class="font-body-md text-sm text-on-surface-variant mb-md leading-relaxed">
+                        Chroma-bleed detected in sectors 45-90. Expected loss of resolution in primary banner images.
+                    </p>
+<button class="text-primary font-label-md flex items-center gap-xs hover:underline">
+                        View Full Preview <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Recent Logs Section -->
+<section class="bg-surface-container rounded-lg p-lg border border-outline-variant">
+<h2 class="font-headline-md text-headline-md text-primary mb-lg">Assessment Logs</h2>
+<div class="space-y-gutter">
+<div class="flex justify-between items-center py-md border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-error">warning</span>
+<div>
+<p class="font-headline-md text-body-md font-bold">Bit-Flip Detected</p>
+<p class="font-label-md text-xs text-outline">Timestamp: 11:24:08.223</p>
+</div>
+</div>
+<span class="font-label-md text-on-surface-variant">Automated Patch Failed</span>
+</div>
+<div class="flex justify-between items-center py-md border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<div>
+<p class="font-headline-md text-body-md font-bold">Checksum Match</p>
+<p class="font-label-md text-xs text-outline">Timestamp: 10:45:12.001</p>
+</div>
+</div>
+<span class="font-label-md text-on-surface-variant">Header Integrity Verified</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-lg mt-auto flex flex-col md:flex-row justify-between items-center bg-surface-dim py-xl border-t border-outline-variant">
+<div class="font-label-md text-label-md uppercase tracking-widest text-outline mb-md md:mb-0">Internet Graveyard</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-center md:text-left mb-md md:mb-0">
+            © 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.
+        </div>
+<div class="flex gap-lg">
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Terms of Decay</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary transition-colors" href="#">Relic Licensing</a>
+</div>
+</footer>
+<!-- Side Nav (Desktop Floating) - Controlled by layout logic -->
+<aside class="fixed left-0 top-0 h-full hidden lg:flex flex-col p-md bg-surface-container border-r border-outline-variant z-40 w-16 hover:w-64 transition-all group shadow-md">
+<div class="mb-xl flex items-center gap-md overflow-hidden">
+<span class="material-symbols-outlined text-primary text-3xl">terminal</span>
+<span class="font-headline-md text-primary whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">System Admin</span>
+</div>
+<nav class="flex flex-col gap-sm flex-grow">
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">door_open</span>
+<span class="font-label-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Entrance</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Archive</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Timeline</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg bg-primary-container text-on-primary-container font-bold" href="#">
+<span class="material-symbols-outlined">brightness_high</span>
+<span class="font-label-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Rituals</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Terminal</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-sm">
+<a class="flex items-center gap-md p-md text-outline hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Settings</span>
+</a>
+</div>
+</aside>
+<script>
+        // Micro-interaction for sector grid
+        const sectors = document.querySelectorAll('.animate-scan > div');
+        sectors.forEach(sector => {
+            sector.addEventListener('mouseenter', () => {
+                sector.style.transform = 'scale(1.5)';
+                sector.style.zIndex = '50';
+            });
+            sector.addEventListener('mouseleave', () => {
+                sector.style.transform = 'scale(1)';
+                sector.style.zIndex = '1';
+            });
+        });
+    </script>
+</body></html>

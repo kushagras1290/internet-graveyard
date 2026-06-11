@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Internet Graveyard | Memorial for Ping</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Bodoni+Moda:wght@400;500;600;700&family=Domine:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@100..900&family=Bodoni+Moda:wght@100..900&family=Domine:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#e7d7c8",
+                        "outline": "#857460",
+                        "on-secondary-container": "#795420",
+                        "secondary": "#7d5722",
+                        "on-error": "#ffffff",
+                        "primary-container": "#ffa808",
+                        "on-tertiary-fixed-variant": "#004d64",
+                        "on-tertiary-fixed": "#001f2a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#845400",
+                        "primary-fixed-dim": "#ffb958",
+                        "tertiary-fixed": "#bde9ff",
+                        "surface-variant": "#f0e0d0",
+                        "surface-container-highest": "#f0e0d0",
+                        "on-primary-fixed-variant": "#643f00",
+                        "tertiary": "#006684",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#005168",
+                        "surface-container-low": "#fff1e5",
+                        "surface": "#fff8f4",
+                        "on-background": "#221a11",
+                        "inverse-surface": "#382f24",
+                        "surface-bright": "#fff8f4",
+                        "on-secondary-fixed-variant": "#62400c",
+                        "on-primary-container": "#694200",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#f5e6d6",
+                        "on-primary-fixed": "#2a1800",
+                        "outline-variant": "#d8c3ac",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#ffddb6",
+                        "primary-fixed": "#ffddb5",
+                        "on-surface": "#221a11",
+                        "inverse-primary": "#ffb958",
+                        "surface-tint": "#845400",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#f0be7f",
+                        "on-surface-variant": "#534433",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#66d3ff",
+                        "on-secondary-fixed": "#2a1800",
+                        "background": "#fff8f4",
+                        "secondary-container": "#ffcb8b",
+                        "surface-container": "#fbebdb",
+                        "tertiary-container": "#0bc9ff",
+                        "inverse-on-surface": "#feeede"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "8px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Arimo"],
+                        "label-md": ["Bodoni Moda"],
+                        "headline-md": ["Arimo"],
+                        "body-md": ["Domine"],
+                        "body-lg": ["Domine"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .stutter-rotate {
+            animation: stutter 3s infinite linear;
+        }
+
+        @keyframes stutter {
+            0% { transform: rotate(0deg); }
+            15% { transform: rotate(45deg); }
+            17% { transform: rotate(42deg); }
+            30% { transform: rotate(120deg); }
+            32% { transform: rotate(115deg); }
+            50% { transform: rotate(180deg); }
+            52% { transform: rotate(175deg); }
+            70% { transform: rotate(260deg); }
+            72% { transform: rotate(255deg); }
+            90% { transform: rotate(330deg); }
+            92% { transform: rotate(325deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .itunes-fragment {
+            background: linear-gradient(180deg, #f0f0f0 0%, #dcdcdc 100%);
+            border: 1px solid #b5b5b5;
+            box-shadow: inset 0 1px 0 #fff;
+        }
+
+        .glass-morphism {
+            background: rgba(255, 248, 244, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .bento-card {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .bento-card:hover {
+            transform: translateY(-8px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container">
+<!-- Top Navigation -->
+<nav class="bg-surface-container-low shadow-sm flex justify-between items-center px-lg py-md w-full sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">Internet Graveyard</span>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Archive</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Timeline</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#">Rituals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terminal</a>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<input class="bg-surface-container-highest border-none rounded-full px-lg py-xs text-body-md focus:ring-2 focus:ring-primary w-48" placeholder="Search the void..." type="text"/>
+</div>
+<span class="material-symbols-outlined text-primary cursor-pointer">account_circle</span>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-gutter py-xl">
+<!-- Hero Section: The Fragmented Header -->
+<header class="relative mb-xl overflow-hidden rounded-lg bg-surface-container-high p-lg flex flex-col md:flex-row items-center gap-xl">
+<div class="z-10 text-center md:text-left flex-1">
+<h2 class="font-label-md text-label-md uppercase tracking-widest text-primary mb-sm">Social Music Network (2010—2012)</h2>
+<h1 class="font-headline-lg text-headline-lg text-on-background mb-md leading-tight">No One Is Listening</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    A digital tombstone for Apple Ping. Launched with Steve Jobs' fanfare, buried in the iTunes sidebar. A social network where silence was the only trending topic.
+                </p>
+<div class="mt-lg flex flex-wrap gap-md justify-center md:justify-start">
+<button class="bg-primary text-on-primary px-lg py-md rounded-full font-label-md hover:shadow-lg transition-all active:scale-95">Follow Nobody</button>
+<button class="border-2 border-outline text-outline px-lg py-md rounded-full font-label-md hover:bg-surface-variant transition-all">Buy on iTunes</button>
+</div>
+</div>
+<!-- Record Player Animation -->
+<div class="relative w-64 h-64 md:w-80 md:h-80 flex-shrink-0 flex items-center justify-center">
+<div class="absolute inset-0 bg-secondary-container rounded-full opacity-20 blur-3xl animate-pulse"></div>
+<div class="relative w-full h-full p-md">
+<div class="w-full h-full bg-inverse-surface rounded-full flex items-center justify-center shadow-xl border-8 border-outline stutter-rotate">
+<div class="w-2/3 h-2/3 rounded-full border-4 border-outline-variant flex items-center justify-center relative">
+<!-- Grooves -->
+<div class="absolute inset-2 border border-outline-variant opacity-30 rounded-full"></div>
+<div class="absolute inset-6 border border-outline-variant opacity-30 rounded-full"></div>
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center">
+<span class="font-label-md text-[10px] text-on-primary-container text-center font-bold">PING<br/>SIDE A</span>
+</div>
+</div>
+</div>
+<!-- The Needle -->
+<div class="absolute top-4 right-4 w-4 h-32 bg-outline-variant origin-top rotate-[25deg] rounded-full shadow-sm"></div>
+</div>
+</div>
+</header>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg mb-xl">
+<!-- Fragmented iTunes Sidebar -->
+<div class="md:col-span-3 itunes-fragment p-md rounded-lg bento-card border border-outline-variant">
+<div class="flex items-center gap-sm mb-lg border-b border-outline-variant pb-base">
+<span class="material-symbols-outlined text-outline">library_music</span>
+<span class="font-label-md text-on-surface font-bold">LIBRARY</span>
+</div>
+<ul class="space-y-sm">
+<li class="flex items-center gap-sm text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-sm">music_note</span> Music</li>
+<li class="flex items-center gap-sm text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-sm">movie</span> Movies</li>
+<li class="flex items-center gap-sm text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-sm">tv</span> TV Shows</li>
+<li class="flex items-center gap-sm bg-primary-container/20 text-primary px-sm py-xs rounded font-bold"><span class="material-symbols-outlined text-sm">rss_feed</span> Ping</li>
+</ul>
+<div class="mt-xl">
+<div class="flex items-center gap-sm mb-base border-b border-outline-variant pb-xs">
+<span class="material-symbols-outlined text-outline">group</span>
+<span class="font-label-md text-on-surface">STORE</span>
+</div>
+<div class="bg-surface-container-lowest p-sm rounded-md border border-outline-variant/30 text-xs text-outline italic">
+                        "Your friends haven't shared any music yet. Try following Lady Gaga."
+                    </div>
+</div>
+</div>
+<!-- Main Feature: The Void Feed -->
+<div class="md:col-span-6 bg-surface-container p-lg rounded-lg bento-card relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-lg opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[120px]">music_off</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-md">The Activity Feed of Echoes</h3>
+<div class="space-y-lg">
+<div class="glass-morphism p-md rounded-lg border border-white/50 flex gap-md">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container">person</span>
+</div>
+<div>
+<p class="font-body-md"><span class="font-bold">Apple User #9283</span> liked <span class="text-primary italic">"Coldplay - Every Teardrop Is a Waterfall"</span></p>
+<p class="text-xs text-outline mt-xs">12 years ago • 0 Comments • 0 Repings</p>
+</div>
+</div>
+<div class="glass-morphism p-md rounded-lg border border-white/50 flex gap-md opacity-60">
+<div class="w-12 h-12 rounded-full bg-outline-variant flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+<div>
+<p class="font-body-md"><span class="font-bold">System Admin</span> posted a status update.</p>
+<p class="text-xs text-outline mt-xs">"Is anybody there?"</p>
+<p class="text-xs text-outline mt-xs italic">Read by: No one.</p>
+</div>
+</div>
+</div>
+<div class="mt-lg pt-lg border-t border-outline-variant/30">
+<img class="w-full h-48 object-cover rounded-lg" data-alt="A cinematic, high-contrast photograph of a single empty spotlight illuminating a dark, dusty stage in an old theater. The lighting is warm and amber, following the Aura Radiant palette, with visible dust particles floating in the beam. The atmosphere is melancholic, professional, and evocative of a performance that never happened." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnITI3iSuD4s1RODjuSRhJFwvvlhB6aN8wbyBbDAImjNeD25SjB1Bb5zzaq4LaC95KCuhwampcvYcy0UWRkcR-wCG1rKg0bWqokqP4ErUbSsNWHYgE_8A-wkPKeWlfr3dqwX7tSlyf4Lwpky6RDdZnMyimKwPIgidGGh0HGKErGm4iOtBY3MoSvdXZvKeAUxzQkK7bWLMpn3LUX5qw2hwC5GaO_oMHjE4J8OlkrhoGk72NdESuyr5f6YyuRYaQDnw_v7k9In81RyuO"/>
+</div>
+</div>
+<!-- Right Column: Relics -->
+<div class="md:col-span-3 space-y-lg">
+<div class="bg-tertiary-container p-md rounded-lg bento-card text-on-tertiary-container">
+<span class="material-symbols-outlined mb-sm">warning</span>
+<h4 class="font-label-md font-bold uppercase">Spam Hazard</h4>
+<p class="text-sm mt-xs">Ping became an instant paradise for scams. Thousands of fake 'celebrity' accounts launched in the first hour.</p>
+</div>
+<div class="bg-surface-container-highest p-md rounded-lg bento-card border border-outline-variant">
+<h4 class="font-label-md font-bold mb-sm">Cause of Death</h4>
+<ul class="text-sm space-y-sm text-on-surface-variant">
+<li class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-xs mt-1">close</span>
+                            Facebook integration blocked on day one.
+                        </li>
+<li class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-xs mt-1">close</span>
+                            Limited to iTunes desktop software.
+                        </li>
+<li class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-xs mt-1">close</span>
+                            Universal indifference.
+                        </li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Fragments of the Past Section -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-xl items-center py-xl border-t border-outline-variant/20">
+<div>
+<h3 class="font-headline-md text-headline-md mb-md">"A social network for music, built right into iTunes."</h3>
+<p class="font-body-md text-on-surface-variant mb-lg">
+                    In 2010, Steve Jobs stood on stage and promised a way to follow your favorite artists and friends. But the walls of the iTunes garden were too high. Privacy concerns and a lack of features turned Ping into a digital ghost town before it could even start its first playlist.
+                </p>
+<div class="grid grid-cols-3 gap-md">
+<div class="h-24 bg-surface-container-low rounded-lg border border-outline-variant/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">album</span>
+</div>
+<div class="h-24 bg-surface-container-low rounded-lg border border-outline-variant/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">speaker</span>
+</div>
+<div class="h-24 bg-surface-container-low rounded-lg border border-outline-variant/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">headset</span>
+</div>
+</div>
+</div>
+<div class="relative">
+<img class="w-full rounded-xl shadow-2xl" data-alt="A macro photograph of an old, scratched vinyl record surface reflecting soft, warm amber studio lights. The focus is extremely shallow, highlighting the physical texture and 'scars' of the music medium. The color palette consists of deep ebony and glowing gold accents, creating a high-end, professional memorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9UBUp9qYrVznTi6DwOo265yjiSexyIemobfUZ7rZR-LkwjFVIotMNS-NjmVbCaEyNuxIP1siSqMEZuzx6Nqhk7_xgx8OCfazMeI5ANUL4IfdWcnwO95Pa9tmwDfwOZ9R0BUtl3W191FJdm6HindmyoSifzdoCtGWHPkK6sktHXvY6UYdo3E_2mc81mMx44WWg648hoqcgrx18-59iBgdGM15fP0TdSC8KbkuPjtmFc3diaw8rtAIyWAS6yzP4hUvbnIypwCVYFUei"/>
+<div class="absolute -bottom-6 -right-6 bg-primary text-on-primary p-lg rounded-lg shadow-xl max-w-xs rotate-3">
+<p class="font-label-md italic">"It's not exactly Facebook or Twitter... it's something else."</p>
+<p class="text-xs mt-base opacity-80">— Apple Press Release, 2010</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-lg mt-auto flex flex-col md:flex-row justify-between items-center bg-surface-dim py-xl border-t border-outline-variant">
+<div class="mb-lg md:mb-0">
+<span class="font-label-md text-label-md uppercase tracking-widest text-outline">Internet Graveyard</span>
+<p class="text-sm text-outline mt-base">© 2024 Internet Graveyard - Data Never Dies. Aura Radiant System.</p>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Terms of Decay</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Privacy Protocol</a>
+<a class="font-label-md text-label-md text-outline hover:text-primary-container transition-colors" href="#">Relic Licensing</a>
+</div>
+</footer>
+<script>
+        // Micro-interaction: Subtle interaction on bento cards
+        document.querySelectorAll('.bento-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Simulating the "stuttering" connection
+        setInterval(() => {
+            const headerText = document.querySelector('h1');
+            if(Math.random() > 0.95) {
+                headerText.classList.add('opacity-50');
+                setTimeout(() => headerText.classList.remove('opacity-50'), 50);
+            }
+        }, 100);
+    </script>
+</body></html>
